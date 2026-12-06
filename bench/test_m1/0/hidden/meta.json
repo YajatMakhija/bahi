@@ -1,0 +1,1 @@
+{"months": 1, "noise": 0.15, "render": "template", "archetypes": {"b0": "reliable_late", "b1": "serial_breaker", "b2": "disputer", "b3": "partial_payer", "b4": "vague", "b5": "on_time", "b6": "liar", "b7": "on_time"}}

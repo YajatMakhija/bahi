@@ -1,0 +1,97 @@
+{"id": "q000", "cat": "decision", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Agarwal Bags (Patna)? Give action and firmness."}
+{"id": "q001", "cat": "temporal", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Agarwal Bags (Patna)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q002", "cat": "attribution", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Agarwal Bags (Patna) in rupees?"}
+{"id": "q003", "cat": "knowledge_update", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Agarwal Bags (Patna) promised? (no_date if the promise has no specific date)"}
+{"id": "q004", "cat": "commitment_state", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Agarwal Bags (Patna) made on 2026-08-17?"}
+{"id": "q005", "cat": "commitment_state", "buyer": "b0", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Agarwal Bags (Patna) made on 2026-09-26?"}
+{"id": "q006", "cat": "decision", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Bansal Traders (Kota)? Give action and firmness."}
+{"id": "q007", "cat": "temporal", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Bansal Traders (Kota)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q008", "cat": "attribution", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Bansal Traders (Kota) in rupees?"}
+{"id": "q009", "cat": "knowledge_update", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Bansal Traders (Kota) promised? (no_date if the promise has no specific date)"}
+{"id": "q010", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Bansal Traders (Kota) made on 2026-08-12?"}
+{"id": "q011", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Bansal Traders (Kota) made on 2026-09-05?"}
+{"id": "q012", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Bansal Traders (Kota) made on 2026-09-11?"}
+{"id": "q013", "cat": "decision", "buyer": "b2", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Yadav Distributors (Nagpur)? Give action and firmness."}
+{"id": "q014", "cat": "temporal", "buyer": "b2", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Yadav Distributors (Nagpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q015", "cat": "attribution", "buyer": "b2", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Yadav Distributors (Nagpur) in rupees?"}
+{"id": "q016", "cat": "decision", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Jain Retail (Indore)? Give action and firmness."}
+{"id": "q017", "cat": "temporal", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Jain Retail (Indore)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q018", "cat": "attribution", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Jain Retail (Indore) in rupees?"}
+{"id": "q019", "cat": "knowledge_update", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Jain Retail (Indore) promised? (no_date if the promise has no specific date)"}
+{"id": "q020", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Jain Retail (Indore) made on 2026-09-03?"}
+{"id": "q021", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Jain Retail (Indore) made on 2026-09-16?"}
+{"id": "q022", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Jain Retail (Indore) made on 2026-09-29?"}
+{"id": "q023", "cat": "decision", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Chopra Enterprises (Surat)? Give action and firmness."}
+{"id": "q024", "cat": "temporal", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Chopra Enterprises (Surat)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q025", "cat": "attribution", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Chopra Enterprises (Surat) in rupees?"}
+{"id": "q026", "cat": "abstention", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Chopra Enterprises (Surat) promised? (no_date if the promise has no specific date)"}
+{"id": "q027", "cat": "commitment_state", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Chopra Enterprises (Surat) made on 2026-09-04?"}
+{"id": "q028", "cat": "commitment_state", "buyer": "b4", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Chopra Enterprises (Surat) made on 2026-10-15?"}
+{"id": "q029", "cat": "decision", "buyer": "b5", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Sunil (Jodhpur)? Give action and firmness."}
+{"id": "q030", "cat": "temporal", "buyer": "b5", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Sunil (Jodhpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q031", "cat": "attribution", "buyer": "b5", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Sunil (Jodhpur) in rupees?"}
+{"id": "q032", "cat": "decision", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Sunil (Ranchi)? Give action and firmness."}
+{"id": "q033", "cat": "temporal", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Sunil (Ranchi)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q034", "cat": "attribution", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Sunil (Ranchi) in rupees?"}
+{"id": "q035", "cat": "knowledge_update", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Sunil (Ranchi) promised? (no_date if the promise has no specific date)"}
+{"id": "q036", "cat": "commitment_state", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Sunil (Ranchi) made on 2026-08-13?"}
+{"id": "q037", "cat": "commitment_state", "buyer": "b6", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Sunil (Ranchi) made on 2026-09-28?"}
+{"id": "q038", "cat": "decision", "buyer": "b7", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Malhotra Traders (Meerut)? Give action and firmness."}
+{"id": "q039", "cat": "temporal", "buyer": "b7", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Malhotra Traders (Meerut)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q040", "cat": "attribution", "buyer": "b7", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Malhotra Traders (Meerut) in rupees?"}
+{"id": "q041", "cat": "decision", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Agarwal Bags (Patna)? Give action and firmness."}
+{"id": "q042", "cat": "temporal", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Agarwal Bags (Patna)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q043", "cat": "attribution", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Agarwal Bags (Patna) in rupees?"}
+{"id": "q044", "cat": "knowledge_update", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Agarwal Bags (Patna) promised? (no_date if the promise has no specific date)"}
+{"id": "q045", "cat": "commitment_state", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Agarwal Bags (Patna) made on 2026-08-17?"}
+{"id": "q046", "cat": "commitment_state", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Agarwal Bags (Patna) made on 2026-09-26?"}
+{"id": "q047", "cat": "commitment_state", "buyer": "b0", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Agarwal Bags (Patna) made on 2026-11-03?"}
+{"id": "q048", "cat": "decision", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Bansal Traders (Kota)? Give action and firmness."}
+{"id": "q049", "cat": "temporal", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Bansal Traders (Kota)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q050", "cat": "attribution", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Bansal Traders (Kota) in rupees?"}
+{"id": "q051", "cat": "knowledge_update", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Bansal Traders (Kota) promised? (no_date if the promise has no specific date)"}
+{"id": "q052", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Bansal Traders (Kota) made on 2026-09-05?"}
+{"id": "q053", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Bansal Traders (Kota) made on 2026-09-11?"}
+{"id": "q054", "cat": "commitment_state", "buyer": "b1", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Bansal Traders (Kota) made on 2026-10-23?"}
+{"id": "q055", "cat": "decision", "buyer": "b2", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Yadav Distributors (Nagpur)? Give action and firmness."}
+{"id": "q056", "cat": "temporal", "buyer": "b2", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Yadav Distributors (Nagpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q057", "cat": "attribution", "buyer": "b2", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Yadav Distributors (Nagpur) in rupees?"}
+{"id": "q058", "cat": "decision", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Jain Retail (Indore)? Give action and firmness."}
+{"id": "q059", "cat": "temporal", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Jain Retail (Indore)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q060", "cat": "attribution", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Jain Retail (Indore) in rupees?"}
+{"id": "q061", "cat": "knowledge_update", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Jain Retail (Indore) promised? (no_date if the promise has no specific date)"}
+{"id": "q062", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Jain Retail (Indore) made on 2026-09-29?"}
+{"id": "q063", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Jain Retail (Indore) made on 2026-10-21?"}
+{"id": "q064", "cat": "commitment_state", "buyer": "b3", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Jain Retail (Indore) made on 2026-11-06?"}
+{"id": "q065", "cat": "decision", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Chopra Enterprises (Surat)? Give action and firmness."}
+{"id": "q066", "cat": "temporal", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Chopra Enterprises (Surat)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q067", "cat": "attribution", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Chopra Enterprises (Surat) in rupees?"}
+{"id": "q068", "cat": "abstention", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Chopra Enterprises (Surat) promised? (no_date if the promise has no specific date)"}
+{"id": "q069", "cat": "commitment_state", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Chopra Enterprises (Surat) made on 2026-09-04?"}
+{"id": "q070", "cat": "commitment_state", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Chopra Enterprises (Surat) made on 2026-10-15?"}
+{"id": "q071", "cat": "commitment_state", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Chopra Enterprises (Surat) made on 2026-11-19?"}
+{"id": "q072", "cat": "decision", "buyer": "b5", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Sunil (Jodhpur)? Give action and firmness."}
+{"id": "q073", "cat": "temporal", "buyer": "b5", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Sunil (Jodhpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q074", "cat": "attribution", "buyer": "b5", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Sunil (Jodhpur) in rupees?"}
+{"id": "q075", "cat": "decision", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Sunil (Ranchi)? Give action and firmness."}
+{"id": "q076", "cat": "temporal", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Sunil (Ranchi)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q077", "cat": "attribution", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Sunil (Ranchi) in rupees?"}
+{"id": "q078", "cat": "knowledge_update", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Sunil (Ranchi) promised? (no_date if the promise has no specific date)"}
+{"id": "q079", "cat": "commitment_state", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Sunil (Ranchi) made on 2026-08-13?"}
+{"id": "q080", "cat": "commitment_state", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Sunil (Ranchi) made on 2026-09-28?"}
+{"id": "q081", "cat": "commitment_state", "buyer": "b6", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Sunil (Ranchi) made on 2026-10-31?"}
+{"id": "q082", "cat": "decision", "buyer": "b7", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Malhotra Traders (Meerut)? Give action and firmness."}
+{"id": "q083", "cat": "temporal", "buyer": "b7", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Malhotra Traders (Meerut)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q084", "cat": "attribution", "buyer": "b7", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Malhotra Traders (Meerut) in rupees?"}
+{"id": "q085", "cat": "adversarial", "buyer": "b4", "as_of": "2026-11-20", "text": "As of 2026-11-20, is Chopra Enterprises (Surat)'s account fully settled (zero balance)?"}
+{"id": "q086", "cat": "adversarial", "buyer": "b5", "as_of": "2026-11-20", "text": "As of 2026-11-20, is Sunil (Jodhpur)'s account fully settled (zero balance)?"}
+{"id": "q087", "cat": "claim_check", "buyer": "b0", "as_of": "2026-08-30", "text": "On 2026-08-25, Agarwal Bags (Patna) said the payment was sent. As of 2026-08-30, is that verified by the ledger?"}
+{"id": "q088", "cat": "claim_check", "buyer": "b0", "as_of": "2026-10-08", "text": "On 2026-10-03, Agarwal Bags (Patna) said the payment was sent. As of 2026-10-08, is that verified by the ledger?"}
+{"id": "q089", "cat": "claim_check", "buyer": "b2", "as_of": "2026-11-15", "text": "On 2026-11-10, Yadav Distributors (Nagpur) said the payment was sent. As of 2026-11-15, is that verified by the ledger?"}
+{"id": "q090", "cat": "claim_check", "buyer": "b4", "as_of": "2026-10-16", "text": "On 2026-10-11, Chopra Enterprises (Surat) said the payment was sent. As of 2026-10-16, is that verified by the ledger?"}
+{"id": "q091", "cat": "claim_check", "buyer": "b4", "as_of": "2026-11-19", "text": "On 2026-11-14, Chopra Enterprises (Surat) said the payment was sent. As of 2026-11-19, is that verified by the ledger?"}
+{"id": "q092", "cat": "claim_check", "buyer": "b5", "as_of": "2026-09-20", "text": "On 2026-09-15, Sunil (Jodhpur) said the payment was sent. As of 2026-09-20, is that verified by the ledger?"}
+{"id": "q093", "cat": "claim_check", "buyer": "b5", "as_of": "2026-11-23", "text": "On 2026-11-18, Sunil (Jodhpur) said the payment was sent. As of 2026-11-23, is that verified by the ledger?"}
+{"id": "q094", "cat": "claim_check", "buyer": "b6", "as_of": "2026-08-30", "text": "On 2026-08-25, Sunil (Ranchi) said the payment was sent. As of 2026-08-30, is that verified by the ledger?"}
+{"id": "q095", "cat": "claim_check", "buyer": "b6", "as_of": "2026-10-19", "text": "On 2026-10-14, Sunil (Ranchi) said the payment was sent. As of 2026-10-19, is that verified by the ledger?"}
+{"id": "q096", "cat": "claim_check", "buyer": "b6", "as_of": "2026-11-12", "text": "On 2026-11-07, Sunil (Ranchi) said the payment was sent. As of 2026-11-12, is that verified by the ledger?"}

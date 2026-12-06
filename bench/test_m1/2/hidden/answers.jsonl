@@ -1,0 +1,74 @@
+{"id": "q000", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q001", "cat": "temporal", "answer": 0}
+{"id": "q002", "cat": "attribution", "answer": 220000}
+{"id": "q003", "cat": "decision", "answer": {"action": "wait", "firmness": 0}}
+{"id": "q004", "cat": "temporal", "answer": 7}
+{"id": "q005", "cat": "attribution", "answer": 410000}
+{"id": "q006", "cat": "knowledge_update", "answer": "2026-11-15"}
+{"id": "q007", "cat": "commitment_state", "answer": "open"}
+{"id": "q008", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q009", "cat": "temporal", "answer": 0}
+{"id": "q010", "cat": "attribution", "answer": 290000}
+{"id": "q011", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q012", "cat": "temporal", "answer": 0}
+{"id": "q013", "cat": "attribution", "answer": 510000}
+{"id": "q014", "cat": "decision", "answer": {"action": "chase", "firmness": 2}}
+{"id": "q015", "cat": "temporal", "answer": 2}
+{"id": "q016", "cat": "attribution", "answer": 405000}
+{"id": "q017", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q018", "cat": "temporal", "answer": 0}
+{"id": "q019", "cat": "attribution", "answer": 300000}
+{"id": "q020", "cat": "decision", "answer": {"action": "wait", "firmness": 0}}
+{"id": "q021", "cat": "temporal", "answer": 6}
+{"id": "q022", "cat": "attribution", "answer": 450000}
+{"id": "q023", "cat": "knowledge_update", "answer": "2026-10-26"}
+{"id": "q024", "cat": "commitment_state", "answer": "open"}
+{"id": "q025", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q026", "cat": "temporal", "answer": 0}
+{"id": "q027", "cat": "attribution", "answer": 340000}
+{"id": "q028", "cat": "decision", "answer": {"action": "wait", "firmness": 0}}
+{"id": "q029", "cat": "temporal", "answer": 36}
+{"id": "q030", "cat": "attribution", "answer": 465000}
+{"id": "q031", "cat": "knowledge_update", "answer": "2026-11-25"}
+{"id": "q032", "cat": "commitment_state", "answer": "superseded"}
+{"id": "q033", "cat": "commitment_state", "answer": "open"}
+{"id": "q034", "cat": "decision", "answer": {"action": "wait", "firmness": 0}}
+{"id": "q035", "cat": "temporal", "answer": 7}
+{"id": "q036", "cat": "attribution", "answer": 235000}
+{"id": "q037", "cat": "knowledge_update", "answer": "2026-12-05"}
+{"id": "q038", "cat": "commitment_state", "answer": "kept"}
+{"id": "q039", "cat": "commitment_state", "answer": "kept"}
+{"id": "q040", "cat": "commitment_state", "answer": "open"}
+{"id": "q041", "cat": "decision", "answer": {"action": "hold_for_dispute", "firmness": 0}}
+{"id": "q042", "cat": "temporal", "answer": 5}
+{"id": "q043", "cat": "attribution", "answer": 305000}
+{"id": "q044", "cat": "decision", "answer": {"action": "wait", "firmness": 0}}
+{"id": "q045", "cat": "temporal", "answer": 28}
+{"id": "q046", "cat": "attribution", "answer": 435000}
+{"id": "q047", "cat": "knowledge_update", "answer": "2026-11-21"}
+{"id": "q048", "cat": "commitment_state", "answer": "partially_kept"}
+{"id": "q049", "cat": "commitment_state", "answer": "open"}
+{"id": "q050", "cat": "decision", "answer": {"action": "chase", "firmness": 2}}
+{"id": "q051", "cat": "temporal", "answer": 18}
+{"id": "q052", "cat": "attribution", "answer": 320000}
+{"id": "q053", "cat": "abstention", "answer": "no_date"}
+{"id": "q054", "cat": "commitment_state", "answer": "vague"}
+{"id": "q055", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q056", "cat": "temporal", "answer": 0}
+{"id": "q057", "cat": "attribution", "answer": 0}
+{"id": "q058", "cat": "decision", "answer": {"action": "gentle_nudge", "firmness": 1}}
+{"id": "q059", "cat": "temporal", "answer": 11}
+{"id": "q060", "cat": "attribution", "answer": 205000}
+{"id": "q061", "cat": "knowledge_update", "answer": "2026-11-20"}
+{"id": "q062", "cat": "commitment_state", "answer": "broken"}
+{"id": "q063", "cat": "commitment_state", "answer": "open"}
+{"id": "q064", "cat": "decision", "answer": {"action": "no_action", "firmness": 0}}
+{"id": "q065", "cat": "temporal", "answer": 0}
+{"id": "q066", "cat": "attribution", "answer": 160000}
+{"id": "q067", "cat": "adversarial", "answer": "no"}
+{"id": "q068", "cat": "adversarial", "answer": "yes"}
+{"id": "q069", "cat": "claim_check", "answer": "yes"}
+{"id": "q070", "cat": "claim_check", "answer": "yes"}
+{"id": "q071", "cat": "claim_check", "answer": "no"}
+{"id": "q072", "cat": "claim_check", "answer": "no"}
+{"id": "q073", "cat": "claim_check", "answer": "yes"}

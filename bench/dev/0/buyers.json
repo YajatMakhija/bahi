@@ -1,0 +1,48 @@
+{
+ "seller": "Ratan Bags",
+ "today": "2026-11-20",
+ "buyers": {
+  "gupta": {
+   "id": "gupta",
+   "name": "Gupta ji",
+   "city": "Delhi",
+   "since": 2006
+  },
+  "verma": {
+   "id": "verma",
+   "name": "Verma Traders",
+   "city": "Ludhiana",
+   "since": 2025
+  },
+  "sharma": {
+   "id": "sharma",
+   "name": "Sharma & Sons",
+   "city": "Agra",
+   "since": 2015
+  },
+  "khan": {
+   "id": "khan",
+   "name": "Khan Wholesale",
+   "city": "Lucknow",
+   "since": 2019
+  },
+  "mehta": {
+   "id": "mehta",
+   "name": "Mehta Retail",
+   "city": "Ahmedabad",
+   "since": 2021
+  },
+  "rajesh_jpr": {
+   "id": "rajesh_jpr",
+   "name": "Rajesh",
+   "city": "Jaipur",
+   "since": 2012
+  },
+  "rajesh_knp": {
+   "id": "rajesh_knp",
+   "name": "Rajesh",
+   "city": "Kanpur",
+   "since": 2024
+  }
+ }
+}

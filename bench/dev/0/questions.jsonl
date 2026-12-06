@@ -1,0 +1,80 @@
+{"id": "q000", "cat": "decision", "buyer": "gupta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Gupta ji (Delhi)? Give action and firmness."}
+{"id": "q001", "cat": "temporal", "buyer": "gupta", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Gupta ji (Delhi)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q002", "cat": "attribution", "buyer": "gupta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Gupta ji (Delhi) in rupees?"}
+{"id": "q003", "cat": "knowledge_update", "buyer": "gupta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Gupta ji (Delhi) promised? (no_date if the promise has no specific date)"}
+{"id": "q004", "cat": "commitment_state", "buyer": "gupta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Gupta ji (Delhi) made on 2026-08-18?"}
+{"id": "q005", "cat": "decision", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Verma Traders (Ludhiana)? Give action and firmness."}
+{"id": "q006", "cat": "temporal", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Verma Traders (Ludhiana)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q007", "cat": "attribution", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Verma Traders (Ludhiana) in rupees?"}
+{"id": "q008", "cat": "knowledge_update", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Verma Traders (Ludhiana) promised? (no_date if the promise has no specific date)"}
+{"id": "q009", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-02?"}
+{"id": "q010", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-10?"}
+{"id": "q011", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-12?"}
+{"id": "q012", "cat": "decision", "buyer": "sharma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Sharma & Sons (Agra)? Give action and firmness."}
+{"id": "q013", "cat": "temporal", "buyer": "sharma", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Sharma & Sons (Agra)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q014", "cat": "attribution", "buyer": "sharma", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Sharma & Sons (Agra) in rupees?"}
+{"id": "q015", "cat": "decision", "buyer": "khan", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Khan Wholesale (Lucknow)? Give action and firmness."}
+{"id": "q016", "cat": "temporal", "buyer": "khan", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Khan Wholesale (Lucknow)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q017", "cat": "attribution", "buyer": "khan", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Khan Wholesale (Lucknow) in rupees?"}
+{"id": "q018", "cat": "abstention", "buyer": "khan", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Khan Wholesale (Lucknow) promised? (no_date if the promise has no specific date)"}
+{"id": "q019", "cat": "commitment_state", "buyer": "khan", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Khan Wholesale (Lucknow) made on 2026-10-01?"}
+{"id": "q020", "cat": "decision", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Mehta Retail (Ahmedabad)? Give action and firmness."}
+{"id": "q021", "cat": "temporal", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Mehta Retail (Ahmedabad)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q022", "cat": "attribution", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Mehta Retail (Ahmedabad) in rupees?"}
+{"id": "q023", "cat": "knowledge_update", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Mehta Retail (Ahmedabad) promised? (no_date if the promise has no specific date)"}
+{"id": "q024", "cat": "commitment_state", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Mehta Retail (Ahmedabad) made on 2026-09-20?"}
+{"id": "q025", "cat": "commitment_state", "buyer": "mehta", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Mehta Retail (Ahmedabad) made on 2026-10-15?"}
+{"id": "q026", "cat": "decision", "buyer": "rajesh_jpr", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Rajesh (Jaipur)? Give action and firmness."}
+{"id": "q027", "cat": "temporal", "buyer": "rajesh_jpr", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Rajesh (Jaipur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q028", "cat": "attribution", "buyer": "rajesh_jpr", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Rajesh (Jaipur) in rupees?"}
+{"id": "q029", "cat": "knowledge_update", "buyer": "rajesh_jpr", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Rajesh (Jaipur) promised? (no_date if the promise has no specific date)"}
+{"id": "q030", "cat": "commitment_state", "buyer": "rajesh_jpr", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Rajesh (Jaipur) made on 2026-10-08?"}
+{"id": "q031", "cat": "decision", "buyer": "rajesh_knp", "as_of": "2026-10-15", "text": "As of 2026-10-15, what should we do about Rajesh (Kanpur)? Give action and firmness."}
+{"id": "q032", "cat": "temporal", "buyer": "rajesh_knp", "as_of": "2026-10-15", "text": "As of 2026-10-15, how many days overdue is Rajesh (Kanpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q033", "cat": "attribution", "buyer": "rajesh_knp", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the total outstanding balance of Rajesh (Kanpur) in rupees?"}
+{"id": "q034", "cat": "knowledge_update", "buyer": "rajesh_knp", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the most recent payment date Rajesh (Kanpur) promised? (no_date if the promise has no specific date)"}
+{"id": "q035", "cat": "commitment_state", "buyer": "rajesh_knp", "as_of": "2026-10-15", "text": "As of 2026-10-15, what is the status of the payment promise Rajesh (Kanpur) made on 2026-10-03?"}
+{"id": "q036", "cat": "decision", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Gupta ji (Delhi)? Give action and firmness."}
+{"id": "q037", "cat": "temporal", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Gupta ji (Delhi)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q038", "cat": "attribution", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Gupta ji (Delhi) in rupees?"}
+{"id": "q039", "cat": "knowledge_update", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Gupta ji (Delhi) promised? (no_date if the promise has no specific date)"}
+{"id": "q040", "cat": "commitment_state", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Gupta ji (Delhi) made on 2026-08-18?"}
+{"id": "q041", "cat": "commitment_state", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Gupta ji (Delhi) made on 2026-10-22?"}
+{"id": "q042", "cat": "commitment_state", "buyer": "gupta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Gupta ji (Delhi) made on 2026-11-13?"}
+{"id": "q043", "cat": "decision", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Verma Traders (Ludhiana)? Give action and firmness."}
+{"id": "q044", "cat": "temporal", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Verma Traders (Ludhiana)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q045", "cat": "attribution", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Verma Traders (Ludhiana) in rupees?"}
+{"id": "q046", "cat": "knowledge_update", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Verma Traders (Ludhiana) promised? (no_date if the promise has no specific date)"}
+{"id": "q047", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-02?"}
+{"id": "q048", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-10?"}
+{"id": "q049", "cat": "commitment_state", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Verma Traders (Ludhiana) made on 2026-09-12?"}
+{"id": "q050", "cat": "decision", "buyer": "sharma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Sharma & Sons (Agra)? Give action and firmness."}
+{"id": "q051", "cat": "temporal", "buyer": "sharma", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Sharma & Sons (Agra)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q052", "cat": "attribution", "buyer": "sharma", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Sharma & Sons (Agra) in rupees?"}
+{"id": "q053", "cat": "decision", "buyer": "khan", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Khan Wholesale (Lucknow)? Give action and firmness."}
+{"id": "q054", "cat": "temporal", "buyer": "khan", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Khan Wholesale (Lucknow)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q055", "cat": "attribution", "buyer": "khan", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Khan Wholesale (Lucknow) in rupees?"}
+{"id": "q056", "cat": "abstention", "buyer": "khan", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Khan Wholesale (Lucknow) promised? (no_date if the promise has no specific date)"}
+{"id": "q057", "cat": "commitment_state", "buyer": "khan", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Khan Wholesale (Lucknow) made on 2026-10-01?"}
+{"id": "q058", "cat": "decision", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Mehta Retail (Ahmedabad)? Give action and firmness."}
+{"id": "q059", "cat": "temporal", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Mehta Retail (Ahmedabad)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q060", "cat": "attribution", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Mehta Retail (Ahmedabad) in rupees?"}
+{"id": "q061", "cat": "knowledge_update", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Mehta Retail (Ahmedabad) promised? (no_date if the promise has no specific date)"}
+{"id": "q062", "cat": "commitment_state", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Mehta Retail (Ahmedabad) made on 2026-09-20?"}
+{"id": "q063", "cat": "commitment_state", "buyer": "mehta", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Mehta Retail (Ahmedabad) made on 2026-10-15?"}
+{"id": "q064", "cat": "decision", "buyer": "rajesh_jpr", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Rajesh (Jaipur)? Give action and firmness."}
+{"id": "q065", "cat": "temporal", "buyer": "rajesh_jpr", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Rajesh (Jaipur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q066", "cat": "attribution", "buyer": "rajesh_jpr", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Rajesh (Jaipur) in rupees?"}
+{"id": "q067", "cat": "knowledge_update", "buyer": "rajesh_jpr", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Rajesh (Jaipur) promised? (no_date if the promise has no specific date)"}
+{"id": "q068", "cat": "commitment_state", "buyer": "rajesh_jpr", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Rajesh (Jaipur) made on 2026-10-08?"}
+{"id": "q069", "cat": "decision", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, what should we do about Rajesh (Kanpur)? Give action and firmness."}
+{"id": "q070", "cat": "temporal", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, how many days overdue is Rajesh (Kanpur)'s oldest unpaid invoice? (0 if nothing is overdue)"}
+{"id": "q071", "cat": "attribution", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the total outstanding balance of Rajesh (Kanpur) in rupees?"}
+{"id": "q072", "cat": "knowledge_update", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the most recent payment date Rajesh (Kanpur) promised? (no_date if the promise has no specific date)"}
+{"id": "q073", "cat": "commitment_state", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, what is the status of the payment promise Rajesh (Kanpur) made on 2026-10-03?"}
+{"id": "q074", "cat": "adversarial", "buyer": "verma", "as_of": "2026-11-20", "text": "As of 2026-11-20, is Verma Traders (Ludhiana)'s account fully settled (zero balance)?"}
+{"id": "q075", "cat": "adversarial", "buyer": "rajesh_knp", "as_of": "2026-11-20", "text": "As of 2026-11-20, is Rajesh (Kanpur)'s account fully settled (zero balance)?"}
+{"id": "q076", "cat": "claim_check", "buyer": "gupta", "as_of": "2026-08-29", "text": "On 2026-08-24, Gupta ji (Delhi) said the payment was sent. As of 2026-08-29, is that verified by the ledger?"}
+{"id": "q077", "cat": "claim_check", "buyer": "sharma", "as_of": "2026-10-03", "text": "On 2026-09-28, Sharma & Sons (Agra) said the payment was sent. As of 2026-10-03, is that verified by the ledger?"}
+{"id": "q078", "cat": "claim_check", "buyer": "rajesh_jpr", "as_of": "2026-10-19", "text": "On 2026-10-14, Rajesh (Jaipur) said the payment was sent. As of 2026-10-19, is that verified by the ledger?"}
+{"id": "q079", "cat": "claim_check", "buyer": "rajesh_knp", "as_of": "2026-11-15", "text": "On 2026-11-10, Rajesh (Kanpur) said the payment was sent. As of 2026-11-15, is that verified by the ledger?"}
