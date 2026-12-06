@@ -134,8 +134,10 @@ with tabs[3]:
     d = munim.decide(mem, b, as_of)
     script = d["draft_message"] or f"{mem.buyers[b]['name']} ji namaste, {mem.seller} se baat kar rahe hain. Payment ka update dena tha?"
     st.markdown(f"**Munim says:** {script}")
-    components.html(f"""<button style="padding:8px 16px;font-size:16px" onclick='const u=new SpeechSynthesisUtterance({json.dumps(script)});
-        u.lang="hi-IN"; u.rate=0.95; speechSynthesis.speak(u);'>🔊 Speak (browser TTS, hi-IN)</button>""", height=50)
+    text = json.dumps(script).replace("<", "\\u003c")  # draft is LLM/buyer-influenced: keep it a JS string, never markup
+    components.html(f"""<button id="say" style="padding:8px 16px;font-size:16px">🔊 Speak (browser TTS, hi-IN)</button>
+        <script>document.getElementById("say").addEventListener("click", () => {{
+        const u = new SpeechSynthesisUtterance({text}); u.lang = "hi-IN"; u.rate = 0.95; speechSynthesis.speak(u); }});</script>""", height=50)
     audio = st.audio_input("Buyer's reply (record)")
     typed = st.text_input("…or type the buyer's reply", placeholder="Monday ko pakka 80 hazar bhej dunga")
     reply = None
