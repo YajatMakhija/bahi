@@ -31,11 +31,12 @@ Without `SIE_API_KEY`, everything still runs with offline fallbacks (keyword cla
 |---|---|---|---|---|
 | **Bahi** | **84%** (80-88%) | **73%** | 71% | **848** |
 | [Mem0](https://github.com/mem0ai/mem0) (open source) | 83% (78-87%) | 61% | **75%** | 1,023 |
+| [Supermemory](https://supermemory.ai) (hosted) | 83% (79-88%) | **77%** | 58% | 1,141 |
 | RAG per buyer | 82% (77-86%) | 73% | 60% | 1,021 |
 | Full-context LLM | 79% (75-83%) | 71% | 48% | 3,873 |
 | Plain RAG | 62% (57-68%) | 20% | 56% | 1,729 |
 
-Bahi and Mem0 are tied overall (the intervals overlap). Bahi is better at tracking each promise's state (73% vs 61%) and uses 17% fewer tokens per question; Mem0 is better on decisions (75% vs 71%) and claim checks. Mem0 also needs a long LLM call for every buyer and date to build its memory (78 calls); Bahi builds its memory with small SIE models and sends 18% of messages to the LLM. Run it yourself: `uv run --extra baselines python -m vaadabench.run --split test --seeds 3 --oss`.
+Bahi, Mem0 and Supermemory are tied overall (the intervals overlap), and each wins somewhere. Supermemory tracks promise state best (77% vs Bahi 73%, Mem0 61%) but is the weakest of the three on decisions (58%) and on abstention (62%: it answers when the chats don't say). Mem0 decides best (75% vs Bahi 71%). Bahi is the only one that is strong on both state and decisions, and it uses the fewest tokens (848 per question vs 1,023 and 1,141). Mem0 and Supermemory each need an LLM pass over every buyer's chat to build memory (Supermemory runs it on its own servers); Bahi builds its memory with small SIE models and sends 18% of messages to the LLM. Run it yourself: `uv run --extra baselines python -m vaadabench.run --split test --seeds 3 --oss mem0,supermemory` (Supermemory needs `SUPERMEMORY_API_KEY`).
 
 - Drafts with wrong numbers: Munim 0/20, ReAct 16/22, Munim without self-check 9/21.
 - Credit negotiation: correct outcome 94% (Munim) vs 61% (LLM-only negotiator), 13x fewer tokens; 2 of 15 false claims got through.

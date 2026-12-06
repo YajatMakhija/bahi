@@ -9,6 +9,7 @@
 | **rag_buyer** | 82% (77%-86%) | 73% | 62% | 50% | 100% | 100% | 100% | 100% | 60% | 1,021 |
 | **bahi** | 84% (80%-88%) | 73% | 67% | 100% | 100% | 100% | 88% | 100% | 71% | 848 |
 | **mem0** | 83% (78%-87%) | 61% | 71% | 100% | 100% | 100% | 100% | 100% | 75% | 1,023 |
+| **supermemory** | 83% (79%-88%) | 77% | 75% | 62% | 98% | 100% | 100% | 100% | 58% | 1,141 |
 
 ## Harness track (memory fixed = Bahi; only the agent differs)
 
@@ -35,3 +36,5 @@
 Messages ingested: 289. SIE + LLM calls this run: `{"encode": 222, "score": 268, "extract": 2, "llm": 985, "llm_cached": 793, "tokens": 2953951, "credits": 68643.0}`
 
 Mem0 (mem0ai 2.2.1, github.com/mem0ai/mem0) was added in a later run with the same LLM, embeddings and questions; the other systems' answers came from the disk cache. Mem0's memory-building LLM calls (one per buyer and date, 78 in all) are not in the counts above.
+
+Supermemory (supermemory 5.0.1 SDK, hosted API, supermemory.ai) was added in a later run the same way: one namespace per buyer and date holding that buyer's chat up to that date, default hybrid search, top 10, same answering LLM and buyer-scoped ledger. Its memory building runs on Supermemory's servers and is not in the counts; its answers used 16,768 SIE credits.

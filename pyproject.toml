@@ -7,4 +7,5 @@ dependencies = ["sie-sdk", "openai", "numpy", "streamlit", "plotly", "matplotlib
 [project.optional-dependencies]
 baselines = [
     "mem0ai>=2.2.1",
+    "supermemory>=5.0.1",
 ]

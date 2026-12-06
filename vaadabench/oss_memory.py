@@ -1,4 +1,4 @@
-"""Open-source memory baselines for the memory track. Same LLM (GLM via SIE), same bge-m3 embeddings, same buyer-scoped ledger as rag_buyer.
+"""Memory-library baselines for the memory track (Mem0 open source, Supermemory hosted). Same answering LLM (GLM via SIE) and same buyer-scoped ledger as rag_buyer; only the memory differs.
 
 Mem0 (github.com/mem0ai/mem0): for each (buyer, as_of) the buyer's chat up to as_of is added to a fresh Mem0 user, the buyer as "user"
 and the seller as "assistant", so Mem0 extracts, updates and deletes facts with its own prompts. Questions then use mem0.search top 10.
@@ -59,4 +59,46 @@ def mem0_hits(seed_dir, mem, qs, workers=4):
         r = m.search(q["text"], filters={"user_id": f"{q['buyer']}@{q['as_of']}"}, limit=10)
         out[q["id"]] = [h["memory"] for h in (r.get("results", r) if isinstance(r, dict) else r)]
     f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+def supermemory_hits(seed_dir, mem, qs, workers=4):
+    """Supermemory (supermemory.ai, hosted): one namespace per (buyer, as_of) holding that buyer's chat up to as_of.
+    Supermemory extracts memories on its own servers; questions use its default hybrid search, top 10."""
+    f = sie.CACHE / f"supermemory_{seed_dir.parent.name}_{seed_dir.name}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    import time
+    from supermemory import NotFoundError, Supermemory
+    c = Supermemory(api_key=os.environ["SUPERMEMORY_API_KEY"])
+    snaps = sorted({(q["buyer"], q["as_of"]) for q in qs})
+    ns = lambda b, as_of: f"vaadabench-{seed_dir.parent.name}-{seed_dir.name}-{b}-{as_of}"
+
+    def ingest(snap):
+        b, as_of = snap
+        lines = [f"[{m_['ts']:%d %b %Y}] {m_['speaker']}: {m_['text']}" for m_ in mem.messages if m_["buyer"] == b and str(m_["date"]) <= as_of]
+        if not lines:
+            return "empty"
+        head = f"WhatsApp chat between a wholesaler and their buyer {mem.buyers[b]['name']}.\n"
+        doc = c.add(ns(b, as_of), content=head + "\n".join(lines), date=f"{as_of}T23:59:00Z", dreaming="instant")
+        for _ in range(120):  # memories are built asynchronously; wait up to ~10 min
+            sy = c.documents.get(ns(b, as_of), doc.id).system  # "done" means indexed; memories come when dreaming ends
+            if sy.status == "failed" or (sy.status == "done" and sy.dreaming_status != "dreaming"):
+                return sy.status
+            time.sleep(5)
+        return "timeout"
+
+    with ThreadPoolExecutor(workers) as ex:
+        st = list(ex.map(ingest, snaps))
+    print(f"supermemory {seed_dir.name}: {len(snaps)} snapshots, {st.count('done')} done, {len(st) - st.count('done')} not done: {[s for s in st if s != 'done']}", flush=True)
+    out = {}
+    for q in qs:
+        r = c.search(ns(q["buyer"], q["as_of"]), query=q["text"], limit=10)
+        out[q["id"]] = [h.memory or h.chunk for h in r.results if h.memory or h.chunk]
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    for b, as_of in snaps:  # tidy the user's account; results are cached above
+        try:
+            c.namespaces.delete(ns(b, as_of))
+        except NotFoundError:  # empty snapshots never got a namespace
+            pass
     return out
