@@ -1,0 +1,17 @@
+<section id="system">
+<p class="eyebrow">The idea</p>
+<h2 class="head">How Bahi works</h2>
+<div class="flow">
+<div class="step in"><p class="k">01 Ingest</p><h3>Read everything</h3><p>WhatsApp exports, voice notes transcribed by Whisper on SIE, and the ledger.</p></div>
+<p class="arrow">→</p>
+<div class="step in"><p class="k">02 Understand</p><h3>Label and extract</h3><p>bge-m3 labels each message; unsure ones go to the LLM. GLiNER and code read “1.5 lakh”, “15 tarikh”.</p></div>
+<p class="arrow">→</p>
+<div class="step in2"><p class="k">03 Remember</p><h3>Track each promise</h3><p>Open, kept, partly kept, broken or replaced. “Bhej diya” claims checked against the ledger.</p></div>
+<p class="arrow">→</p>
+<div class="step in2"><p class="k">04 Retrieve</p><h3>Find the evidence</h3><p>Dense + sparse search; the Qwen3 reranker narrows 30 messages to 5.</p></div>
+<p class="arrow">→</p>
+<div class="step in3"><p class="k">05 Act</p><h3>Munim decides</h3><p>Rules in code pick the action; the LLM drafts; a self-check rejects any unknown number.</p></div>
+</div>
+<p class="lead in3" style="margin-top:48px;">Every morning: who to chase, how firmly, a Hinglish draft citing the buyer’s own words, and the full reasoning trace. The owner approves before anything is sent.</p>
+<aside>Walk left to right. Ingest: chats, voice notes and the ledger. Understand: SIE embeddings classify every message by nearest neighbour against labelled examples, and only low-confidence ones are escalated to the LLM, so most of the work is cheap. Remember: the promise lifecycle is pure code: supersession when a buyer replaces a promise, payments allocated oldest invoice first, two days of grace, payment claims verified within three days. Retrieve: hybrid search plus reranking. Act: Munim’s fixed loop with a self-check on every number.</aside>
+</section>

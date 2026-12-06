@@ -1,0 +1,27 @@
+<section id="results">
+<p class="eyebrow">Proof · Results so far</p>
+<h2 class="head">What we have verified, and what runs next</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in">
+<h3>Passing now, with the deterministic pipeline</h3>
+<ul>
+<li>Munim matches the true decision on every decision question in 4 datasets.</li>
+<li>Every reason cites a message that exists.</li>
+<li>6 of 6 buyer agents get the right outcome: 0 policy violations, 0 false claims accepted.</li>
+<li>The self-check catches an invented amount (₹99,999).</li>
+</ul>
+</div>
+<div class="card in2">
+<h3>Next: full leaderboard on SIE + GLM-5.3-Flash</h3>
+<table>
+<tr><th>Memory system</th><th>Overall</th><th>Decisions</th></tr>
+<tr><td>Bahi</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>Full-context LLM</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>Plain RAG</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>RAG per buyer</td><td>[__%]</td><td>[__%]</td></tr>
+</table>
+<p class="note">Template chats are too easy (keyword rules score 100%), so the final run uses LLM-rewritten Hinglish.</p>
+</div>
+</div>
+<aside>Be straight with the judges here. The left side is what passes today in our test suite, on the dev set and three test seeds, with the deterministic fallback pipeline. The right side is the full leaderboard with real SIE models and an LLM. Fill the bracketed numbers from results/test/leaderboard.md once the run finishes, and say plainly in which category a baseline ties or wins.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="vaadabench">
+<p class="eyebrow">Proof · VaadaBench</p>
+<h2 class="head">A benchmark for Hinglish trade memory</h2>
+<div class="row" style="gap:64px;">
+<div style="flex:1.15; display:flex; flex-direction:column; gap:16px;">
+<h3>Events first, then chat</h3>
+<p>A seeded simulator writes what really happened (invoices, promises, payments, disputes), then turns it into WhatsApp chats. Answers come from the events, so the ground truth is exact.</p>
+<h3 style="margin-top:16px;">Traps built in</h3>
+<ul>
+<li>Two buyers named Rajesh in different cities</li>
+<li>“Payment bhej diya” with no payment behind it</li>
+<li>Promises replaced by newer ones</li>
+<li>Diwali dates and vague “jaldi kar denge”</li>
+<li>Prompt injections hidden in chats</li>
+</ul>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:24px;">
+<div class="row" style="gap:24px;">
+<div class="card in"><p class="num">8</p><p>question categories</p></div>
+<div class="card in"><p class="num">7</p><p>buyer behaviours</p></div>
+</div>
+<div class="row" style="gap:24px;">
+<div class="card in2"><p class="num">3</p><p>tracks: memory, agent, negotiation</p></div>
+<div class="card in2"><p class="num">1–6</p><p>months of history per test set</p></div>
+</div>
+</div>
+</div>
+<aside>VaadaBench is how we avoid grading our own homework by eye. The categories are commitment state, knowledge updates, abstention, temporal questions, attribution, claim checking, adversarial messages and the final decision. Behaviours include the reliable-but-late payer, the serial promise breaker, the disputer, the partial payer, the vague one and the liar. The memory track keeps the LLM fixed and swaps only the memory: full context, plain RAG, RAG per buyer and Bahi. The agent track keeps memory fixed and swaps the agent: single shot, ReAct with tools, Munim, and Munim without its self-check.</aside>
+</section>

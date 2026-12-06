@@ -6,7 +6,7 @@
 
 Infer-a-Thon Track 1 (Agentic Businesses in India), Geek Room × Superlinked.
 
-**Pitch deck:** [docs/Bahi_Pitch_Deck.pdf](docs/Bahi_Pitch_Deck.pdf)
+**Pitch deck:** [PDF](docs/Bahi_Pitch_Deck.pdf) · [HTML](docs/Bahi_Pitch_Deck.html) · [slide sources](docs/deck/)
 
 ## Run
 

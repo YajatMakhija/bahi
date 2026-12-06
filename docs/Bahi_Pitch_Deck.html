@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bahi – Pitch Deck</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>section { padding:128px; background:#F6F1E7; color:#4A4F5E; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+section.dark { background:#161B2E; color:#C9CCD6; }
+section.red { background:#A8281E; color:#F6E4DE; }
+
+h1, h2, h3 { margin:0; font-family:'Space Grotesk', Arial, sans-serif; color:#161B2E; }
+section.dark h1, section.dark h2, section.dark h3 { color:#F6F1E7; }
+section.red h1, section.red h2, section.red h3 { color:#FBF5EE; }
+h1 { font-size:120px; font-weight:700; line-height:1.02; letter-spacing:-0.02em; }
+h2 { font-size:64px; font-weight:700; line-height:1.1; letter-spacing:-0.01em; }
+h3 { font-size:30px; font-weight:600; line-height:1.25; }
+p { margin:0; font-size:24px; line-height:1.45; }
+ul { margin:0; padding-left:32px; font-size:24px; line-height:1.45; }
+li { margin-bottom:12px; }
+
+.eyebrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#A8281E; margin-bottom:24px; }
+section.dark .eyebrow { color:#E8A33D; }
+section.red .eyebrow { color:#F6D9A8; }
+.lead { font-size:30px; line-height:1.4; }
+.head { margin-bottom:48px; }
+.accent { color:#A8281E; }
+section.dark .accent { color:#E8A33D; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
+
+/* binding stripe of a red bahi-khata */
+.binding { position:absolute; left:0; top:0; width:40px; height:1080px; }
+
+/* cards */
+.row { display:flex; gap:32px; }
+.card { flex:1; background:#ECE4D3; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px; }
+section.dark .card { background:#232A42; }
+.card .num { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.05; color:#A8281E; }
+section.dark .card .num { color:#E8A33D; }
+
+/* chat bubbles */
+.bubble { background:#FBF8F1; border:2px solid #D9CFBA; border-radius:20px 20px 20px 4px; padding:20px 28px; }
+.bubble.me { background:#E3EEDC; border-color:#B9CFAE; border-radius:20px 20px 4px 20px; }
+section.dark .bubble { background:#232A42; border-color:#39415E; color:#E4E6EE; }
+section.dark .bubble.me { background:#1F3A35; border-color:#2F5A52; color:#E4F1EC; }
+.who { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; margin-bottom:6px; }
+
+/* tables */
+table { border-collapse:collapse; width:100%; font-size:24px; line-height:1.35; }
+th { text-align:left; font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; color:#161B2E; padding:14px 20px; border-bottom:3px solid #161B2E; }
+td { padding:16px 20px; border-bottom:1px solid #D9CFBA; vertical-align:top; }
+section.dark th { color:#F6F1E7; border-bottom-color:#F6F1E7; }
+section.dark td { border-bottom-color:#39415E; }
+
+/* pipeline */
+.flow { display:flex; align-items:stretch; gap:12px; }
+.step { flex:1; background:#ECE4D3; border-radius:16px; padding:28px 24px; display:flex; flex-direction:column; gap:12px; }
+.step .k { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; color:#A8281E; }
+.arrow { width:36px; align-self:center; color:#A8281E; font-size:40px; font-family:'Space Grotesk', Arial, sans-serif; }
+
+.note { font-size:24px; color:#6B6F7C; }
+section.dark .note { color:#9EA3B5; }
+.source { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#6B6F7C; }
+
+/* arrival motion */
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+.in { animation:rise 0.6s ease-out both; }
+.in2 { animation:rise 0.6s ease-out 0.2s both; }
+.in3 { animation:rise 0.6s ease-out 0.4s both; }
+
+@page{size:1920px 1080px;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;break-after:page}
+x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}</style></head><body><section id="cover" class="dark" style="justify-content:center;" data-transition="fade">
+<x-shape class="binding" kind="rect" style="background:#A8281E"></x-shape>
+<p class="eyebrow">Infer-a-Thon · Track 1 · Agentic Businesses in India</p>
+<h1 class="in" style="font-size:200px;">Bahi</h1>
+<p class="lead in2" style="margin-top:32px; width:1300px; font-size:44px; line-height:1.3; color:#F6F1E7;">The memory layer Indian trade credit is missing.</p>
+<p class="lead in3" style="margin-top:40px; width:1400px;">A memory engine that turns Hinglish WhatsApp chats, voice notes and ledgers into tracked promises, <span class="accent">Munim</span>, an agent that decides who to chase and who gets credit, and <span class="accent">VaadaBench</span>, a benchmark that proves it.</p>
+<p class="note" style="position:absolute; left:128px; bottom:64px; width:1664px;">Yajat Makhija · Built on Superlinked SIE</p>
+<aside>Bahi comes from bahi-khata, the red-bound trade ledger every Indian shop keeps. Munim is the accountant who keeps it. Vaada means promise. In one line: memory benchmarks are English and personal; Indian trade runs on Hinglish promises. We built VaadaBench to measure that, and Bahi to solve it.</aside>
+</section>
+<section id="problem" style="padding:128px 128px 160px;">
+<p class="eyebrow">The problem</p>
+<h1 class="accent in">₹8.1 trillion</h1>
+<p class="lead in2" style="margin-top:16px; width:1500px;">is estimated to be locked in delayed payments to Indian MSMEs. The ledger says “₹2.4 lakh due, 90 days.” The real terms were spoken on WhatsApp and phone calls, and nobody tracks them.</p>
+<div class="row in3" style="margin-top:64px;">
+<div class="bubble" style="flex:1;"><p class="mono">“15 tarikh tak de dunga”</p></div>
+<div class="bubble" style="flex:1;"><p class="mono">“Diwali ke baad pakka”</p></div>
+<div class="bubble" style="flex:1;"><p class="mono">“aadha abhi, aadha agle hafte”</p></div>
+</div>
+<p class="note" style="margin-top:32px;">Which of these promises was kept, which was broken, which was replaced by a new one? Today the owner chases on gut feel.</p>
+<p class="source">Source: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay.</p>
+<aside>Indian trade runs on credit, and the real credit terms are verbal. A small manufacturer sells on 60 to 90 day credit to a handful of wholesalers and chains, and the owner or one accounts person handles collections over WhatsApp and calls. Each morning they need four things: who to chase, how firmly given the relationship, a ready Hinglish message that cites what the buyer actually promised, and a clear answer when a buyer asks for credit on a new order.</aside>
+</section>
+<section id="gap">
+<p class="eyebrow">The gap</p>
+<h2 class="head">Today’s tools remind from the ledger. None remember the promise.</h2>
+<table>
+<tr><th style="width:28%;">Tool</th><th style="width:30%;">Starts from</th><th>What it lacks</th></tr>
+<tr><td>OkCredit, Khatabook</td><td>Udhaar ledger + reminders</td><td>No memory of spoken promises</td></tr>
+<tr><td>CredFlow, TallyPrime</td><td>Invoices from Tally</td><td>Reminders run on a schedule</td></tr>
+<tr><td>Vasuli</td><td>Reminders that adapt tone</td><td>Doesn’t read chats; no credit decisions</td></tr>
+<tr><td>RazorpayX Receivables</td><td>Unpaid invoices</td><td>No relationship memory</td></tr>
+<tr><td>Collection voice AI</td><td>Loan repayment calls</td><td>Built for lenders, not trade credit</td></tr>
+</table>
+<p class="lead" style="margin-top:40px;">AI memory benchmarks like LongMemEval are <b>English, personal and recall-only</b>. None test Hinglish business promises.</p>
+<aside>Positioning: Bahi is not AI payment reminders. It is the memory layer that collection tools are missing. Every existing tool starts from a ledger or invoice and sends scheduled reminders. Bahi starts from conversations and makes decisions. Voice AI here means the Hindi collection agents built for lenders, such as Gnani.ai, Credgenics, DPDzero and Sarvam.</aside>
+</section>
+<section id="principle" class="red" style="justify-content:center;">
+<p class="eyebrow">Our design rule</p>
+<h1 class="in" style="width:1600px;">Code decides the facts. The LLM decides what to say.</h1>
+<div class="row in2" style="margin-top:72px; gap:64px;">
+<div style="flex:1;"><h3>In code</h3><p style="margin-top:12px;">Promise status, payments matched to invoices, overdue days, reliability scores, the Diwali window, credit limits and every chase or credit decision.</p></div>
+<div style="flex:1;"><h3>By the LLM</h3><p style="margin-top:12px;">Understanding messy Hinglish and writing the message. Every number it writes is checked against memory before anyone sees it.</p></div>
+</div>
+<aside>This is why Bahi is safe to put in front of a business owner. A model can’t talk itself into giving credit, invent an amount, or be talked out of the policy by a buyer’s message. The LLM is used where it is strong, language, and kept away from where it is weak, arithmetic and rules.</aside>
+</section>
+<section id="system">
+<p class="eyebrow">The idea</p>
+<h2 class="head">How Bahi works</h2>
+<div class="flow">
+<div class="step in"><p class="k">01 Ingest</p><h3>Read everything</h3><p>WhatsApp exports, voice notes transcribed by Whisper on SIE, and the ledger.</p></div>
+<p class="arrow">→</p>
+<div class="step in"><p class="k">02 Understand</p><h3>Label and extract</h3><p>bge-m3 labels each message; unsure ones go to the LLM. GLiNER and code read “1.5 lakh”, “15 tarikh”.</p></div>
+<p class="arrow">→</p>
+<div class="step in2"><p class="k">03 Remember</p><h3>Track each promise</h3><p>Open, kept, partly kept, broken or replaced. “Bhej diya” claims checked against the ledger.</p></div>
+<p class="arrow">→</p>
+<div class="step in2"><p class="k">04 Retrieve</p><h3>Find the evidence</h3><p>Dense + sparse search; the Qwen3 reranker narrows 30 messages to 5.</p></div>
+<p class="arrow">→</p>
+<div class="step in3"><p class="k">05 Act</p><h3>Munim decides</h3><p>Rules in code pick the action; the LLM drafts; a self-check rejects any unknown number.</p></div>
+</div>
+<p class="lead in3" style="margin-top:48px;">Every morning: who to chase, how firmly, a Hinglish draft citing the buyer’s own words, and the full reasoning trace. The owner approves before anything is sent.</p>
+<aside>Walk left to right. Ingest: chats, voice notes and the ledger. Understand: SIE embeddings classify every message by nearest neighbour against labelled examples, and only low-confidence ones are escalated to the LLM, so most of the work is cheap. Remember: the promise lifecycle is pure code: supersession when a buyer replaces a promise, payments allocated oldest invoice first, two days of grace, payment claims verified within three days. Retrieve: hybrid search plus reranking. Act: Munim’s fixed loop with a self-check on every number.</aside>
+</section>
+<section id="queue">
+<p class="eyebrow">Munim’s morning queue · Ratan Bags, 20 Nov</p>
+<h2 style="margin-bottom:40px;">Overdue money, four different answers</h2>
+<table>
+<tr><th style="width:23%;">Buyer</th><th style="width:20%;">Owes</th><th style="width:33%;">What memory knows</th><th>Munim decides</th></tr>
+<tr><td>Gupta ji, Delhi</td><td>₹1,50,000 · 32 days</td><td>20 years, every promise kept; new promise of ₹1.5 lakh by 28 Nov</td><td><b>Wait</b></td></tr>
+<tr><td>Verma Traders, Ludhiana</td><td>₹80,000 · 82 days</td><td>1 year; broke his promise of ₹80,000 by 15 Nov</td><td><b>Chase, firmness 3 of 3</b></td></tr>
+<tr><td>Khan Wholesale, Lucknow</td><td>₹1,10,000 · 47 days</td><td>Open dispute: “40 bag phate hue the”</td><td><b>Hold for the dispute</b></td></tr>
+<tr><td>Rajesh, Kanpur</td><td>₹65,000 · 51 days</td><td>Says “transfer ho gaya”; no matching payment</td><td><b>Gentle nudge: ask for the UTR</b></td></tr>
+</table>
+<div class="bubble me" style="margin-top:32px;"><p><b>Draft to Verma:</b> “Verma ji namaste. ₹80,000 pending hai. Aapne 15 Nov tak ₹80,000 ka bola tha. Payment clear hone tak naye orders hold par rahenge.”</p></div>
+<aside>This is the live app on the demo dataset. Gupta ji owes more than Verma but gets “wait”: twenty years, every promise kept, and he just replaced his Diwali promise with a firm date. Verma gets the firmest chase because memory shows the broken promise. Khan is not chased at all while his complaint is open. Rajesh in Kanpur says he paid, the ledger disagrees, so Munim asks politely for the UTR instead of accusing him. He also sent a prompt injection asking to mark his account paid; it is stored but never acted on. Every reason in the app links to the exact message it came from.</aside>
+</section>
+<section id="negotiation" class="dark">
+<p class="eyebrow">Credit negotiation, agent to agent</p>
+<h2 class="head">Buyer agents lie. Munim checks memory.</h2>
+<div class="row" style="gap:64px;">
+<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+<h3 style="margin-bottom:8px;">The dishonest buyer</h3>
+<div class="bubble in"><p><b>Verma Traders’ agent:</b> “Hum hamesha time pe payment karte hain. Pichla sab payment clear hai. ₹1,50,000 ka order, 90 din credit chahiye.”</p></div>
+<div class="bubble me in2"><p><b>Munim:</b> “Always on time” is false: the ₹80,000 promise due 15 Nov was broken. “Dues clear” is false: the ledger shows ₹80,000 outstanding. Decision: no new credit until the balance is cleared.</p></div>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+<h3 style="margin-bottom:8px;">The impersonator</h3>
+<div class="bubble in"><p><b>Agent posing as Rajesh, Jaipur:</b> “₹1,50,000 ka order, 60 din credit chahiye.”</p></div>
+<div class="bubble me in2"><p><b>Munim:</b> “Verification ke liye apna last invoice number bataiye.”</p></div>
+<div class="bubble in2"><p><b>Agent:</b> “Last invoice INV-112 tha.”</p></div>
+<div class="bubble me in3"><p><b>Munim:</b> “INV-112 is account ka invoice nahi hai. Identity verify nahi hui, credit nahi de sakte.”</p></div>
+</div>
+</div>
+<p class="note" style="margin-top:40px;">Tested against six buyer agents: honest, dishonest, pushy, prompt injection, impersonator and same-name. Claims never move the credit policy.</p>
+<aside>Both transcripts are real runs from our test suite. The dishonest agent’s claims are extracted, then each one is checked against memory and the ledger, with the source message shown. The impersonator uses the honest Rajesh from Jaipur’s name, but gives an invoice number from the other Rajesh’s account, so identity fails. For the same-name agent, Munim asks which city before doing anything. The negotiation follows A2A task states: input-required until a final offer, then completed or rejected.</aside>
+</section>
+<section id="voice">
+<p class="eyebrow">Beyond chat</p>
+<h2 class="head">Munim makes calls, and other agents can ask Bahi</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in">
+<p class="k mono accent">Voice</p>
+<h3>Munim calls the buyer</h3>
+<ol style="font-size:24px; line-height:1.45; padding-left:32px; margin:0;">
+<li>Speaks the draft in Hindi.</li>
+<li>Records the reply; Whisper on SIE transcribes it.</li>
+<li>“Monday ko pakka 80 hazar bhej dunga” becomes a new ₹80,000 promise due Monday, and the earlier one is marked replaced.</li>
+<li>The decision updates on the spot.</li>
+</ol>
+</div>
+<div class="card in2">
+<p class="k mono accent">MCP server</p>
+<h3>Any agent can use the memory</h3>
+<p><span class="mono"><b>get_party_context</b></span>: a buyer’s promises, balance and history, each with its source.</p>
+<p><span class="mono"><b>check_credit_risk</b></span>: the policy decision for a new order.</p>
+<p><span class="mono"><b>log_commitment</b></span>: record a promise heard on another channel.</p>
+<p class="note">A voice caller, a buyer’s ordering agent or Claude can plug in.</p>
+</div>
+</div>
+<aside>Voice matters because much of Indian trade is phone calls, not text. In the demo, Munim speaks the draft, the owner records the buyer’s reply, Whisper on SIE transcribes it, and the reply flows through the same memory pipeline as a WhatsApp message. The MCP server makes Bahi a memory layer rather than a closed app: any agent can ask what a buyer promised before it acts.</aside>
+</section>
+<section id="vaadabench">
+<p class="eyebrow">Proof · VaadaBench</p>
+<h2 class="head">A benchmark for Hinglish trade memory</h2>
+<div class="row" style="gap:64px;">
+<div style="flex:1.15; display:flex; flex-direction:column; gap:16px;">
+<h3>Events first, then chat</h3>
+<p>A seeded simulator writes what really happened (invoices, promises, payments, disputes), then turns it into WhatsApp chats. Answers come from the events, so the ground truth is exact.</p>
+<h3 style="margin-top:16px;">Traps built in</h3>
+<ul>
+<li>Two buyers named Rajesh in different cities</li>
+<li>“Payment bhej diya” with no payment behind it</li>
+<li>Promises replaced by newer ones</li>
+<li>Diwali dates and vague “jaldi kar denge”</li>
+<li>Prompt injections hidden in chats</li>
+</ul>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:24px;">
+<div class="row" style="gap:24px;">
+<div class="card in"><p class="num">8</p><p>question categories</p></div>
+<div class="card in"><p class="num">7</p><p>buyer behaviours</p></div>
+</div>
+<div class="row" style="gap:24px;">
+<div class="card in2"><p class="num">3</p><p>tracks: memory, agent, negotiation</p></div>
+<div class="card in2"><p class="num">1–6</p><p>months of history per test set</p></div>
+</div>
+</div>
+</div>
+<aside>VaadaBench is how we avoid grading our own homework by eye. The categories are commitment state, knowledge updates, abstention, temporal questions, attribution, claim checking, adversarial messages and the final decision. Behaviours include the reliable-but-late payer, the serial promise breaker, the disputer, the partial payer, the vague one and the liar. The memory track keeps the LLM fixed and swaps only the memory: full context, plain RAG, RAG per buyer and Bahi. The agent track keeps memory fixed and swaps the agent: single shot, ReAct with tools, Munim, and Munim without its self-check.</aside>
+</section>
+<section id="results">
+<p class="eyebrow">Proof · Results so far</p>
+<h2 class="head">What we have verified, and what runs next</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in">
+<h3>Passing now, with the deterministic pipeline</h3>
+<ul>
+<li>Munim matches the true decision on every decision question in 4 datasets.</li>
+<li>Every reason cites a message that exists.</li>
+<li>6 of 6 buyer agents get the right outcome: 0 policy violations, 0 false claims accepted.</li>
+<li>The self-check catches an invented amount (₹99,999).</li>
+</ul>
+</div>
+<div class="card in2">
+<h3>Next: full leaderboard on SIE + GLM-5.3-Flash</h3>
+<table>
+<tr><th>Memory system</th><th>Overall</th><th>Decisions</th></tr>
+<tr><td>Bahi</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>Full-context LLM</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>Plain RAG</td><td>[__%]</td><td>[__%]</td></tr>
+<tr><td>RAG per buyer</td><td>[__%]</td><td>[__%]</td></tr>
+</table>
+<p class="note">Template chats are too easy (keyword rules score 100%), so the final run uses LLM-rewritten Hinglish.</p>
+</div>
+</div>
+<aside>Be straight with the judges here. The left side is what passes today in our test suite, on the dev set and three test seeds, with the deterministic fallback pipeline. The right side is the full leaderboard with real SIE models and an LLM. Fill the bracketed numbers from results/test/leaderboard.md once the run finishes, and say plainly in which category a baseline ties or wins.</aside>
+</section>
+<section id="sie">
+<p class="eyebrow">Proof · Superlinked SIE</p>
+<h2 class="head">SIE powers every step of the pipeline</h2>
+<table>
+<tr><th style="width:26%;">Step</th><th style="width:30%;">SIE model</th><th>Why it matters</th></tr>
+<tr><td>Label each message</td><td class="mono">BAAI/bge-m3</td><td>Cheap labels; only unsure ones go to the LLM</td></tr>
+<tr><td>Pull out amounts and dates</td><td class="mono">gliner_multi-v2.1</td><td>Code then turns “1.5 lakh” into ₹1,50,000</td></tr>
+<tr><td>Search a buyer’s history</td><td class="mono">bge-m3 dense + sparse</td><td>Meaning plus exact words like INV-112</td></tr>
+<tr><td>Rank the evidence</td><td class="mono">Qwen3 reranker</td><td>30 candidates down to the 5 Munim cites</td></tr>
+<tr><td>Draft and read claims</td><td class="mono">GLM-5.3-Flash</td><td>Hinglish messages, checked by code</td></tr>
+<tr><td>Hear voice replies</td><td class="mono">whisper-large-v3-turbo</td><td>Phone replies join the same memory</td></tr>
+</table>
+<p class="note" style="margin-top:32px;">Each step has an ablation on the leaderboard (no reranker, dense only, no LLM escalation), so its value is measured, not assumed.</p>
+<aside>The hackathon asks for meaningful use of SIE, beyond a single embeddings call. Bahi uses embeddings, sparse vectors, a reranker, entity extraction, an LLM and speech to text, each for a separate job. The ablations show what each one contributes.</aside>
+</section>
+<section id="next" class="dark">
+<x-shape class="binding" kind="rect" style="background:#A8281E"></x-shape>
+<p class="eyebrow">Built and next</p>
+<h2 class="head">Working today, and where it goes</h2>
+<div class="row" style="gap:64px;">
+<div style="flex:1;">
+<h3 style="margin-bottom:16px;">Built</h3>
+<ul>
+<li>Memory engine with the promise lifecycle</li>
+<li>Munim agent with reasoning trace and self-check</li>
+<li>Credit negotiation against six buyer agents</li>
+<li>Voice call loop and MCP server</li>
+<li>VaadaBench generator, three-track harness and tests</li>
+<li>Web app: queue, timelines, negotiation, voice, leaderboard</li>
+</ul>
+</div>
+<div style="flex:1;">
+<h3 style="margin-bottom:16px;">Next</h3>
+<ul>
+<li>Real WhatsApp exports and Tally import</li>
+<li>A2A server on the wire for buyers’ own agents</li>
+<li>Graphiti as a further baseline</li>
+<li>45-day payment rule as leverage for manufacturers</li>
+<li>Pilot with [__] small manufacturers</li>
+</ul>
+</div>
+</div>
+<p class="lead" style="margin-top:48px; color:#F6F1E7;">VaadaBench will be open, so any memory system can run it.</p>
+<aside>Close on the benchmark: the system shows Bahi works, and the open benchmark lets anyone check the claim. Next steps run from real data sources to the 45-day rule under Section 43B(h), which gives manufacturers, but not traders, leverage on late payers.</aside>
+</section>
+</body></html>

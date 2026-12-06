@@ -1,0 +1,25 @@
+<section id="voice">
+<p class="eyebrow">Beyond chat</p>
+<h2 class="head">Munim makes calls, and other agents can ask Bahi</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in">
+<p class="k mono accent">Voice</p>
+<h3>Munim calls the buyer</h3>
+<ol style="font-size:24px; line-height:1.45; padding-left:32px; margin:0;">
+<li>Speaks the draft in Hindi.</li>
+<li>Records the reply; Whisper on SIE transcribes it.</li>
+<li>“Monday ko pakka 80 hazar bhej dunga” becomes a new ₹80,000 promise due Monday, and the earlier one is marked replaced.</li>
+<li>The decision updates on the spot.</li>
+</ol>
+</div>
+<div class="card in2">
+<p class="k mono accent">MCP server</p>
+<h3>Any agent can use the memory</h3>
+<p><span class="mono"><b>get_party_context</b></span>: a buyer’s promises, balance and history, each with its source.</p>
+<p><span class="mono"><b>check_credit_risk</b></span>: the policy decision for a new order.</p>
+<p><span class="mono"><b>log_commitment</b></span>: record a promise heard on another channel.</p>
+<p class="note">A voice caller, a buyer’s ordering agent or Claude can plug in.</p>
+</div>
+</div>
+<aside>Voice matters because much of Indian trade is phone calls, not text. In the demo, Munim speaks the draft, the owner records the buyer’s reply, Whisper on SIE transcribes it, and the reply flows through the same memory pipeline as a WhatsApp message. The MCP server makes Bahi a memory layer rather than a closed app: any agent can ask what a buyer promised before it acts.</aside>
+</section>

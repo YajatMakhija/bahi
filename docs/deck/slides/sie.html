@@ -1,0 +1,15 @@
+<section id="sie">
+<p class="eyebrow">Proof · Superlinked SIE</p>
+<h2 class="head">SIE powers every step of the pipeline</h2>
+<table>
+<tr><th style="width:26%;">Step</th><th style="width:30%;">SIE model</th><th>Why it matters</th></tr>
+<tr><td>Label each message</td><td class="mono">BAAI/bge-m3</td><td>Cheap labels; only unsure ones go to the LLM</td></tr>
+<tr><td>Pull out amounts and dates</td><td class="mono">gliner_multi-v2.1</td><td>Code then turns “1.5 lakh” into ₹1,50,000</td></tr>
+<tr><td>Search a buyer’s history</td><td class="mono">bge-m3 dense + sparse</td><td>Meaning plus exact words like INV-112</td></tr>
+<tr><td>Rank the evidence</td><td class="mono">Qwen3 reranker</td><td>30 candidates down to the 5 Munim cites</td></tr>
+<tr><td>Draft and read claims</td><td class="mono">GLM-5.3-Flash</td><td>Hinglish messages, checked by code</td></tr>
+<tr><td>Hear voice replies</td><td class="mono">whisper-large-v3-turbo</td><td>Phone replies join the same memory</td></tr>
+</table>
+<p class="note" style="margin-top:32px;">Each step has an ablation on the leaderboard (no reranker, dense only, no LLM escalation), so its value is measured, not assumed.</p>
+<aside>The hackathon asks for meaningful use of SIE, beyond a single embeddings call. Bahi uses embeddings, sparse vectors, a reranker, entity extraction, an LLM and speech to text, each for a separate job. The ablations show what each one contributes.</aside>
+</section>
