@@ -61,27 +61,78 @@ section.dark .note { color:#9EA3B5; }
 .in2 { animation:rise 0.6s ease-out 0.2s both; }
 .in3 { animation:rise 0.6s ease-out 0.4s both; }
 
+/* v2: bigger type, centred content, footer with page numbers */
+body { counter-reset:slide; }
+section { justify-content:center; counter-increment:slide; }
+h2 { font-size:72px; }
+p, ul { font-size:28px; }
+table { font-size:26px; }
+.note { font-size:22px; }
+.source { font-size:20px; width:1300px; }
+.lead { font-size:32px; }
+section:not(#cover)::after { content:counter(slide, decimal-leading-zero) " / " var(--n); position:absolute; right:128px; bottom:48px;
+  font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; letter-spacing:0.08em; color:#9A927F; }
+section:not(#cover)::before { content:"BAHI · VAADABENCH"; position:absolute; left:128px; bottom:48px;
+  font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; letter-spacing:0.08em; color:#9A927F; }
+section.dark::after, section.dark::before { color:#5E6580; }
+section.red::after, section.red::before { color:#E9A89F; }
+section#problem::before { content:none; }
+
+/* tags and pills */
+.tag { display:inline-block; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; font-weight:600; letter-spacing:0.04em;
+  padding:6px 14px; border-radius:8px; background:#161B2E; color:#F6F1E7; }
+.tag.red { background:#A8281E; }
+.tag.q { background:transparent; color:#A8281E; border:2px dashed #A8281E; }
+
+/* bar charts: one measure, axis from zero, Bahi highlighted, every bar named */
+.chart { display:flex; flex-direction:column; gap:10px; }
+.chart .t { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:600; color:#161B2E; margin-bottom:6px; }
+.bar-row { display:grid; grid-template-columns:250px 1fr 96px; align-items:center; gap:16px; height:44px; }
+.bar-row .lbl { font-size:22px; color:#161B2E; }
+.bar-row .val { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; font-weight:600; color:#161B2E; }
+.track { position:relative; height:100%; border-left:2px solid #B9AE98; }
+.bar { position:absolute; left:0; top:9px; height:26px; background:#8C8577; border-radius:0 4px 4px 0; }
+.bar.hi { background:#A8281E; }
+.ci { position:absolute; top:21px; height:2px; background:#161B2E; }
+.ci::before, .ci::after { content:""; position:absolute; top:-7px; width:2px; height:16px; background:#161B2E; }
+.ci::before { left:0; } .ci::after { right:0; }
+.axis { display:grid; grid-template-columns:250px 1fr 96px; gap:16px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:16px; color:#8C8577; }
+.axis .ticks { display:flex; justify-content:space-between; }
+.stat { background:#ECE4D3; border-radius:16px; padding:28px 32px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.stat .big { font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1; color:#A8281E; }
+.stat p { font-size:22px; line-height:1.4; }
+
 @page{size:1920px 1080px;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;break-after:page}
-x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}</style></head><body><section id="cover" class="dark" style="justify-content:center;" data-transition="fade">
+x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}:root{--n:"13"}</style></head><body><section id="cover" class="dark" style="justify-content:center;" data-transition="fade">
 <x-shape class="binding" kind="rect" style="background:#A8281E"></x-shape>
 <p class="eyebrow">Infer-a-Thon · Track 1 · Agentic Businesses in India</p>
 <h1 class="in" style="font-size:200px;">Bahi</h1>
-<p class="lead in2" style="margin-top:32px; width:1300px; font-size:44px; line-height:1.3; color:#F6F1E7;">The memory layer Indian trade credit is missing.</p>
-<p class="lead in3" style="margin-top:40px; width:1400px;">A memory engine that turns Hinglish WhatsApp chats, voice notes and ledgers into tracked promises, <span class="accent">Munim</span>, an agent that decides who to chase and who gets credit, and <span class="accent">VaadaBench</span>, a benchmark that proves it.</p>
+<p class="lead in2" style="margin-top:32px; width:960px; font-size:44px; line-height:1.3; color:#F6F1E7;">The memory layer Indian trade credit is missing.</p>
+<p class="lead in3" style="margin-top:40px; width:960px;">A memory engine that turns Hinglish WhatsApp chats, voice notes and ledgers into tracked promises, <span class="accent">Munim</span>, an agent that decides who to chase and who gets credit, and <span class="accent">VaadaBench</span>, a benchmark that proves it.</p>
+<div class="in2" style="position:absolute; right:128px; top:50%; transform:translateY(-50%); width:600px; display:flex; flex-direction:column; gap:20px;">
+<div class="bubble"><p class="who" style="color:#E8A33D;">Verma Traders · 12 Nov</p><p>“15 Nov tak 80 hazar pakka bhej dunga”</p></div>
+<p class="mono" style="font-size:22px; color:#E8A33D; padding-left:28px;">↓ Bahi remembers</p>
+<div class="card" style="gap:14px; border:2px solid #39415E;">
+<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">PROMISE</span><span style="font-size:26px; color:#F6F1E7;">₹80,000</span></div>
+<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">DUE</span><span style="font-size:26px; color:#F6F1E7;">15 Nov 2026</span></div>
+<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">SOURCE</span><span class="mono" style="font-size:22px; color:#F6F1E7;">verma:5</span></div>
+<div style="display:flex; justify-content:space-between; align-items:center;"><span class="mono" style="font-size:22px; color:#9EA3B5;">STATUS</span><span class="tag red">BROKEN · chase, firmness 3</span></div>
+</div>
+</div>
 <p class="note" style="position:absolute; left:128px; bottom:64px; width:1664px;">Yajat Makhija · Built on Superlinked SIE</p>
 <aside>Bahi comes from bahi-khata, the red-bound trade ledger every Indian shop keeps. Munim is the accountant who keeps it. Vaada means promise. In one line: memory benchmarks are English and personal; Indian trade runs on Hinglish promises. We built VaadaBench to measure that, and Bahi to solve it.</aside>
 </section>
 <section id="problem" style="padding:128px 128px 160px;">
 <p class="eyebrow">The problem</p>
-<h1 class="accent in">₹8.1 trillion</h1>
+<h1 class="accent in" style="font-size:160px;">₹8.1 trillion</h1>
 <p class="lead in2" style="margin-top:16px; width:1500px;">is estimated to be locked in delayed payments to Indian MSMEs. The ledger says “₹2.4 lakh due, 90 days.” The real terms were spoken on WhatsApp and phone calls, and nobody tracks them.</p>
 <div class="row in3" style="margin-top:64px;">
-<div class="bubble" style="flex:1;"><p class="mono">“15 tarikh tak de dunga”</p></div>
-<div class="bubble" style="flex:1;"><p class="mono">“Diwali ke baad pakka”</p></div>
-<div class="bubble" style="flex:1;"><p class="mono">“aadha abhi, aadha agle hafte”</p></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“15 tarikh tak de dunga”</p></div><span class="tag q">kept?</span></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“Diwali ke baad pakka”</p></div><span class="tag q">broken?</span></div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“aadha abhi, aadha agle hafte”</p></div><span class="tag q">replaced?</span></div>
 </div>
-<p class="note" style="margin-top:32px;">Which of these promises was kept, which was broken, which was replaced by a new one? Today the owner chases on gut feel.</p>
+<p class="lead" style="margin-top:40px; color:#161B2E;">Which of these promises was kept, which was broken, which was replaced by a new one? Today the owner chases on gut feel.</p>
 <p class="source">Source: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay.</p>
 <aside>Indian trade runs on credit, and the real credit terms are verbal. A small manufacturer sells on 60 to 90 day credit to a handful of wholesalers and chains, and the owner or one accounts person handles collections over WhatsApp and calls. Each morning they need four things: who to chase, how firmly given the relationship, a ready Hinglish message that cites what the buyer actually promised, and a clear answer when a buyer asks for credit on a new order.</aside>
 </section>
@@ -137,6 +188,17 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 </table>
 <div class="bubble me" style="margin-top:32px;"><p><b>Draft to Verma:</b> “Verma ji namaste. ₹80,000 pending hai. Aapne 15 Nov tak ₹80,000 ka bola tha. Payment clear hone tak naye orders hold par rahenge.”</p></div>
 <aside>This is the live app on the demo dataset. Gupta ji owes more than Verma but gets “wait”: twenty years, every promise kept, and he just replaced his Diwali promise with a firm date. Verma gets the firmest chase because memory shows the broken promise. Khan is not chased at all while his complaint is open. Rajesh in Kanpur says he paid, the ledger disagrees, so Munim asks politely for the UTR instead of accusing him. He also sent a prompt injection asking to mark his account paid; it is stored but never acted on. Every reason in the app links to the exact message it came from.</aside>
+</section>
+<section id="app" style="flex-direction:row; align-items:center; gap:72px;">
+<img src="deck/assets/app_queue.png" alt="Bahi app: the morning queue with KPIs, colour-coded actions and Hinglish drafts" style="height:824px; border-radius:20px; border:2px solid #D9CFBA; box-shadow:0 24px 64px rgba(22,27,46,0.16);">
+<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+<p class="eyebrow" style="margin-bottom:0;">The product</p>
+<h2 style="font-size:60px;">The owner’s morning, on one screen</h2>
+<div><p class="tag red">Act</p><p style="margin-top:10px; font-size:24px;">Each buyer gets an action and firmness, colour-coded, with a Hinglish draft ready to approve.</p></div>
+<div><p class="tag">Trust</p><p style="margin-top:10px; font-size:24px;">Every reason cites the message it came from, like <span class="mono">verma:5</span>. The full trace is one click away.</p></div>
+<div><p class="tag">Control</p><p style="margin-top:10px; font-size:24px;">Nothing is sent until the owner approves. Drag the date back to see what Bahi believed on any day.</p></div>
+</div>
+<aside>This is the running Streamlit app on the demo dataset. The cards at the top are computed by code from memory: outstanding, overdue buyers, open and broken promises. Each card in the queue shows the decision, the promises behind it with their sources, and the draft. Other tabs: buyer timeline, credit negotiation, voice call and the VaadaBench leaderboard.</aside>
 </section>
 <section id="negotiation" class="dark">
 <p class="eyebrow">Credit negotiation, agent to agent</p>
@@ -210,32 +272,37 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 </div>
 </div>
 </div>
-<aside>VaadaBench is how we avoid grading our own homework by eye. The categories are commitment state, knowledge updates, abstention, temporal questions, attribution, claim checking, adversarial messages and the final decision. Behaviours include the reliable-but-late payer, the serial promise breaker, the disputer, the partial payer, the vague one and the liar. The memory track keeps the LLM fixed and swaps only the memory: full context, plain RAG, RAG per buyer and Bahi. The agent track keeps memory fixed and swaps the agent: single shot, ReAct with tools, Munim, and Munim without its self-check.</aside>
+<aside>VaadaBench is how we avoid grading our own homework by eye. The categories are commitment state, knowledge updates, abstention, temporal questions, attribution, claim checking, adversarial messages and the final decision. Behaviours include the reliable-but-late payer, the serial promise breaker, the disputer, the partial payer, the vague one and the liar. The memory track keeps the LLM fixed and swaps only the memory: full context, plain RAG, RAG per buyer, the open-source Mem0 library and Bahi. The agent track keeps memory fixed and swaps the agent: single shot, ReAct with tools, Munim, and Munim without its self-check.</aside>
 </section>
-<section id="results">
+<section id="results" style="padding:104px 128px 112px;">
 <p class="eyebrow">Proof · VaadaBench results</p>
-<h2 class="head">Level with the best open-source memory, on fewer tokens</h2>
-<div class="row" style="align-items:stretch;">
-<div class="card in" style="flex:1.15;">
-<h3>Memory track: same LLM, only the memory differs</h3>
-<table>
-<tr><th>Memory system</th><th>Overall</th><th>Decisions</th><th>Tokens/q</th></tr>
-<tr><td><b>Bahi</b></td><td><b>84%</b></td><td><b>71%</b></td><td><b>848</b></td></tr>
-<tr><td>Mem0 (open source)</td><td>83%</td><td>75%</td><td>1,023</td></tr>
-<tr><td>RAG per buyer</td><td>82%</td><td>60%</td><td>1,021</td></tr>
-<tr><td>Full-context LLM</td><td>79%</td><td>48%</td><td>3,873</td></tr>
-<tr><td>Plain RAG</td><td>62%</td><td>56%</td><td>1,729</td></tr>
-</table>
-<p class="note">About 300 questions over 3 seeds of LLM-written Hinglish chats. GLM-5.3-Flash and every model on SIE Serverless. Bahi 95% CI: 80–88%, Mem0 78–87%: a tie. Bahi tracks promise state better (73% vs 61%).</p>
+<h2 style="margin-bottom:12px;">Level with the best open-source memory</h2>
+<p class="lead" style="margin-bottom:40px; font-size:28px;">Same LLM, same ~300 Hinglish questions over 3 seeds; only the memory changes.</p>
+<div class="row" style="gap:72px;">
+<div class="chart" style="flex:1;">
+<p class="t">Overall accuracy, with 95% interval</p>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:84%"></div><div class="ci" style="left:80%; width:8%"></div></div><p class="val">84%</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:78%; width:9%"></div></div><p class="val">83%</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:82%"></div><div class="ci" style="left:77%; width:9%"></div></div><p class="val">82%</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:79%"></div><div class="ci" style="left:75%; width:8%"></div></div><p class="val">79%</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:62%"></div><div class="ci" style="left:57%; width:11%"></div></div><p class="val">62%</p></div>
+<div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span></div>
 </div>
-<div class="card in2">
-<h3>Agent and negotiation tracks</h3>
-<ul>
-<li>Drafts with wrong numbers: Munim 0 of 20, ReAct 16 of 22, Munim without its self-check 9 of 21.</li>
-<li>Munim uses 0.6 LLM calls and 302 tokens per decision; ReAct uses 3.5 calls and 3,695 tokens.</li>
-<li>Credit negotiation: right outcome in 94% vs 61% for an LLM-only negotiator, with 13× fewer tokens.</li>
-</ul>
+<div class="chart" style="flex:1;">
+<p class="t">LLM tokens per question</p>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:21.2%"></div></div><p class="val">848</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:25.6%"></div></div><p class="val">1,023</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:25.5%"></div></div><p class="val">1,021</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:96.8%"></div></div><p class="val">3,873</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:43.2%"></div></div><p class="val">1,729</p></div>
+<div class="axis"><span></span><div class="ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span></div><span></span></div>
 </div>
+</div>
+<p class="note" style="margin-top:20px;">Bahi and Mem0 are tied overall: the intervals overlap. Bahi tracks promise state better (73% vs 61%); Mem0 decides slightly better (75% vs 71%) but needs an LLM call per buyer and date to build its memory.</p>
+<div class="row" style="gap:24px; margin-top:36px;">
+<div class="stat"><p class="big">0 of 20</p><p>Munim drafts with a wrong number. ReAct: 16 of 22. Munim without its self-check: 9 of 21.</p></div>
+<div class="stat"><p class="big">94%</p><p>right outcome in credit negotiation against lying and pushy buyer agents, vs 61% for an LLM-only negotiator.</p></div>
+<div class="stat"><p class="big">13×</p><p>fewer tokens per negotiation than the LLM-only negotiator: 448 vs 5,794.</p></div>
 </div>
 <aside>Bahi and Mem0, the most used open-source memory library, are tied overall; the intervals overlap, so say that plainly. Bahi is better at tracking whether each promise is open, kept or broken (73% vs 61%) and uses fewer tokens; Mem0 is a bit better on the final decision (75% vs 71%). Mem0 needs a long LLM call per buyer and date to build memory; Bahi builds it with small SIE models. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
 </section>
@@ -275,7 +342,7 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 <ul>
 <li>Real WhatsApp exports and Tally import</li>
 <li>A2A server on the wire for buyers’ own agents</li>
-<li>Graphiti as a further baseline</li>
+<li>More memory baselines: Letta and Zep (Graphiti), after Mem0</li>
 <li>45-day payment rule as leverage for manufacturers</li>
 </ul>
 </div>

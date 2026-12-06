@@ -1,27 +1,32 @@
-<section id="results">
+<section id="results" style="padding:104px 128px 112px;">
 <p class="eyebrow">Proof · VaadaBench results</p>
-<h2 class="head">Level with the best open-source memory, on fewer tokens</h2>
-<div class="row" style="align-items:stretch;">
-<div class="card in" style="flex:1.15;">
-<h3>Memory track: same LLM, only the memory differs</h3>
-<table>
-<tr><th>Memory system</th><th>Overall</th><th>Decisions</th><th>Tokens/q</th></tr>
-<tr><td><b>Bahi</b></td><td><b>84%</b></td><td><b>71%</b></td><td><b>848</b></td></tr>
-<tr><td>Mem0 (open source)</td><td>83%</td><td>75%</td><td>1,023</td></tr>
-<tr><td>RAG per buyer</td><td>82%</td><td>60%</td><td>1,021</td></tr>
-<tr><td>Full-context LLM</td><td>79%</td><td>48%</td><td>3,873</td></tr>
-<tr><td>Plain RAG</td><td>62%</td><td>56%</td><td>1,729</td></tr>
-</table>
-<p class="note">About 300 questions over 3 seeds of LLM-written Hinglish chats. GLM-5.3-Flash and every model on SIE Serverless. Bahi 95% CI: 80–88%, Mem0 78–87%: a tie. Bahi tracks promise state better (73% vs 61%).</p>
+<h2 style="margin-bottom:12px;">Level with the best open-source memory</h2>
+<p class="lead" style="margin-bottom:40px; font-size:28px;">Same LLM, same ~300 Hinglish questions over 3 seeds; only the memory changes.</p>
+<div class="row" style="gap:72px;">
+<div class="chart" style="flex:1;">
+<p class="t">Overall accuracy, with 95% interval</p>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:84%"></div><div class="ci" style="left:80%; width:8%"></div></div><p class="val">84%</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:78%; width:9%"></div></div><p class="val">83%</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:82%"></div><div class="ci" style="left:77%; width:9%"></div></div><p class="val">82%</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:79%"></div><div class="ci" style="left:75%; width:8%"></div></div><p class="val">79%</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:62%"></div><div class="ci" style="left:57%; width:11%"></div></div><p class="val">62%</p></div>
+<div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span></div>
 </div>
-<div class="card in2">
-<h3>Agent and negotiation tracks</h3>
-<ul>
-<li>Drafts with wrong numbers: Munim 0 of 20, ReAct 16 of 22, Munim without its self-check 9 of 21.</li>
-<li>Munim uses 0.6 LLM calls and 302 tokens per decision; ReAct uses 3.5 calls and 3,695 tokens.</li>
-<li>Credit negotiation: right outcome in 94% vs 61% for an LLM-only negotiator, with 13× fewer tokens.</li>
-</ul>
+<div class="chart" style="flex:1;">
+<p class="t">LLM tokens per question</p>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:21.2%"></div></div><p class="val">848</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:25.6%"></div></div><p class="val">1,023</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:25.5%"></div></div><p class="val">1,021</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:96.8%"></div></div><p class="val">3,873</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:43.2%"></div></div><p class="val">1,729</p></div>
+<div class="axis"><span></span><div class="ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span></div><span></span></div>
 </div>
+</div>
+<p class="note" style="margin-top:20px;">Bahi and Mem0 are tied overall: the intervals overlap. Bahi tracks promise state better (73% vs 61%); Mem0 decides slightly better (75% vs 71%) but needs an LLM call per buyer and date to build its memory.</p>
+<div class="row" style="gap:24px; margin-top:36px;">
+<div class="stat"><p class="big">0 of 20</p><p>Munim drafts with a wrong number. ReAct: 16 of 22. Munim without its self-check: 9 of 21.</p></div>
+<div class="stat"><p class="big">94%</p><p>right outcome in credit negotiation against lying and pushy buyer agents, vs 61% for an LLM-only negotiator.</p></div>
+<div class="stat"><p class="big">13×</p><p>fewer tokens per negotiation than the LLM-only negotiator: 448 vs 5,794.</p></div>
 </div>
 <aside>Bahi and Mem0, the most used open-source memory library, are tied overall; the intervals overlap, so say that plainly. Bahi is better at tracking whether each promise is open, kept or broken (73% vs 61%) and uses fewer tokens; Mem0 is a bit better on the final decision (75% vs 71%). Mem0 needs a long LLM call per buyer and date to build memory; Bahi builds it with small SIE models. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
 </section>

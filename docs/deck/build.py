@@ -9,6 +9,7 @@ links = "".join(f'<link rel="stylesheet" href="{f["href"]}">' for f in deck["fac
 extra = """@page{size:1920px 1080px;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;break-after:page}
 x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}"""
+extra += f':root{{--n:"{len(deck["order"]):02d}"}}'
 body = "".join((D / "slides" / f"{i}.html").read_text(encoding="utf-8") for i in deck["order"])
 html = D.parent / "Bahi_Pitch_Deck.html"
 html.write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{deck["title"]}</title>{links}'
