@@ -1,6 +1,6 @@
 """Every SIE call and every LLM call lives here. Disk-cached so reruns are free and deterministic.
 
-Online needs SIE_API_KEY. Without it, embeddings fall back to hashed char n-grams, rerank keeps order,
+Online needs SIE_API_KEY (Serverless) or SIE_URL (self-hosted server, e.g. http://localhost:8080). Without either, embeddings fall back to hashed char n-grams, rerank keeps order,
 and the LLM returns None (callers use templates), so the pipeline still runs end to end offline.
 """
 import hashlib
@@ -23,23 +23,25 @@ EMBED = "BAAI/bge-m3"
 RERANK = os.getenv("RERANK_MODEL", "Qwen/Qwen3-Reranker-0.6B")
 NER = "urchade/gliner_multi-v2.1"
 ASR = "openai/whisper-large-v3-turbo"
-LLM_MODEL = os.getenv("LLM_MODEL", "zai-org/GLM-5.3-Flash")
-ONLINE = bool(os.getenv("SIE_API_KEY"))
-LLM_ON = bool(os.getenv("LLM_API_KEY") or ONLINE)
+LLM_MODEL = os.getenv("LLM_MODEL", "zai-org/GLM-5.3-Flash:relay")
+SIE_URL = os.getenv("SIE_URL")  # self-hosted: docker run --gpus all -p 8080:8080 ghcr.io/superlinked/sie-server:latest-cuda12-default
+ONLINE = bool(os.getenv("SIE_API_KEY") or SIE_URL)
+THINK = int(os.getenv("THINK_TOKENS", 1024))  # GLM thinks first and its reasoning counts toward max_tokens; billed only if used
+LLM_ON = bool(os.getenv("LLM_API_KEY") or os.getenv("SIE_API_KEY") or os.getenv("LLM_BASE_URL"))
 
 CACHE = Path(".cache")
 CACHE.mkdir(exist_ok=True)
 _EMB_FILE = CACHE / "emb.pkl"  # local cache this process writes itself; never load a pickle from elsewhere
 _emb = pickle.loads(_EMB_FILE.read_bytes()) if _EMB_FILE.exists() else {}
 _client = None
-STATS = {"encode": 0, "score": 0, "extract": 0, "llm": 0, "llm_cached": 0, "tokens": 0}
+STATS = {"encode": 0, "score": 0, "extract": 0, "llm": 0, "llm_cached": 0, "tokens": 0, "credits": 0.0}
 
 
 def client():
     global _client
     if _client is None:
         from sie_sdk import SIEClient
-        _client = SIEClient()
+        _client = SIEClient(SIE_URL, timeout_s=600) if SIE_URL else SIEClient()
     return _client
 
 
@@ -115,7 +117,7 @@ def entities(texts, labels):
 def _llm_client():
     from openai import OpenAI
     return OpenAI(base_url=os.getenv("LLM_BASE_URL", "https://api.superlinked.com/v1"),
-                  api_key=os.getenv("LLM_API_KEY") or os.getenv("SIE_API_KEY"), max_retries=4, timeout=120)
+                  api_key=os.getenv("LLM_API_KEY") or os.getenv("SIE_API_KEY") or "local", max_retries=4, timeout=120)
 
 
 usage = threading.local()  # per-thread counters so the harness can attribute tokens to one task
@@ -136,7 +138,7 @@ def chat_messages(messages, max_tokens=600):
     else:
         for attempt in range(4):
             try:
-                r = _llm_client().chat.completions.create(model=LLM_MODEL, temperature=0, max_tokens=max_tokens, messages=messages)
+                r = _llm_client().chat.completions.create(model=LLM_MODEL, temperature=0, max_tokens=max_tokens + THINK, messages=messages)
                 break
             except Exception:  # noqa: BLE001 - rate limits / transient 5xx: back off, then give up loudly
                 if attempt == 3:
@@ -146,6 +148,7 @@ def chat_messages(messages, max_tokens=600):
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
         STATS["llm"] += 1
         STATS["tokens"] += getattr(r.usage, "total_tokens", 0) or 0
+        STATS["credits"] += float((getattr(r.usage, "model_extra", None) or {}).get("credits_charged_decimal") or 0)  # what Serverless billed
         f.parent.mkdir(exist_ok=True)
         f.write_text(json.dumps({"text": text}, ensure_ascii=False), encoding="utf-8")
     # token estimate counts cached calls too, so cost columns don't depend on cache state
@@ -174,6 +177,11 @@ def chat_json(system, user, max_tokens=600):
 
 
 def transcribe(audio_bytes, filename="note.wav"):
-    """Whisper large-v3-turbo on SIE Serverless (OpenAI-compatible /v1/audio/transcriptions)."""
+    """Whisper large-v3-turbo: self-hosted SIE via extract, else Serverless (OpenAI-compatible /v1/audio/transcriptions)."""
+    if SIE_URL:
+        from sie_sdk.types import Item
+        r = client().extract(ASR, Item(audio=audio_bytes))
+        r = r[0] if isinstance(r, list) else r
+        return r.get("text") or " ".join(e["text"] for e in r.get("entities", []))
     r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes))
     return r.text
