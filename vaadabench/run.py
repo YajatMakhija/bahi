@@ -75,7 +75,16 @@ def ctx_bahi(mem, q, as_of):
     return f"Bahi memory for this buyer (computed from chats + ledger):\n{json.dumps(view, ensure_ascii=False)}\n\nTop evidence:\n{ev}"
 
 
-CTX = {"full_context": ctx_full, "rag": lambda m, q, a: _rag(m, q, a, False), "rag_buyer": lambda m, q, a: _rag(m, q, a, True), "bahi": ctx_bahi}
+OSS = {}  # question id -> Mem0 memories for the seed being run
+
+
+def ctx_mem0(mem, q, as_of):
+    ledger = "\n".join(l for l in ledger_text(mem, as_of).splitlines() if f"buyer={q['buyer']} " in l)
+    hits = "\n".join(f"- {h}" for h in OSS.get(q["id"], []))
+    return f"Buyers:\n{buyers_text(mem)}\n\nLedger:\n{ledger}\n\nMem0 memories for this buyer (top 10):\n{hits}"
+
+
+CTX = {"mem0": ctx_mem0, "full_context": ctx_full, "rag": lambda m, q, a: _rag(m, q, a, False), "rag_buyer": lambda m, q, a: _rag(m, q, a, True), "bahi": ctx_bahi}
 
 
 def answer(system, mem, q):
@@ -119,7 +128,7 @@ def true_facts(seed_dir, split):
     return facts, meta
 
 
-def run_seed(seed_dir, split, tracks, workers, ablations):
+def run_seed(seed_dir, split, tracks, workers, ablations, oss=False):
     mem = Memory(seed_dir)
     gold = {g["id"]: g for g in map(json.loads, (seed_dir / "hidden" / "answers.jsonl").read_text().splitlines())}
     qs = [json.loads(l) for l in (seed_dir / "questions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -131,7 +140,11 @@ def run_seed(seed_dir, split, tracks, workers, ablations):
             res["pipeline"][k] = pipeline_report(m, seed_dir / "hidden")
     with ThreadPoolExecutor(workers) as ex:
         if "memory" in tracks:
-            jobs = [(s, mems.get(s, mem), q) for s in MEMORY_SYSTEMS + (list(ABLATIONS) if ablations else []) for q in qs]
+            if oss:
+                from vaadabench.oss_memory import mem0_hits
+                OSS.clear()
+                OSS.update(mem0_hits(seed_dir, mem, qs))
+            jobs = [(s, mems.get(s, mem), q) for s in MEMORY_SYSTEMS + (["mem0"] if oss else []) + (list(ABLATIONS) if ablations else []) for q in qs]
             for r in ex.map(lambda j: answer(*j), jobs):
                 g = gold[r["id"]]
                 res["memory"].append({**r, "cat": g["cat"], "gold": g["answer"], "ok": correct(g["cat"], r["pred"], g["answer"])})
@@ -232,7 +245,7 @@ def charts(out, mem_rows, har_rows, cats):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     if mem_rows:
-        systems = [s for s in dict.fromkeys(r["system"] for r in mem_rows) if s in MEMORY_SYSTEMS]
+        systems = [s for s in dict.fromkeys(r["system"] for r in mem_rows) if s in MEMORY_SYSTEMS + ["mem0"]]
         fig, ax = plt.subplots(figsize=(12, 4.2))
         w = 0.8 / len(systems)
         for i, s in enumerate(systems):
@@ -309,6 +322,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=0, help="only the first N seeds (0 = all)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--ablations", action="store_true", help="also run Bahi ablations in the memory track")
+    ap.add_argument("--oss", action="store_true", help="also run open-source memory libraries (Mem0) in the memory track")
     ap.add_argument("--report", action="store_true", help="only rebuild the robustness chart from saved results")
     a = ap.parse_args()
     if a.report:
@@ -318,7 +332,7 @@ def main():
     seeds = []
     for d in dirs[: a.seeds or None]:
         t = time.time()
-        seeds.append(run_seed(d, a.split, a.tracks.split(","), a.workers, a.ablations))
+        seeds.append(run_seed(d, a.split, a.tracks.split(","), a.workers, a.ablations, a.oss))
         mem_ok = {}
         for r in seeds[-1]["memory"]:
             mem_ok.setdefault(r["system"], []).append(r["ok"])

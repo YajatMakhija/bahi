@@ -1,17 +1,18 @@
 <section id="results">
 <p class="eyebrow">Proof · VaadaBench results</p>
-<h2 class="head">Most accurate memory, at a fraction of the tokens</h2>
+<h2 class="head">Level with the best open-source memory, on fewer tokens</h2>
 <div class="row" style="align-items:stretch;">
 <div class="card in" style="flex:1.15;">
 <h3>Memory track: same LLM, only the memory differs</h3>
 <table>
 <tr><th>Memory system</th><th>Overall</th><th>Decisions</th><th>Tokens/q</th></tr>
 <tr><td><b>Bahi</b></td><td><b>84%</b></td><td><b>71%</b></td><td><b>848</b></td></tr>
+<tr><td>Mem0 (open source)</td><td>83%</td><td>75%</td><td>1,023</td></tr>
 <tr><td>RAG per buyer</td><td>82%</td><td>60%</td><td>1,021</td></tr>
 <tr><td>Full-context LLM</td><td>79%</td><td>48%</td><td>3,873</td></tr>
 <tr><td>Plain RAG</td><td>62%</td><td>56%</td><td>1,729</td></tr>
 </table>
-<p class="note">About 300 questions over 3 seeds of LLM-written Hinglish chats. GLM-5.3-Flash and every model on SIE Serverless. Bahi 95% CI: 80–88%.</p>
+<p class="note">About 300 questions over 3 seeds of LLM-written Hinglish chats. GLM-5.3-Flash and every model on SIE Serverless. Bahi 95% CI: 80–88%, Mem0 78–87%: a tie. Bahi tracks promise state better (73% vs 61%).</p>
 </div>
 <div class="card in2">
 <h3>Agent and negotiation tracks</h3>
@@ -22,5 +23,5 @@
 </ul>
 </div>
 </div>
-<aside>Bahi leads overall and clearly on the final decision (71% vs 60% for the best baseline), and it is the only system that knows when no date was given. Buyer-scoped RAG is close overall, and the confidence intervals overlap, so say that plainly. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
+<aside>Bahi and Mem0, the most used open-source memory library, are tied overall; the intervals overlap, so say that plainly. Bahi is better at tracking whether each promise is open, kept or broken (73% vs 61%) and uses fewer tokens; Mem0 is a bit better on the final decision (75% vs 71%). Mem0 needs a long LLM call per buyer and date to build memory; Bahi builds it with small SIE models. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
 </section>

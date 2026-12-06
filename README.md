@@ -25,12 +25,15 @@ Without `SIE_API_KEY`, everything still runs with offline fallbacks (keyword cla
 
 ## Results (VaadaBench test, 3 seeds, ~300 questions, GLM-5.3-Flash + SIE Serverless)
 
-| Memory system | Overall (95% CI) | Decisions | Tokens/question |
-|---|---|---|---|
-| **Bahi** | **84%** (80-88%) | **71%** | **848** |
-| RAG per buyer | 82% (77-86%) | 60% | 1,021 |
-| Full-context LLM | 79% (75-83%) | 48% | 3,873 |
-| Plain RAG | 62% (57-68%) | 56% | 1,729 |
+| Memory system | Overall (95% CI) | Commitment state | Decisions | Tokens/question |
+|---|---|---|---|---|
+| **Bahi** | **84%** (80-88%) | **73%** | 71% | **848** |
+| [Mem0](https://github.com/mem0ai/mem0) (open source) | 83% (78-87%) | 61% | **75%** | 1,023 |
+| RAG per buyer | 82% (77-86%) | 73% | 60% | 1,021 |
+| Full-context LLM | 79% (75-83%) | 71% | 48% | 3,873 |
+| Plain RAG | 62% (57-68%) | 20% | 56% | 1,729 |
+
+Bahi and Mem0 are tied overall (the intervals overlap). Bahi is better at tracking each promise's state (73% vs 61%) and uses 17% fewer tokens per question; Mem0 is better on decisions (75% vs 71%) and claim checks. Mem0 also needs a long LLM call for every buyer and date to build its memory (78 calls); Bahi builds its memory with small SIE models and sends 18% of messages to the LLM. Run it yourself: `uv run --extra baselines python -m vaadabench.run --split test --seeds 3 --oss`.
 
 - Drafts with wrong numbers: Munim 0/20, ReAct 16/22, Munim without self-check 9/21.
 - Credit negotiation: correct outcome 94% (Munim) vs 61% (LLM-only negotiator), 13x fewer tokens; 2 of 15 false claims got through.

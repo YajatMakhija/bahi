@@ -8,6 +8,7 @@
 | **rag** | 62% (57%-68%) | 20% | 17% | 100% | 98% | 94% | 100% | 100% | 56% | 1,729 |
 | **rag_buyer** | 82% (77%-86%) | 73% | 62% | 50% | 100% | 100% | 100% | 100% | 60% | 1,021 |
 | **bahi** | 84% (80%-88%) | 73% | 67% | 100% | 100% | 100% | 88% | 100% | 71% | 848 |
+| **mem0** | 83% (78%-87%) | 61% | 71% | 100% | 100% | 100% | 100% | 100% | 75% | 1,023 |
 
 ## Harness track (memory fixed = Bahi; only the agent differs)
 
@@ -32,3 +33,5 @@
 | bahi | 82% | 64% | 18% |
 
 Messages ingested: 289. SIE + LLM calls this run: `{"encode": 222, "score": 268, "extract": 2, "llm": 985, "llm_cached": 793, "tokens": 2953951, "credits": 68643.0}`
+
+Mem0 (mem0ai 2.2.1, github.com/mem0ai/mem0) was added in a later run with the same LLM, embeddings and questions; the other systems' answers came from the disk cache. Mem0's memory-building LLM calls (one per buyer and date, 78 in all) are not in the counts above.
