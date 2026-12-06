@@ -10,6 +10,6 @@
 <tr><td>Draft and read claims</td><td class="mono">GLM-5.3-Flash</td><td>Hinglish messages, checked by code</td></tr>
 <tr><td>Hear voice replies</td><td class="mono">whisper-large-v3-turbo</td><td>Phone replies join the same memory</td></tr>
 </table>
-<p class="note" style="margin-top:32px;">Each step has an ablation on the leaderboard (no reranker, dense only, no LLM escalation), so its value is measured, not assumed.</p>
-<aside>The hackathon asks for meaningful use of SIE, beyond a single embeddings call. Bahi uses embeddings, sparse vectors, a reranker, entity extraction, an LLM and speech to text, each for a separate job. The ablations show what each one contributes.</aside>
+<p class="note" style="margin-top:32px;">The harness can switch each step off (no reranker, dense only, no LLM escalation) to measure what it adds.</p>
+<aside>The hackathon asks for meaningful use of SIE, beyond a single embeddings call. Bahi uses embeddings, sparse vectors, a reranker, entity extraction, an LLM and speech to text, each for a separate job. The harness has ablations for each one; we have not run them yet.</aside>
 </section>

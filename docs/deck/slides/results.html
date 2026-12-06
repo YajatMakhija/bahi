@@ -1,27 +1,26 @@
 <section id="results">
-<p class="eyebrow">Proof · Results so far</p>
-<h2 class="head">What we have verified, and what runs next</h2>
+<p class="eyebrow">Proof · VaadaBench results</p>
+<h2 class="head">Most accurate memory, at a fraction of the tokens</h2>
 <div class="row" style="align-items:stretch;">
-<div class="card in">
-<h3>Passing now, with the deterministic pipeline</h3>
-<ul>
-<li>Munim matches the true decision on every decision question in 4 datasets.</li>
-<li>Every reason cites a message that exists.</li>
-<li>6 of 6 buyer agents get the right outcome: 0 policy violations, 0 false claims accepted.</li>
-<li>The self-check catches an invented amount (₹99,999).</li>
-</ul>
+<div class="card in" style="flex:1.15;">
+<h3>Memory track: same LLM, only the memory differs</h3>
+<table>
+<tr><th>Memory system</th><th>Overall</th><th>Decisions</th><th>Tokens/q</th></tr>
+<tr><td><b>Bahi</b></td><td><b>84%</b></td><td><b>71%</b></td><td><b>848</b></td></tr>
+<tr><td>RAG per buyer</td><td>82%</td><td>60%</td><td>1,021</td></tr>
+<tr><td>Full-context LLM</td><td>79%</td><td>48%</td><td>3,873</td></tr>
+<tr><td>Plain RAG</td><td>62%</td><td>56%</td><td>1,729</td></tr>
+</table>
+<p class="note">About 300 questions over 3 seeds of LLM-written Hinglish chats. GLM-5.3-Flash and every model on SIE Serverless. Bahi 95% CI: 80–88%.</p>
 </div>
 <div class="card in2">
-<h3>Next: full leaderboard on SIE + GLM-5.3-Flash</h3>
-<table>
-<tr><th>Memory system</th><th>Overall</th><th>Decisions</th></tr>
-<tr><td>Bahi</td><td>[__%]</td><td>[__%]</td></tr>
-<tr><td>Full-context LLM</td><td>[__%]</td><td>[__%]</td></tr>
-<tr><td>Plain RAG</td><td>[__%]</td><td>[__%]</td></tr>
-<tr><td>RAG per buyer</td><td>[__%]</td><td>[__%]</td></tr>
-</table>
-<p class="note">Template chats are too easy (keyword rules score 100%), so the final run uses LLM-rewritten Hinglish.</p>
+<h3>Agent and negotiation tracks</h3>
+<ul>
+<li>Drafts with wrong numbers: Munim 0 of 20, ReAct 16 of 22, Munim without its self-check 9 of 21.</li>
+<li>Munim uses 0.6 LLM calls and 302 tokens per decision; ReAct uses 3.5 calls and 3,695 tokens.</li>
+<li>Credit negotiation: right outcome in 94% vs 61% for an LLM-only negotiator, with 13× fewer tokens.</li>
+</ul>
 </div>
 </div>
-<aside>Be straight with the judges here. The left side is what passes today in our test suite, on the dev set and three test seeds, with the deterministic fallback pipeline. The right side is the full leaderboard with real SIE models and an LLM. Fill the bracketed numbers from results/test/leaderboard.md once the run finishes, and say plainly in which category a baseline ties or wins.</aside>
+<aside>Bahi leads overall and clearly on the final decision (71% vs 60% for the best baseline), and it is the only system that knows when no date was given. Buyer-scoped RAG is close overall, and the confidence intervals overlap, so say that plainly. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
 </section>

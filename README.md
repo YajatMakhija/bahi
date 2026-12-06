@@ -23,6 +23,19 @@ uv run python -m bahi.mcp_server                       # MCP tools over stdio
 
 Without `SIE_API_KEY`, everything still runs with offline fallbacks (keyword classifier, hashed embeddings, template drafts). The leaderboard needs an LLM.
 
+## Results (VaadaBench test, 3 seeds, ~300 questions, GLM-5.3-Flash + SIE Serverless)
+
+| Memory system | Overall (95% CI) | Decisions | Tokens/question |
+|---|---|---|---|
+| **Bahi** | **84%** (80-88%) | **71%** | **848** |
+| RAG per buyer | 82% (77-86%) | 60% | 1,021 |
+| Full-context LLM | 79% (75-83%) | 48% | 3,873 |
+| Plain RAG | 62% (57-68%) | 56% | 1,729 |
+
+- Drafts with wrong numbers: Munim 0/20, ReAct 16/22, Munim without self-check 9/21.
+- Credit negotiation: correct outcome 94% (Munim) vs 61% (LLM-only negotiator), 13x fewer tokens; 2 of 15 false claims got through.
+- Full tables and charts: [results/test/leaderboard.md](results/test/leaderboard.md). Whole run cost about $1 of SIE credits.
+
 ## How SIE is used
 
 All of it runs on SIE Serverless under one API key.
