@@ -277,7 +277,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
     </div>
     <div class="box result" id="v-result"><p class="stepl">After the call · what Bahi does</p><p class="none" style="padding:0">Play the call to see Bahi update the books.</p></div>
   </div>
-  <p class="small" id="c-note">Voices: your browser's built-in Hindi voice, reading Bahi's real draft and Munim's reply. In the full app the buyer's answer is recorded and turned into text by Whisper on Superlinked SIE before it goes into memory.</p>
+  <p class="small" id="c-note">Pre-recorded with Microsoft neural Hindi voices. Munim's reminder is Bahi's real draft. Verma's recorded answer was run through the app's voice path: Whisper on Superlinked SIE turned it into text (mistakes included), Bahi read it into memory, and Munim decided again. Names and data are sample data.</p>
 </div></section>
 
 <section id="proof"><div class="wrap">
@@ -468,11 +468,12 @@ function drawVoice() {
   $("#c-go").onclick = () => run ? stopCall() : playCall();
 }
 
-function result(r) {
+function result(r) {  // r: Bahi's output for what it heard on the call
   const V = D.voice;
   return `<p class="stepl">After the call · what Bahi does</p>
-    <div class="flow"><span>🎙 Verma's answer</span>→<span>text</span>→<span>Bahi's memory</span>→<span>new decision</span></div>
-    <p style="margin:0 0 6px">Heard <b>${LABEL[r.label] || esc(r.label)}</b>: “${esc(r.text)}”</p>
+    <div class="flow"><span>🎙 Verma's answer</span>→<span>Whisper on SIE</span>→<span>Bahi's memory</span>→<span>new decision</span></div>
+    <p style="margin:0 0 6px">${r.heard ? "Whisper heard" : "Heard"}: “${esc(r.heard || r.text)}”</p>
+    <p style="margin:0 0 6px">Bahi files it as <b>${LABEL[r.label] || esc(r.label)}</b>.</p>
     <div class="change">Before the call: ${pill(V.before.action)} ${dots(V.before.action, V.before.firmness)} <b>→</b> Now: ${pill(r.action)} ${dots(r.action, r.firmness)}</div>
     <div class="why">${WHY[r.label] || ""}</div>
     <div class="draft-l">Promises now</div>${promiseRows(r.promises.slice(-3))}
@@ -525,7 +526,7 @@ async function playCall() {
     const el = box.lastElementChild; box.scrollTop = box.scrollHeight;
     await speak(line, id);
     el.classList.remove("now"); el.querySelector(".eq").remove();
-    if (line.reply) $("#v-result").innerHTML = result(r);
+    if (line.reply) $("#v-result").innerHTML = result(line.bahi ? { ...line.bahi, heard: line.whisper } : r);
     await sleep(350);
   }
   if (id !== run) return;

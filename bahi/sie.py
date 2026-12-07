@@ -176,12 +176,25 @@ def chat_json(system, user, max_tokens=600):
     return parse_json(chat(system, user, max_tokens))
 
 
+ASR_STYLE = "Haan ji, namaste. Bill mil gaya hai, thoda time chahiye, kal tak dekh lete hain. Theek hai ji."  # nudges Roman Hinglish
+ROMANIZE = ("Transliterate this Hindi/Hinglish phone-call transcript into Roman-script Hinglish, the way Indians type on WhatsApp. "
+            "Keep every word and number exactly; write numbers as digits; do not translate, add, drop or correct anything. Reply with the text only.")
+
+
+def romanize(text):
+    """Bahi's parser reads Hinglish as typed (Roman script); Whisper often writes Hindi in Devanagari."""
+    if not re.search(r"[ऀ-ॿ]", text or "") or not LLM_ON:
+        return text
+    return (chat(ROMANIZE, text, max_tokens=300) or text).strip()
+
+
 def transcribe(audio_bytes, filename="note.wav"):
-    """Whisper large-v3-turbo: self-hosted SIE via extract, else Serverless (OpenAI-compatible /v1/audio/transcriptions)."""
+    """Whisper large-v3-turbo: self-hosted SIE via extract, else Serverless (OpenAI-compatible /v1/audio/transcriptions).
+    Returns Roman-script Hinglish so the memory pipeline reads a call like a chat message."""
     if SIE_URL:
         from sie_sdk.types import Item
         r = client().extract(ASR, Item(audio=audio_bytes))
         r = r[0] if isinstance(r, list) else r
-        return r.get("text") or " ".join(e["text"] for e in r.get("entities", []))
-    r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes))
-    return r.text
+        return romanize(r.get("text") or " ".join(e["text"] for e in r.get("entities", [])))
+    r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes), prompt=ASR_STYLE)
+    return romanize(r.text.strip())

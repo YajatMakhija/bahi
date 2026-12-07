@@ -80,6 +80,7 @@ All of it runs on SIE Serverless under one API key.
 | Evidence reranking (top 30 → 5) | `Qwen/Qwen3-Reranker-0.6B` | `score` |
 | Hinglish drafts and benchmark answers | `zai-org/GLM-5.3-Flash` | OpenAI-compatible chat |
 | Voice: buyer's spoken reply → text | `openai/whisper-large-v3-turbo` | `/v1/audio/transcriptions` |
+| Voice: Devanagari transcript → Roman Hinglish, so a call reads like a chat | `zai-org/GLM-5.3-Flash` | OpenAI-compatible chat |
 
 Date resolution ("15 tarikh", "Monday pakka", "Diwali ke baad"), promise status, reliability and policy are plain code in [bahi/rules.py](bahi/rules.py) and [bahi/memory.py](bahi/memory.py).
 
