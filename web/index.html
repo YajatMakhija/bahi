@@ -33,9 +33,6 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:8px 16px; border-
 @media (max-width:760px) { nav a.l { display:none; } }
 
 /* hero */
-.hero { padding:72px 0 80px; }
-.hero .wrap { display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; }
-.hero h1 { font-size:60px; line-height:1.03; margin:0 0 20px; }
 .hero h1 em { font-style:normal; color:var(--red); }
 .hero p.sub { font-size:20px; color:#3C4152; margin:0 0 30px; }
 .btns { display:flex; gap:12px; flex-wrap:wrap; }
@@ -50,7 +47,52 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:8px 16px; border-
 .record .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line); font-size:15px; }
 .record .row:last-child { border:0; }
 .record .k { color:var(--muted); font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
-@media (max-width:900px) { .hero .wrap { grid-template-columns:1fr; } .hero h1 { font-size:44px; } }
+@media (max-width:900px) { .hgrid { grid-template-columns:1fr !important; } }
+
+/* hero v2 */
+.hero { padding:64px 0 40px; position:relative; overflow:hidden; }
+.hero::before { content:""; position:absolute; width:620px; height:620px; right:-160px; top:-200px; border-radius:50%;
+  background:radial-gradient(circle, rgba(232,163,61,.28), rgba(232,163,61,0) 65%); animation:glow 9s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes glow { to { transform:translate(-60px,50px) scale(1.12); } }
+.hero .wrap { position:relative; }
+.tag { display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:500; margin-bottom:18px; }
+.tag .dot { width:8px; height:8px; border-radius:50%; background:#2E7D32; box-shadow:0 0 0 0 rgba(46,125,50,.5); animation:ping 1.8s infinite; }
+@keyframes ping { 70% { box-shadow:0 0 0 9px rgba(46,125,50,0); } 100% { box-shadow:0 0 0 0 rgba(46,125,50,0); } }
+.hero h1 { font-size:62px; line-height:1.02; margin:0 0 18px; }
+.lede { font-size:20px; color:#3C4152; margin:0 0 22px; }
+.rot { display:inline-block; color:var(--red); font-weight:600; border-bottom:3px solid var(--saffron); transition:opacity .35s, transform .35s; }
+.rot.out { opacity:0; transform:translateY(-8px); }
+.does { display:grid; gap:10px; margin:0 0 26px; }
+.do { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; transition:transform .2s, box-shadow .2s; }
+.do:hover { transform:translateX(4px); box-shadow:0 8px 22px rgba(22,27,46,.08); }
+.do .ic { font-size:24px; line-height:1.2; }
+.do b { display:block; font-size:16.5px; }
+.do span { color:var(--muted); font-size:14.5px; }
+.rise { opacity:0; transform:translateY(18px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes rise { to { opacity:1; transform:none; } }
+.live { min-height:470px; background:var(--ink); color:var(--paper); border-radius:24px; padding:22px; box-shadow:0 28px 60px rgba(22,27,46,.25); position:relative; }
+.live .hd { display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin-bottom:14px; }
+.live .prog { display:flex; gap:6px; } .live .prog i { width:22px; height:4px; border-radius:2px; background:#3A4160; transition:background .3s; } .live .prog i.on { background:var(--saffron); }
+.lstep { opacity:.0; transform:translateY(12px) scale(.98); transition:opacity .5s, transform .5s; margin-bottom:12px; max-height:0; overflow:hidden; }
+.lstep.on { opacity:1; transform:none; max-height:220px; }
+.lstep .lbl2 { font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin:0 0 6px; }
+.lb { background:#DCF3D0; color:var(--ink); border-radius:14px 14px 14px 4px; padding:10px 14px; font-size:15.5px; }
+.lb.r { margin-left:30px; border-radius:14px 14px 4px 14px; }
+.lb .who { font-size:11.5px; color:#3F6B33; font-weight:600; }
+.lrec { background:#262C42; border-radius:12px; padding:10px 14px; font-size:14.5px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.lrec b.bad { color:#FF8A7A; }
+.lcall { background:#262C42; border-radius:12px; padding:10px 14px; font-size:14.5px; }
+.lcall .eq { color:var(--saffron); }
+.lok { background:#2E7D32; color:#fff; border-radius:12px; padding:10px 14px; font-size:14.5px; font-weight:500; }
+.helps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:44px; }
+.help { border-top:3px solid var(--red); padding-top:12px; }
+.help b { font-family:'Space Grotesk'; font-size:17px; display:block; margin-bottom:4px; }
+.help span { color:var(--muted); font-size:14.5px; }
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+@media (max-width:900px) { .helps { grid-template-columns:1fr 1fr; } .hero h1 { font-size:42px; } }
+@media (max-width:560px) { .helps { grid-template-columns:1fr; } .hero h1 { font-size:34px; } .lede { font-size:17px; } }
+@media (prefers-reduced-motion: reduce) { .rise, .reveal, .lstep { animation:none !important; opacity:1 !important; transform:none !important; transition:none !important; max-height:none !important; } .hero::before, .tag .dot { animation:none; } }
 
 /* who / pain */
 .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -194,27 +236,36 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   <a class="l" href="#demo">Try it</a>
   <a class="l" href="#voice">Voice call</a>
   <a class="l" href="#proof">Proof</a>
-  <a class="cta" href="#demo">Try the demo</a>
+  <a class="cta" href="#voice">▶ Hear a call</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
+  <div class="hgrid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center">
   <div>
-    <p class="eyebrow">For wholesalers who sell on credit</p>
-    <h1>“Pakka bhej dunga.”<br><em>Bahi remembers.</em></h1>
-    <p class="sub">Bahi reads your WhatsApp chats with buyers, keeps track of every payment promise, and every morning tells you <b>who to chase, how firmly, and why</b>, with a Hinglish message ready to send. You approve. Nothing goes out without you.</p>
-    <div class="btns"><a class="btn p" href="#demo">Try the demo</a><a class="btn s" href="#story">See a real example</a></div>
-    <p class="small">Demo on sample data for a bag wholesaler, Ratan Bags, with 7 buyers. Everything shown was produced by the real Bahi pipeline.</p>
-  </div>
-  <div>
-    <div class="bubble"><div class="who">Verma Traders · voice note · 12 Sep</div>Pakka Diwali ke baad ₹80,000 transfer kar denge</div>
-    <div class="arrow">↓ BAHI WRITES IT DOWN</div>
-    <div class="record">
-      <div class="row"><span class="k">Promise</span><b>₹80,000</b></div>
-      <div class="row"><span class="k">Due</span><span>15 Nov 2026 <span style="color:var(--muted)">(“Diwali ke baad”)</span></span></div>
-      <div class="row"><span class="k">Replaces</span><span>2 earlier promises he made</span></div>
-      <div class="row"><span class="k">Source</span><span class="mono">verma:5</span></div>
-      <div class="row"><span class="k">Status on 20 Nov</span><b style="color:var(--red)">Broken · chase, firm</b></div>
+    <div class="tag rise"><span class="dot"></span><span>For Indian wholesalers, distributors and small businesses that sell on <b>udhaar</b></span></div>
+    <h1 class="rise" style="animation-delay:.08s">Get your udhaar back.<br><em>Munim makes the calls.</em></h1>
+    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise they make, and does the follow-up for you:</p>
+    <div class="does">
+      <div class="do rise" style="animation-delay:.26s"><div class="ic">📞</div><div><b>Calls them for payment, in Hindi</b><span>Munim phones the buyer, reminds them what they promised, and records the answer.</span></div></div>
+      <div class="do rise" style="animation-delay:.36s"><div class="ic">🤝</div><div><b>Handles credit requests for you</b><span>“150 hazar ka maal, 90 din mein payment?” Munim says yes, no or “pay first”, by your rules.</span></div></div>
+      <div class="do rise" style="animation-delay:.46s"><div class="ic">🔍</div><div><b>Checks every “bhej diya”</b><span>Payment claims, disputes and tricks are checked against your ledger, so nobody fools you.</span></div></div>
     </div>
+    <div class="btns rise" style="animation-delay:.56s"><a class="btn p" href="#voice">▶ Hear Munim call a buyer</a><a class="btn s" href="#demo">Try the demo</a></div>
+    <p class="small rise" style="animation-delay:.64s">You approve everything; nothing goes out without you. Demo on sample data for a bag wholesaler with 7 buyers, made with the real Bahi pipeline. <a href="#story">See one buyer, start to finish →</a></p>
+  </div>
+  <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
+    <div class="hd"><span>● Live · one promise, start to finish</span><span class="prog" id="prog"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lstep"><p class="lbl2">12 Sep · on WhatsApp</p><div class="lb"><div class="who">Verma Traders · voice note</div>Pakka Diwali ke baad ₹80,000 transfer kar denge</div></div>
+    <div class="lstep"><p class="lbl2">Bahi writes it down</p><div class="lrec"><span>📒 Promise <b>₹80,000</b>, due <b>15 Nov</b></span><span id="lst">open</span></div></div>
+    <div class="lstep"><p class="lbl2">20 Nov · Munim calls</p><div class="lcall">📞 Calling Verma Traders <span class="eq"><i></i><i></i><i></i></span><br><span style="color:#D9D4C7">“Verma ji, ₹80,000 wale payment ke liye call kiya tha… ab 82 din ho gaye hain.”</span></div></div>
+    <div class="lstep"><div class="lb r"><div class="who">Verma Traders</div>Achha… Monday ko pakka 80 hazar bhej dunga.</div><div class="lok" style="margin-top:10px">✓ New promise saved: ₹80,000 by Mon 23 Nov. Bahi waits, then checks the ledger.</div></div>
+  </div>
+  </div>
+  <div class="helps">
+    <div class="help reveal"><b>Know who owes what</b><span>Every morning, one list: who to call, how firmly, and why.</span></div>
+    <div class="help reveal"><b>The right tone</b><span>Soft for a loyal 20-year buyer, firm for one who broke three promises.</span></div>
+    <div class="help reveal"><b>Stop bad credit</b><span>No more maal on udhaar to people who haven't paid the last bill.</span></div>
+    <div class="help reveal"><b>Speaks your language</b><span>Hinglish, typos, “80 hazar”, “Diwali ke baad” and voice notes.</span></div>
   </div>
 </div></header>
 
@@ -330,6 +381,19 @@ const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.ad
 const say = t => { if (!("speechSynthesis" in window)) return toast("Your browser can't speak"); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "hi-IN"; u.rate = .95; speechSynthesis.speak(u); };
 
 $("#legend").innerHTML = ORDER.map(pill).join("");
+
+// hero: rotating buyer types, the looping "one promise" story, and reveal-on-scroll
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(() => {
+  const words = ["retailers", "kirana shops", "dealers", "distributors", "stockists"], el = $("#rot"); let i = 0;
+  if (!still) setInterval(() => { el.classList.add("out"); setTimeout(() => { el.textContent = words[i = (i + 1) % words.length]; el.classList.remove("out"); }, 350); }, 2200);
+  const steps = [...document.querySelectorAll(".lstep")], bars = [...document.querySelectorAll("#prog i")], st = $("#lst"); let k = 0;
+  const show = () => { steps.forEach((x, j) => x.classList.toggle("on", j <= k)); bars.forEach((x, j) => x.classList.toggle("on", j <= k));
+    st.innerHTML = k >= 2 ? '<b class="bad">broken 18 Nov</b>' : "open"; };
+  show(); if (still) { k = steps.length - 1; show(); } else setInterval(() => { k = (k + 1) % (steps.length + 1); if (k === steps.length) { k = -1; } show(); }, 2600);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll(".helps .help, section .box, .tstep, .stat").forEach((x, j) => { x.classList.add("reveal"); x.style.transitionDelay = (j % 4) * 70 + "ms"; io.observe(x); });
+})();
 
 let D, asOf, picked = new Set();
 
