@@ -185,7 +185,8 @@ def romanize(text):
     """Bahi's parser reads Hinglish as typed (Roman script); Whisper often writes Hindi in Devanagari."""
     if not re.search(r"[ऀ-ॿ]", text or "") or not LLM_ON:
         return text
-    return (chat(ROMANIZE, text, max_tokens=300) or text).strip()
+    # GLM thinks first and sometimes uses the whole budget, answering nothing: retry once with room (a separate cache entry)
+    return (chat(ROMANIZE, text, max_tokens=300) or chat(ROMANIZE, text, max_tokens=2000) or text).strip()
 
 
 def transcribe(audio_bytes, filename="note.wav"):
@@ -196,5 +197,7 @@ def transcribe(audio_bytes, filename="note.wav"):
         r = client().extract(ASR, Item(audio=audio_bytes))
         r = r[0] if isinstance(r, list) else r
         return romanize(r.get("text") or " ".join(e["text"] for e in r.get("entities", [])))
-    r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes), prompt=ASR_STYLE)
+    # language="hi": without it Whisper drifts into Urdu script or loops ("30,000,000,000..."); Bahi reads Hindi/Hinglish only.
+    # ponytail: Hindi forced, pass the buyer's language here once other Indian languages are supported
+    r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes), prompt=ASR_STYLE, language="hi")
     return romanize(r.text.strip())
