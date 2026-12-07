@@ -1,0 +1,29 @@
+{
+ "note": "Demo call script. Munim's reminder is Bahi's real draft for Verma on 20 Nov; each closing line says only what Bahi recorded from that reply (see voice.replies in data.json). 'dev' is the Devanagari the voice reads; 'roman' is the caption. 'audio' (optional) points to a pre-recorded clip.",
+ "opening": [
+  {"who": "munim", "roman": "Namaste, main Munim bol raha hoon, Ratan Bags ki taraf se. Kya Verma Traders se baat ho rahi hai?",
+   "dev": "नमस्ते, मैं मुनीम बोल रहा हूँ, रतन बैग्स की तरफ़ से। क्या वर्मा ट्रेडर्स से बात हो रही है?"},
+  {"who": "buyer", "roman": "Haan ji, boliye.", "dev": "हाँ जी, बोलिए।"},
+  {"who": "munim", "draft": true,
+   "roman": "Verma Traders ji, ₹80,000 ab 82 din se overdue hai aur 15 Nov ka promise bhi poora nahi hua, isliye payment receive hone tak hum koi bhi naya order hold par rakhenge. Kripya jald se jald ₹80,000 clear kar dijiye, payment confirm hote hi hum aage ka order process karenge. Aapke saath 1 saal ka rishta hai, isliye umeed hai ab jaldi payment aa jayega.",
+   "dev": "वर्मा ट्रेडर्स जी, अस्सी हज़ार रुपये अब बयासी दिन से ओवरड्यू है, और पंद्रह नवंबर का प्रॉमिस भी पूरा नहीं हुआ। इसलिए पेमेंट रिसीव होने तक हम कोई भी नया ऑर्डर होल्ड पर रखेंगे। कृपया जल्द से जल्द अस्सी हज़ार क्लियर कर दीजिए। पेमेंट कन्फ़र्म होते ही हम आगे का ऑर्डर प्रोसेस करेंगे। आपके साथ एक साल का रिश्ता है, इसलिए उम्मीद है अब जल्दी पेमेंट आ जाएगा।"},
+  {"who": "munim", "roman": "Aap payment kab tak kar payenge?", "dev": "आप पेमेंट कब तक कर पाएंगे?"}
+ ],
+ "outcomes": {
+  "promise": [
+   {"who": "buyer", "reply": true, "roman": "Monday ko pakka 80 hazar bhej dunga", "dev": "मंडे को पक्का अस्सी हज़ार भेज दूँगा।"},
+   {"who": "munim", "roman": "Theek hai Verma ji, ₹80,000, Monday 23 Nov tak. Maine note kar liya hai. Dhanyavaad.",
+    "dev": "ठीक है वर्मा जी, अस्सी हज़ार, मंडे, तेईस नवंबर तक। मैंने नोट कर लिया है। धन्यवाद।"}
+  ],
+  "partial_payment": [
+   {"who": "buyer", "reply": true, "roman": "Aaj 30 hazar bhej diya hai, baaki 50 hazar 30 Nov tak", "dev": "आज तीस हज़ार भेज दिया है, बाकी पचास हज़ार तीस नवंबर तक।"},
+   {"who": "munim", "roman": "Theek hai Verma ji, ₹30,000 ka UTR WhatsApp par bhej dijiye. Ledger mein payment dikhte hi hum record update kar denge. Dhanyavaad.",
+    "dev": "ठीक है वर्मा जी, तीस हज़ार का यू टी आर व्हाट्सऐप पर भेज दीजिए। लेजर में पेमेंट दिखते ही हम रिकॉर्ड अपडेट कर देंगे। धन्यवाद।"}
+  ],
+  "dispute": [
+   {"who": "buyer", "reply": true, "roman": "Maal mein defect tha, 20 piece kharab nikle, pehle credit note do tab payment karunga", "dev": "माल में डिफ़ेक्ट था, बीस पीस ख़राब निकले। पहले क्रेडिट नोट दो, तब पेमेंट करूँगा।"},
+   {"who": "munim", "roman": "Samajh gaya Verma ji. 20 piece ki shikayat note kar li hai, maalik khud dekhenge. Tab tak payment ke liye call nahi aayega.",
+    "dev": "समझ गया वर्मा जी। बीस पीस की शिकायत नोट कर ली है, मालिक ख़ुद देखेंगे। तब तक पेमेंट के लिए कॉल नहीं आएगा।"}
+  ]
+ }
+}

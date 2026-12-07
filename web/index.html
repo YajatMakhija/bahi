@@ -112,7 +112,7 @@ button.src:hover { background:var(--saffron); color:var(--ink); }
 .lbl { font-family:'JetBrains Mono'; font-size:10.5px; background:var(--tan); border-radius:5px; padding:0 5px; margin-left:4px; }
 
 /* voice */
-.call { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.call { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
 @media (max-width:900px) { .call { grid-template-columns:1fr; } }
 .stepl { font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--red); font-weight:600; margin:0 0 10px; }
 .replies { display:flex; flex-direction:column; gap:10px; }
@@ -147,6 +147,32 @@ button.src:hover { background:var(--saffron); color:var(--ink); }
 .trades { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
 .trades span { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; }
 @media (max-width:900px) { .tcols, .sumbox { grid-template-columns:1fr; } .sumbox .nums { grid-template-columns:repeat(2,1fr); } }
+
+/* call */
+.phone { background:var(--ink); color:var(--paper); border-radius:24px; padding:20px 20px 18px; box-shadow:0 18px 40px rgba(22,27,46,.18); }
+.ptop { display:flex; align-items:center; gap:12px; }
+.avatar { width:48px; height:48px; border-radius:50%; background:var(--saffron); color:var(--ink); display:grid; place-items:center; font:700 18px 'Space Grotesk'; flex:none; }
+.ptop .nm { font:600 18px 'Space Grotesk'; }
+.ptop .st { font-size:13px; color:#B9B4A8; }
+.timer { margin-left:auto; font-family:'JetBrains Mono'; font-size:15px; color:#B9B4A8; }
+.callbtn { border:0; border-radius:999px; padding:11px 20px; font-weight:600; color:#fff; background:#2E7D32; }
+.callbtn.end { background:var(--red); }
+.ochips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 12px; }
+.ochips .chip { background:#262C42; color:var(--paper); border-color:#3A4160; }
+.ochips .chip.on { background:var(--paper); color:var(--ink); border-color:var(--paper); }
+.olabel { font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin-top:14px; }
+.lines { background:#0F1322; border-radius:14px; padding:10px 12px; height:330px; overflow:auto; margin-top:12px; }
+.lines .empty { color:#8A8F9E; font-size:14px; padding:10px 4px; }
+.line { margin:8px 0; padding:8px 12px; border-radius:12px; font-size:14.5px; max-width:88%; background:#26304D; }
+.line.buyer { background:#DCF3D0; color:var(--ink); margin-left:auto; }
+.line .w { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; font-weight:600; margin-bottom:2px; }
+.line.now { outline:2px solid var(--saffron); }
+.eq { display:inline-flex; gap:3px; margin-left:6px; vertical-align:middle; }
+.eq i { width:3px; height:10px; background:currentColor; border-radius:2px; animation:eq .8s infinite ease-in-out; }
+.eq i:nth-child(2) { animation-delay:.15s; } .eq i:nth-child(3) { animation-delay:.3s; }
+@keyframes eq { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
+.flow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:var(--muted); margin:0 0 12px; }
+.flow span { background:var(--tan); color:var(--ink); border-radius:999px; padding:2px 10px; }
 
 /* proof */
 .stat .num { font-size:46px; font-weight:700; color:var(--red); line-height:1; margin-bottom:8px; }
@@ -239,19 +265,19 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
 
 <section id="voice" class="alt"><div class="wrap">
   <p class="eyebrow">Voice call</p>
-  <h2>Munim calls, listens, and updates the books</h2>
-  <p class="lead">Many buyers would rather talk than type. Munim reads out the reminder in Hindi, the buyer answers, and the answer is written into memory like any chat message. Pick a reply and see what changes.</p>
+  <h2>Listen to Munim call a buyer</h2>
+  <p class="lead">Many buyers would rather talk than type. Munim calls Verma Traders with today's reminder, Verma answers, and the answer goes straight into Bahi's memory like any chat message. Pick how Verma answers, then press play.</p>
   <div class="call">
-    <div class="box">
-      <p class="stepl">1 · Munim says</p>
-      <div class="draft" id="v-script"></div>
-      <div class="acts"><button id="v-say">🔊 Play in Hindi</button></div>
-      <p class="stepl" style="margin-top:26px">2 · Buyer replies</p>
-      <div class="replies" id="v-replies"></div>
+    <div class="phone">
+      <div class="ptop"><div class="avatar">VT</div><div><div class="nm">Verma Traders</div><div class="st" id="c-st">Ludhiana · Munim is ready to call</div></div><div class="timer" id="c-t">0:00</div></div>
+      <div class="olabel">How Verma answers</div>
+      <div class="ochips" id="c-opts"></div>
+      <button class="callbtn" id="c-go">📞 Play the call</button>
+      <div class="lines" id="c-lines"><p class="empty">The call transcript appears here as they speak.</p></div>
     </div>
-    <div class="box result" id="v-result"><p class="stepl">3 · What Bahi does</p><p class="none" style="padding:0">Pick a reply on the left.</p></div>
+    <div class="box result" id="v-result"><p class="stepl">After the call · what Bahi does</p><p class="none" style="padding:0">Play the call to see Bahi update the books.</p></div>
   </div>
-  <p class="small">In the full app the buyer's reply is recorded and turned into text by Whisper on Superlinked SIE. This page plays back real outputs from that pipeline; the voice you hear is your browser's built-in Hindi voice.</p>
+  <p class="small" id="c-note">Voices: your browser's built-in Hindi voice, reading Bahi's real draft and Munim's reply. In the full app the buyer's answer is recorded and turned into text by Whisper on Superlinked SIE before it goes into memory.</p>
 </div></section>
 
 <section id="proof"><div class="wrap">
@@ -432,22 +458,79 @@ function drawStory() {
   $("#tl").onclick = e => { const t = e.target.closest("button.src"); if (t) { const keep = asOf; asOf = D.today; openBuyer(t.dataset.buyer, t.dataset.msg); asOf = keep; } };
 }
 
+const OUT = { promise:"🤝 Promises a date", partial_payment:"💸 Says he paid part", dispute:"⚠️ Raises a complaint" };
+let CALL, outcome = "promise", run = 0;
+fetch("call.json").then(r => r.json()).then(c => { CALL = c; });
+
 function drawVoice() {
-  const V = D.voice, B = D.buyers[V.buyer];
-  $("#v-script").textContent = V.before.draft;
-  $("#v-say").onclick = () => say(V.before.draft);
-  $("#v-replies").innerHTML = V.replies.map((r, i) => `<button class="reply" data-i="${i}"><span class="draft-l" style="display:block;margin:0">${esc(B.name)}</span>“${esc(r.text)}”</button>`).join("");
-  $("#v-replies").onclick = e => {
-    const t = e.target.closest(".reply"); if (!t) return;
-    document.querySelectorAll(".reply").forEach(x => x.classList.toggle("on", x === t));
-    const r = V.replies[+t.dataset.i];
-    $("#v-result").innerHTML = `<p class="stepl">3 · What Bahi does</p>
-      <p style="margin:0 0 6px">Heard <b>${LABEL[r.label] || esc(r.label)}</b>.</p>
-      <div class="change">Before: ${pill(V.before.action)} ${dots(V.before.action, V.before.firmness)} <b>→</b> Now: ${pill(r.action)} ${dots(r.action, r.firmness)}</div>
-      <div class="why">${WHY[r.label] || ""}</div>
-      <div class="draft-l">Promises now</div>${promiseRows(r.promises.slice(-3))}
-      ${r.draft ? `<div class="draft-l">Next message</div><div class="draft">${esc(r.draft)}</div>` : `<p class="facts">No message needed for now.</p>`}`;
-  };
+  $("#c-opts").innerHTML = Object.keys(OUT).map(k => `<button class="chip ${k === outcome ? "on" : ""}" data-o="${k}">${OUT[k]}</button>`).join("");
+  $("#c-opts").onclick = e => { const k = e.target.dataset.o; if (!k) return; outcome = k; stopCall(); drawVoice(); };
+  $("#c-go").onclick = () => run ? stopCall() : playCall();
+}
+
+function result(r) {
+  const V = D.voice;
+  return `<p class="stepl">After the call · what Bahi does</p>
+    <div class="flow"><span>🎙 Verma's answer</span>→<span>text</span>→<span>Bahi's memory</span>→<span>new decision</span></div>
+    <p style="margin:0 0 6px">Heard <b>${LABEL[r.label] || esc(r.label)}</b>: “${esc(r.text)}”</p>
+    <div class="change">Before the call: ${pill(V.before.action)} ${dots(V.before.action, V.before.firmness)} <b>→</b> Now: ${pill(r.action)} ${dots(r.action, r.firmness)}</div>
+    <div class="why">${WHY[r.label] || ""}</div>
+    <div class="draft-l">Promises now</div>${promiseRows(r.promises.slice(-3))}
+    ${r.draft ? `<div class="draft-l">Next message</div><div class="draft">${esc(r.draft)}</div>` : `<p class="facts">No message needed for now.</p>`}`;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function ring(id) {  // two short rings of the Indian ring-back tone (400 + 450 Hz)
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination);
+    [400, 450].forEach(f => { const o = ac.createOscillator(); o.frequency.value = f; o.connect(g); o.start(); o.stop(ac.currentTime + 3.2); });
+    [0, 0.6, 1.6, 2.2].forEach((t, i) => g.gain.setValueAtTime(i % 2 ? 0 : 0.08, ac.currentTime + t));
+    [0.4, 1.0, 2.0, 2.6].forEach(t => g.gain.setValueAtTime(0, ac.currentTime + t));
+    setTimeout(() => ac.close(), 3400);
+  } catch (e) {}
+  return sleep(3200);
+}
+function hindiVoice() { return (speechSynthesis.getVoices() || []).find(v => /^hi/i.test(v.lang)); }
+function speak(line, id) {
+  if (line.audio) return new Promise(res => { const a = new Audio(line.audio); a.onended = a.onerror = res; CALL._audio = a; a.play().catch(res); });
+  const voice = "speechSynthesis" in window && hindiVoice();
+  if (!voice) return sleep(900 + line.roman.length * 55);  // no Hindi voice: captions only, paced like speech
+  const parts = line.dev.split(/(?<=[।?!])\s*/).filter(Boolean);  // short chunks: some browsers cut long utterances
+  return parts.reduce((p, t) => p.then(() => new Promise(res => {
+    if (id !== run) return res();
+    const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang;
+    u.rate = line.who === "buyer" ? 1.0 : 0.95; u.pitch = line.who === "buyer" ? 0.7 : 1.1;
+    u.onend = u.onerror = res; speechSynthesis.speak(u);
+  })), Promise.resolve());
+}
+function stopCall() {
+  run = 0; if ("speechSynthesis" in window) speechSynthesis.cancel(); if (CALL && CALL._audio) CALL._audio.pause();
+  clearInterval(CALL && CALL._tick); $("#c-go").textContent = "📞 Play the call"; $("#c-go").classList.remove("end");
+}
+async function playCall() {
+  if (!CALL) return toast("Loading the call, try again in a second");
+  const id = run = Date.now(), r = D.voice.replies.find(x => x.label === outcome);
+  const lines = [...CALL.opening, ...CALL.outcomes[outcome]], box = $("#c-lines");
+  $("#c-go").textContent = "■ End call"; $("#c-go").classList.add("end");
+  box.innerHTML = ""; $("#v-result").innerHTML = `<p class="stepl">After the call · what Bahi does</p><p class="none" style="padding:0">Listening…</p>`;
+  $("#c-st").textContent = "Calling…"; $("#c-t").textContent = "0:00";
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+  await ring(id); if (id !== run) return;
+  const t0 = Date.now(); $("#c-st").textContent = "Connected";
+  CALL._tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("#c-t").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500);
+  for (const line of lines) {
+    if (id !== run) return;
+    const who = line.who === "munim" ? "Munim · Ratan Bags" : "Verma Traders";
+    box.insertAdjacentHTML("beforeend", `<div class="line ${line.who} now"><div class="w">${who}<span class="eq"><i></i><i></i><i></i></span></div>${esc(line.roman)}</div>`);
+    const el = box.lastElementChild; box.scrollTop = box.scrollHeight;
+    await speak(line, id);
+    el.classList.remove("now"); el.querySelector(".eq").remove();
+    if (line.reply) $("#v-result").innerHTML = result(r);
+    await sleep(350);
+  }
+  if (id !== run) return;
+  clearInterval(CALL._tick); $("#c-st").textContent = "Call ended · answer saved to Bahi's memory";
+  run = 0; $("#c-go").textContent = "📞 Play again"; $("#c-go").classList.remove("end");
 }
 </script>
 </body>
