@@ -88,6 +88,7 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:8px 16px; border-
 .help { border-top:3px solid var(--red); padding-top:12px; }
 .help b { font-family:'Space Grotesk'; font-size:17px; display:block; margin-bottom:4px; }
 .help span { color:var(--muted); font-size:14.5px; }
+.vid { display:block; width:100%; aspect-ratio:16/9; margin-top:28px; border-radius:16px; background:#161B2E; box-shadow:0 24px 60px -24px rgba(22,27,46,.45); }
 .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity:1; transform:none; }
 @media (max-width:900px) { .helps { grid-template-columns:1fr 1fr; } .hero h1 { font-size:42px; } }
@@ -231,6 +232,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
 
 <nav><div class="wrap">
   <a class="brand" href="#">📒 Bahi</a>
+  <a class="l" href="#watch">Watch demo</a>
   <a class="l" href="#story">Real example</a>
   <a class="l" href="#how">How it works</a>
   <a class="l" href="#demo">Try it</a>
@@ -250,7 +252,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
       <div class="do rise" style="animation-delay:.36s"><div class="ic">🤝</div><div><b>Handles credit requests for you</b><span>“150 hazar ka maal, 90 din mein payment?” Munim says yes, no or “pay first”, by your rules.</span></div></div>
       <div class="do rise" style="animation-delay:.46s"><div class="ic">🔍</div><div><b>Checks every “bhej diya”</b><span>Payment claims, disputes and tricks are checked against your ledger, so nobody fools you.</span></div></div>
     </div>
-    <div class="btns rise" style="animation-delay:.56s"><a class="btn p" href="#voice">▶ Hear Munim call a buyer</a><a class="btn s" href="#demo">Try the demo</a></div>
+    <div class="btns rise" style="animation-delay:.56s"><a class="btn p" href="#voice">▶ Hear Munim call a buyer</a><a class="btn s" href="#watch">Watch the 2-min video</a></div>
     <p class="small rise" style="animation-delay:.64s">You approve everything; nothing goes out without you. Demo on sample data for a bag wholesaler with 7 buyers, made with the real Bahi pipeline. <a href="#story">See one buyer, start to finish →</a></p>
   </div>
   <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
@@ -268,6 +270,13 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
     <div class="help reveal"><b>Speaks your language</b><span>Hinglish, typos, “80 hazar”, “Diwali ke baad” and voice notes.</span></div>
   </div>
 </div></header>
+
+<section id="watch"><div class="wrap">
+  <p class="eyebrow">Watch the demo</p>
+  <h2>Bahi in two minutes</h2>
+  <p class="lead">What Bahi does for a small business, then the live demo: one buyer start to finish, and Munim's phone call.</p>
+  <video class="vid" controls preload="metadata" playsinline poster="demo.jpg" src="demo.mp4">Your browser can't play this video. <a href="demo.mp4">Download it</a>.</video>
+</div></section>
 
 <section class="alt"><div class="wrap">
   <p class="eyebrow">The problem</p>

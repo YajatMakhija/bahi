@@ -6,6 +6,10 @@
 
 Infer-a-Thon Track 1 (Agentic Businesses in India), Geek Room × Superlinked.
 
+**Demo video (2 min):** [watch on the site](https://bahi-nu.vercel.app/#watch) or [play it here on GitHub](web/demo.mp4)
+
+[![Bahi demo video](web/demo.jpg)](https://bahi-nu.vercel.app/#watch)
+
 **Live demo:** [bahi-nu.vercel.app](https://bahi-nu.vercel.app): a shop owner's morning queue, buyer chats and a voice call, replayed from real Bahi outputs on sample data ([web/](web/), rebuilt with `uv run python web/export.py`).
 
 **Pitch deck:** [PDF](docs/Bahi_Pitch_Deck.pdf) · [HTML](docs/Bahi_Pitch_Deck.html) · [slide sources](docs/deck/)
