@@ -220,13 +220,14 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
 <section id="proof" class="alt"><div class="wrap">
   <p class="eyebrow">Proof</p>
   <h2>Tested, not just demoed</h2>
-  <p class="lead">We built VaadaBench: about 300 questions over 3 sets of made-up Hinglish chats with a hidden answer key. Every system uses the same LLM; only the memory changes.</p>
+  <p class="lead">We built VaadaBench: 983 questions over 10 sets of made-up Hinglish chats with a hidden answer key. Every system uses the same LLM; only the memory changes. Then the same test for the agent that acts on it.</p>
   <div class="grid4">
-    <div class="box stat"><div class="num">0 of 20</div><p>drafts with a wrong amount or date. A standard ReAct agent got 16 of 22 wrong.</p></div>
-    <div class="box stat"><div class="num">84%</div><p>of memory questions answered right, level with Mem0 and Supermemory (both 83%), the best-known memory libraries, using the fewest tokens.</p></div>
-    <div class="box stat"><div class="num">94%</div><p>right outcome when buyer agents lie or push for credit, vs 61% for an LLM-only negotiator.</p></div>
-    <div class="box stat"><div class="num">13×</div><p>fewer tokens per negotiation than the LLM-only negotiator, so it stays cheap to run every day.</p></div>
+    <div class="box stat"><div class="num">85%</div><p>of memory questions answered right, level with Supermemory (86%) and Mem0 (84%), the best-known memory libraries, using the fewest tokens.</p></div>
+    <div class="box stat"><div class="num">100%</div><p>of questions the chats can't answer, Bahi says "not known" instead of guessing. Supermemory guessed on 37% of them.</p></div>
+    <div class="box stat"><div class="num">12×</div><p>fewer tokens per decision than a standard ReAct agent on the same memory, with the same 76% right decisions. Cheap enough to run every morning.</p></div>
+    <div class="box stat"><div class="num">88%</div><p>right outcome when buyer agents lie or push for credit, vs 63% for an LLM-only negotiator.</p></div>
   </div>
+  <p class="small">Every agent, same buyer, side by side: <a href="https://github.com/YajatMakhija/bahi/blob/main/results/test/harness_examples.md">harness examples</a>.</p>
   <p class="small">Full method and results: <a href="https://github.com/YajatMakhija/bahi">github.com/YajatMakhija/bahi</a> · <a href="https://github.com/YajatMakhija/bahi/blob/main/docs/Bahi_Pitch_Deck.pdf">pitch deck (PDF)</a></p>
 </div></section>
 

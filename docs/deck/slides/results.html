@@ -1,34 +1,34 @@
 <section id="results" style="padding:104px 128px 112px;">
 <p class="eyebrow">Proof · VaadaBench results</p>
 <h2 style="margin-bottom:12px;">Level with the best memory libraries</h2>
-<p class="lead" style="margin-bottom:40px; font-size:28px;">Same LLM, same ~300 Hinglish questions over 3 seeds; only the memory changes.</p>
+<p class="lead" style="margin-bottom:28px; font-size:28px;">Same LLM, same 983 Hinglish questions over 10 seeds; only the memory changes.</p>
 <div class="row" style="gap:72px;">
 <div class="chart" style="flex:1;">
 <p class="t">Overall accuracy, with 95% interval</p>
-<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:84%"></div><div class="ci" style="left:80%; width:8%"></div></div><p class="val">84%</p></div>
-<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:78%; width:9%"></div></div><p class="val">83%</p></div>
-<div class="bar-row"><p class="lbl">Supermemory (hosted)</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:79%; width:9%"></div></div><p class="val">83%</p></div>
-<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:82%"></div><div class="ci" style="left:77%; width:9%"></div></div><p class="val">82%</p></div>
-<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:79%"></div><div class="ci" style="left:75%; width:8%"></div></div><p class="val">79%</p></div>
-<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:62%"></div><div class="ci" style="left:57%; width:11%"></div></div><p class="val">62%</p></div>
+<div class="bar-row"><p class="lbl">Supermemory (hosted)</p><div class="track"><div class="bar" style="width:86%"></div><div class="ci" style="left:84%; width:4%"></div></div><p class="val">86%</p></div>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:85%"></div><div class="ci" style="left:83%; width:4%"></div></div><p class="val">85%</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:84%"></div><div class="ci" style="left:82%; width:4%"></div></div><p class="val">84%</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:81%; width:4%"></div></div><p class="val">83%</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:82%"></div><div class="ci" style="left:79%; width:5%"></div></div><p class="val">82%</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:64%"></div><div class="ci" style="left:61%; width:6%"></div></div><p class="val">64%</p></div>
 <div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span></div>
 </div>
 <div class="chart" style="flex:1;">
 <p class="t">LLM tokens per question</p>
-<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:21.2%"></div></div><p class="val">848</p></div>
-<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:25.6%"></div></div><p class="val">1,023</p></div>
 <div class="bar-row"><p class="lbl">Supermemory (hosted)</p><div class="track"><div class="bar" style="width:28.5%"></div></div><p class="val">1,141</p></div>
-<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:25.5%"></div></div><p class="val">1,021</p></div>
-<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:96.8%"></div></div><p class="val">3,873</p></div>
-<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:43.2%"></div></div><p class="val">1,729</p></div>
+<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:21.2%"></div></div><p class="val">846</p></div>
+<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:25.7%"></div></div><p class="val">1,028</p></div>
+<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:25.5%"></div></div><p class="val">1,019</p></div>
+<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:96.2%"></div></div><p class="val">3,846</p></div>
+<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:42.8%"></div></div><p class="val">1,712</p></div>
 <div class="axis"><span></span><div class="ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span></div><span></span></div>
 </div>
 </div>
-<p class="note" style="margin-top:16px;">A three-way tie: the intervals overlap. Supermemory tracks promise state best (77% vs Bahi 73%) but decides less well (58% vs 71%); Mem0 decides best (75%). Bahi is strong on both and uses the fewest tokens.</p>
-<div class="row" style="gap:24px; margin-top:28px;">
-<div class="stat"><p class="big">0 of 20</p><p>Munim drafts with a wrong number. ReAct: 16 of 22. Munim without its self-check: 9 of 21.</p></div>
-<div class="stat"><p class="big">94%</p><p>right outcome in credit negotiation against lying and pushy buyer agents, vs 61% for an LLM-only negotiator.</p></div>
-<div class="stat"><p class="big">13×</p><p>fewer tokens per negotiation than the LLM-only negotiator: 448 vs 5,794.</p></div>
+<p class="note" style="margin-top:16px;">A three-way tie: the intervals overlap. Supermemory tracks promise state best (80% vs Bahi 73%) but answers when the chats don't say (abstention 63% vs Bahi 100%). Bahi decides best (76%) and uses the fewest tokens.</p>
+<div class="row" style="gap:24px; margin-top:20px;">
+<div class="stat"><p class="big">12×</p><p>fewer tokens per decision than ReAct on the same memory, at the same 76% accuracy.</p></div>
+<div class="stat"><p class="big">88%</p><p>right outcome against lying and pushy buyer agents, vs 63% for an LLM-only negotiator.</p></div>
+<div class="stat"><p class="big">100%</p><p>of questions the chats can't answer, Bahi declines. Supermemory guessed on 37%.</p></div>
 </div>
-<aside>Bahi, Mem0 and Supermemory are tied overall; the intervals overlap, so say that plainly. Each wins somewhere: Supermemory is best at tracking whether each promise is open, kept or broken (77% vs 73%), but the weakest of the three on the final decision (58%) and often answers when the chats don't say. Mem0 is best on decisions (75% vs 71%). Bahi is the only one strong on both, with the fewest tokens, and it builds memory with small SIE models while the other two need an LLM pass over every chat. The bigger gaps are in the agent track: Munim's code-checked drafts never got a number wrong, while ReAct got most of them wrong. Two false claims slipped through in 15 negotiation checks, which is the next thing to fix.</aside>
+<aside>Ten seeds, 983 questions, 160 decisions per agent and 60 negotiations per negotiator, for about $3.40 of SIE credits. Bahi, Supermemory and Mem0 are tied overall; the intervals overlap, so say that plainly. Each wins somewhere: Supermemory is best at tracking whether each promise is open, kept or broken, but it guesses when the chats are silent. Bahi never guesses, makes the best final decision and uses the fewest tokens; its weak spot is checking a buyer's claims (87% vs 99%). In the agent track, ReAct has the same policy engine as a tool and follows it 158 times out of 160, so decisions tie; the difference is cost. Wrong numbers in drafts turned out rare for every agent once drafts are checked against the true history: 2 real cases in 160 decisions, and Munim's code check caught the one its own LLM made. Two false claims slipped through in 48 negotiation checks, which is the next thing to fix.</aside>
 </section>

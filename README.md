@@ -25,22 +25,48 @@ uv run python -m bahi.mcp_server                       # MCP tools over stdio
 
 Without `SIE_API_KEY`, everything still runs with offline fallbacks (keyword classifier, hashed embeddings, template drafts). The leaderboard needs an LLM.
 
-## Results (VaadaBench test, 3 seeds, ~300 questions, GLM-5.3-Flash + SIE Serverless)
+## Results (VaadaBench test, 10 seeds, 983 questions, GLM-5.3-Flash + SIE Serverless)
 
-| Memory system | Overall (95% CI) | Commitment state | Decisions | Tokens/question |
+### Memory: same LLM, same questions, only the memory differs
+
+| Memory system | Overall (95% CI) | Commitment state | Abstention | Decisions | Tokens/question |
+|---|---|---|---|---|---|
+| [Supermemory](https://supermemory.ai) (hosted) | **86%** (84-88%) | **80%** | 63% | 67% | 1,141 |
+| **Bahi** | 85% (83-87%) | 73% | **100%** | **76%** | **846** |
+| [Mem0](https://github.com/mem0ai/mem0) (open source) | 84% (82-86%) | 68% | 97% | 72% | 1,028 |
+| RAG per buyer | 83% (81-85%) | 73% | 60% | 64% | 1,019 |
+| Full-context LLM | 82% (79-84%) | 74% | 70% | 53% | 3,846 |
+| Plain RAG | 64% (61-67%) | 24% | 100% | 58% | 1,712 |
+
+Bahi, Supermemory and Mem0 are tied overall: the intervals overlap. Each one wins somewhere:
+- **Supermemory** tracks promise state best (80% vs Bahi 73%), but it answers when the chats don't say (abstention 63%) and decides less well (67%).
+- **Bahi** never makes up an answer (abstention 100%), decides best (76%) and uses the fewest tokens (846 per question vs 1,028 and 1,141). Its weak spot is checking a buyer's claims (87% vs 99-100%).
+- Mem0 and Supermemory each run an LLM pass over every buyer's chat to build memory (Supermemory runs it on its own servers). Bahi builds its memory with small SIE models and sends 22% of messages to the LLM.
+
+### Harness: same Bahi memory, only the agent differs (160 decisions each)
+
+| Agent | Right decision | Drafts with a wrong number | LLM calls/decision | Tokens/decision |
 |---|---|---|---|---|
-| **Bahi** | **84%** (80-88%) | **73%** | 71% | **848** |
-| [Mem0](https://github.com/mem0ai/mem0) (open source) | 83% (78-87%) | 61% | **75%** | 1,023 |
-| [Supermemory](https://supermemory.ai) (hosted) | 83% (79-88%) | **77%** | 58% | 1,141 |
-| RAG per buyer | 82% (77-86%) | 73% | 60% | 1,021 |
-| Full-context LLM | 79% (75-83%) | 71% | 48% | 3,873 |
-| Plain RAG | 62% (57-68%) | 20% | 56% | 1,729 |
+| **Munim** (fixed steps, rules in code, code checks every number) | 76% | **0/70** | **0.7** | **307** |
+| Munim without self-check | 76% | 1/71 | 0.5 | 233 |
+| ReAct (LLM picks tools, has the policy engine as a tool) | 76% | 1/78 | 3.4 | 3,630 |
+| ReAct + LLM self-review | 76% | 1/80 | 4.4 | 4,595 |
+| Single LLM call (retried once if empty) | 72% | 0/58 | 1.5 | 1,360 |
 
-Bahi, Mem0 and Supermemory are tied overall (the intervals overlap), and each wins somewhere. Supermemory tracks promise state best (77% vs Bahi 73%, Mem0 61%) but is the weakest of the three on decisions (58%) and on abstention (62%: it answers when the chats don't say). Mem0 decides best (75% vs Bahi 71%). Bahi is the only one that is strong on both state and decisions, and it uses the fewest tokens (848 per question vs 1,023 and 1,141). Mem0 and Supermemory each need an LLM pass over every buyer's chat to build memory (Supermemory runs it on its own servers); Bahi builds its memory with small SIE models and sends 18% of messages to the LLM. Run it yourself: `uv run --extra baselines python -m vaadabench.run --split test --seeds 3 --oss mem0,supermemory` (Supermemory needs `SUPERMEMORY_API_KEY`).
+What this shows:
+- **Same decisions at 12x lower cost.** ReAct has the same policy engine as a tool and follows it in 158 of 160 decisions, so the decisions tie. Munim gets there with 0.7 LLM calls and 307 tokens; ReAct needs 3.4 calls and 3,630 tokens, and adding LLM self-review raises that to 4,595.
+- **Wrong numbers are rare for every agent once memory is right.** There were 2 real cases in 10 seeds:
+  - ReAct cited a payment "promised on 23 Sep" that was really a sarcastic joke Bahi's memory misread. ReAct's own self-review didn't catch it.
+  - Munim without self-check invented a "16 Nov" promise. Munim's code check caught it and rewrote the draft.
+- **Hard-rule violations are 15 for every agent, all of them "chased during a dispute".** These come from disputes Bahi's memory missed, not from the agents. Better memory is the next fix, not a better agent.
 
-- Drafts with wrong numbers: Munim 0/20, ReAct 16/22, Munim without self-check 9/21.
-- Credit negotiation: correct outcome 94% (Munim) vs 61% (LLM-only negotiator), 13x fewer tokens; 2 of 15 false claims got through.
-- Full tables and charts: [results/test/leaderboard.md](results/test/leaderboard.md). Whole run cost about $1 of SIE credits.
+Each decision, side by side, with every draft and its cost: [results/test/harness_examples.md](results/test/harness_examples.md). Drafts are checked against the hidden true history, the buyer's own chat and the policy terms; an earlier version checked them against Bahi's own memory, which favoured Munim, and has been replaced.
+
+### Credit negotiation (60 negotiations each)
+
+Munim reaches the correct outcome 88% of the time, vs 63% for an LLM-only negotiator that has the full chats, ledger and policy, using 12x fewer tokens (463 vs 5,619). 2 of 48 false claims got through.
+
+Full tables and charts: [results/test/leaderboard.md](results/test/leaderboard.md). The 10-seed run cost about $3.40 of SIE credits. To run it yourself: `uv run --extra baselines python -m vaadabench.run --split test --seeds 10 --oss mem0,supermemory` (Supermemory needs `SUPERMEMORY_API_KEY`), then `uv run python -m vaadabench.examples`.
 
 ## How SIE is used
 
@@ -69,8 +95,8 @@ Date resolution ("15 tarikh", "Monday pakka", "Diwali ke baad"), promise status,
 
 ## Honest limits (MVP)
 
-- Chats are rendered from Hinglish templates, not by an LLM, so the phrasing is less varied than real chats.
+- Chats are synthetic: an LLM writes them in Hinglish from seeded event scripts. Real WhatsApp exports will be messier.
 - The ground truth uses the same policy rules that Bahi applies. The benchmark tests whether a system reads the chats correctly; the policy is given to every system in its prompt.
-- The plain RAG baseline retrieves across all buyers (no buyer filter). A filtered RAG baseline and Graphiti are next.
+- Bahi's memory still misses some disputes and misreads some sarcasm as a payment claim (claim checking 87%); every hard-rule violation in the agent track traces back to a missed dispute.
 - Negotiation uses A2A-style task states (`input-required` / `completed`) in-process; the a2a-sdk wire server is next.
 - Buyer-agent claims are extracted with regex. A SIE zero-shot classifier is next.

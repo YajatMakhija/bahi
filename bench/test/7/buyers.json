@@ -1,0 +1,54 @@
+{
+ "seller": "Ratan Bags",
+ "today": "2026-11-20",
+ "buyers": {
+  "b0": {
+   "id": "b0",
+   "name": "Jain Retail",
+   "city": "Ranchi",
+   "since": 2015
+  },
+  "b1": {
+   "id": "b1",
+   "name": "Chopra Enterprises",
+   "city": "Kota",
+   "since": 2025
+  },
+  "b2": {
+   "id": "b2",
+   "name": "Kapoor Stores",
+   "city": "Indore",
+   "since": 2024
+  },
+  "b3": {
+   "id": "b3",
+   "name": "Agarwal Bags",
+   "city": "Varanasi",
+   "since": 2024
+  },
+  "b4": {
+   "id": "b4",
+   "name": "Bansal Traders",
+   "city": "Nagpur",
+   "since": 2024
+  },
+  "b5": {
+   "id": "b5",
+   "name": "Anil",
+   "city": "Jodhpur",
+   "since": 2013
+  },
+  "b6": {
+   "id": "b6",
+   "name": "Anil",
+   "city": "Meerut",
+   "since": 2022
+  },
+  "b7": {
+   "id": "b7",
+   "name": "Saxena Bags",
+   "city": "Nashik",
+   "since": 2011
+  }
+ }
+}

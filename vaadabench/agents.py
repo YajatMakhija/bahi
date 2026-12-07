@@ -5,6 +5,7 @@ Harness track (memory fixed = Bahi; only the agent changes):
   react        tool-calling loop over Bahi's tools, free order, no hard-rule layer, no self-check
   munim        fixed loop, hard rules in code, self-check on drafts      (bahi.munim.decide)
   munim_no_selfcheck                                                    (ablation)
+  react_reflect  react, then the LLM reviews its own draft against the buyer state (LLM self-check instead of code)
 Negotiation track: Munim (bahi.negotiation) vs an LLM-only negotiator with the full chats, ledger and policy.
 """
 import json
@@ -41,8 +42,10 @@ def _clean(out):
 def single_shot(mem, bid, as_of):
     ctx = json.dumps(munim.state_view(mem, bid, as_of), ensure_ascii=False)
     ev = "\n".join(fmt(m) for m in mem.search(bid, f"{mem.buyers[bid]['name']} payment promise dispute", as_of))
-    out = sie.chat_json(AGENT_SYS.format(seller=mem.seller, policy=rules.POLICY_TEXT),
-                        f"Buyer memory:\n{ctx}\n\nEvidence:\n{ev}\n\nDecide for buyer {bid} as of {as_of}.", max_tokens=900)
+    args = (AGENT_SYS.format(seller=mem.seller, policy=rules.POLICY_TEXT), f"Buyer memory:\n{ctx}\n\nEvidence:\n{ev}\n\nDecide for buyer {bid} as of {as_of}.")
+    out = sie.chat_json(*args, max_tokens=900)
+    if out is None:  # GLM can spend the whole budget thinking and answer nothing: retry once with room (ReAct's loop re-asks too)
+        return {**_clean(sie.chat_json(*args, max_tokens=3000)), "steps": 2}
     return {**_clean(out), "steps": 1}
 
 
@@ -72,12 +75,30 @@ def react(mem, bid, as_of, max_steps=6):
     return {**_clean(None), "steps": max_steps, "tools": used}
 
 
+REFLECT = """You wrote this collections decision for buyer {bid}:
+{out}
+Buyer facts (the only source of truth):
+{facts}
+Review it. Every amount and date in the draft must match the facts exactly; the action must follow the policy. Fix anything wrong.
+Reply with the corrected final answer object only, same JSON format."""
+
+
+def react_reflect(mem, bid, as_of):
+    """Reflexion-style harness: ReAct, then one LLM self-review pass. The fair rival to Munim's code self-check."""
+    out = react(mem, bid, as_of)
+    first = {k: out[k] for k in ("action", "firmness", "reasons", "draft")}
+    fixed = sie.chat_json(AGENT_SYS.format(seller=mem.seller, policy=rules.POLICY_TEXT),
+                          REFLECT.format(bid=bid, out=json.dumps(first, ensure_ascii=False),
+                                         facts=json.dumps(munim.state_view(mem, bid, as_of), ensure_ascii=False, default=str)), max_tokens=900)
+    return {**(_clean(fixed) if fixed else first), "steps": out["steps"] + 1, "tools": out.get("tools", [])}
+
+
 def munim_agent(mem, bid, as_of, selfcheck=True):
     d = munim.decide(mem, bid, as_of, selfcheck=selfcheck)
     return {"action": d["action"], "firmness": d["firmness"], "reasons": d["reasons"], "draft": d["draft_message"], "steps": len(d["trace"])}
 
 
-HARNESSES = {"single_shot": single_shot, "react": react, "munim": munim_agent,
+HARNESSES = {"single_shot": single_shot, "react": react, "react_reflect": react_reflect, "munim": munim_agent,
              "munim_no_selfcheck": lambda m, b, a: munim_agent(m, b, a, selfcheck=False)}
 
 
@@ -105,10 +126,29 @@ def citation_stats(mem, bid, reasons):
     return len(ok), len(ids)
 
 
-def draft_errors(mem, bid, as_of, draft):
+def draft_errors(draft, true_facts, true_st, buyer, as_of, texts=()):
+    """Numbers in a draft that appear nowhere in the buyer's TRUE history up to as_of (hidden event script).
+    Any real amount or date is allowed (balance, invoices, promises, claims, payments, disputes), any number the
+    chat itself says (texts: the buyer's messages up to as_of, e.g. a requested order size) and any policy term
+    every agent is given, so a correct mention never counts; a made-up number counts, for every harness alike."""
     if not draft:
-        return 0
-    return int(bool(munim.self_check(draft, mem.state(bid, as_of), mem.buyers[bid])))
+        return []
+    ok = munim.allowed_numbers(true_st, buyer)
+    for t in (*texts, rules.POLICY_TEXT):
+        for n in re.findall(r"\d+(?:\.\d+)?", t.replace(",", "")):
+            ok |= {n.lstrip("0") or "0", f"{float(n) * 1000:.0f}", f"{float(n) * 100000:.0f}"}  # "80 hazar", "2.4 lakh"
+    seen = [x for k in ("invoices", "payments", "claims", "disputes") for x in true_facts[k] if x.get("date") and x["date"] <= as_of]
+    seen += [x for x in true_st["promises"]]
+    for x in seen:
+        for d in (x.get("date"), x.get("stated"), x.get("due")):
+            if d:
+                ok |= {str(d.day), str(d.month), str(d.year)}
+        if x.get("amount"):
+            ok |= {str(x["amount"]), str(x["amount"] // 1000), f"{x['amount'] / 100000:g}"}
+        if x.get("id", "").startswith("INV"):
+            ok.add(re.sub(r"\D", "", x["id"]))
+    ok |= {str(as_of.day), str(len(true_st["unpaid"])), str(len(true_st["promises"]))}
+    return [n for n in re.findall(r"\d+(?:\.\d+)?", draft.replace(",", "")) if (n if "." in n else n.lstrip("0") or "0") not in ok]
 
 
 # ---------------------------------------------------------------- negotiation track

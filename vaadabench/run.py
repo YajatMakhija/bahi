@@ -146,8 +146,12 @@ def run_seed(seed_dir, split, tracks, workers, ablations, oss=()):
             if oss:
                 from vaadabench import oss_memory
                 OSS.clear()
-                OSS.update({s: getattr(oss_memory, f"{s}_hits")(seed_dir, mem, qs) for s in oss})
-            jobs = [(s, mems.get(s, mem), q) for s in MEMORY_SYSTEMS + list(oss) + (list(ABLATIONS) if ablations else []) for q in qs]
+                for s in oss:
+                    try:
+                        OSS[s] = getattr(oss_memory, f"{s}_hits")(seed_dir, mem, qs)
+                    except Exception as e:  # noqa: BLE001 - a hosted baseline failing (quota, outage) must not kill a long run
+                        print(f"{s} failed on seed {seed_dir.name}, skipped: {e!r}"[:400], flush=True)
+            jobs = [(s, mems.get(s, mem), q) for s in MEMORY_SYSTEMS + [s for s in oss if s in OSS] + (list(ABLATIONS) if ablations else []) for q in qs]
             for r in ex.map(lambda j: answer(*j), jobs):
                 g = gold[r["id"]]
                 res["memory"].append({**r, "cat": g["cat"], "gold": g["answer"], "ok": correct(g["cat"], r["pred"], g["answer"])})
@@ -163,10 +167,13 @@ def run_seed(seed_dir, split, tracks, workers, ablations, oss=()):
                 g = gold[q["id"]]["answer"]
                 true_st = rules.buyer_state(facts[q["buyer"]], as_of)
                 cites_ok, cites = agents.citation_stats(mem, q["buyer"], out["reasons"])
+                texts = [m["text"] for m in mem.messages if m["buyer"] == q["buyer"] and m["date"] <= as_of]
+                bad = agents.draft_errors(out["draft"], facts[q["buyer"]], true_st, mem.buyers[q["buyer"]], as_of, texts)
                 return {"agent": name, "id": q["id"], "buyer": q["buyer"], "action": out["action"], "firmness": out["firmness"],
                         "ok": out["action"] == g["action"] and abs(out["firmness"] - g["firmness"]) <= 1,
                         "violations": agents.violations(true_st, out["action"], out["firmness"]), "cites_ok": cites_ok, "cites": cites,
-                        "draft_bad": agents.draft_errors(mem, q["buyer"], as_of, out["draft"]), "has_draft": bool(out["draft"]),
+                        "draft_bad": int(bool(bad)), "bad_numbers": bad, "draft": out["draft"], "reasons": out["reasons"],
+                        "gold_action": g["action"], "gold_firmness": g["firmness"], "has_draft": bool(out["draft"]),
                         "llm_calls": sie.usage.calls, "tokens": sie.usage.tokens, "secs": round(time.time() - t, 2), "steps": out.get("steps")}
             res["harness"] = list(ex.map(run_agent, [(n, q) for n in agents.HARNESSES for q in dq]))
     if "negotiation" in tracks:
