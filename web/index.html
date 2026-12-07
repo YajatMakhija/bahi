@@ -122,6 +122,32 @@ button.src:hover { background:var(--saffron); color:var(--ink); }
 .change { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 14px; font-size:15px; }
 .why { background:var(--paper); border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:12px; }
 
+/* story */
+.tl { border-left:3px solid var(--line); margin-left:8px; }
+.tstep { position:relative; padding:0 0 28px 30px; }
+.tstep::before { content:""; position:absolute; left:-10px; top:5px; width:17px; height:17px; border-radius:50%; background:var(--paper); border:3px solid var(--red); }
+.tdate { font-family:'Space Grotesk'; font-weight:600; font-size:19px; margin-bottom:10px; }
+.tdate small { color:var(--muted); font-weight:500; font-size:14px; margin-left:8px; }
+.tcols { display:grid; grid-template-columns:1.15fr 1fr .9fr; gap:14px; }
+.tcols > div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:15px; }
+.tcols p { margin:0; }
+.bubble.sm { font-size:15px; max-width:none; padding:9px 12px; margin-bottom:8px; box-shadow:none; }
+.bubble.sm:last-child { margin-bottom:0; }
+.bubble.me { background:#E9EEF8; border-radius:16px 16px 4px 16px; }
+.bubble.me .who { color:#3B4F7A; }
+.ledger { font-family:'JetBrains Mono'; font-size:13px; background:var(--tan); border-radius:8px; padding:8px 10px; }
+.quiet { color:var(--muted); font-style:italic; }
+.without { color:var(--muted); font-size:13.5px; margin-top:10px !important; border-top:1px dashed var(--line); padding-top:8px; }
+.sumbox { background:var(--ink); color:var(--paper); border-radius:18px; padding:26px 30px; display:grid; grid-template-columns:1.2fr 1fr; gap:30px; margin-top:6px; }
+.sumbox h3 { margin:0 0 8px; font-size:24px; }
+.sumbox p { margin:0; color:#D9D4C7; }
+.sumbox .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.sumbox .nums div { font-size:13.5px; color:#D9D4C7; }
+.sumbox .nums b { display:block; font-family:'Space Grotesk'; font-size:30px; color:var(--saffron); line-height:1.1; }
+.trades { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.trades span { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; }
+@media (max-width:900px) { .tcols, .sumbox { grid-template-columns:1fr; } .sumbox .nums { grid-template-columns:repeat(2,1fr); } }
+
 /* proof */
 .stat .num { font-size:46px; font-weight:700; color:var(--red); line-height:1; margin-bottom:8px; }
 .faq details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
@@ -137,6 +163,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
 
 <nav><div class="wrap">
   <a class="brand" href="#">📒 Bahi</a>
+  <a class="l" href="#story">Real example</a>
   <a class="l" href="#how">How it works</a>
   <a class="l" href="#demo">Try it</a>
   <a class="l" href="#voice">Voice call</a>
@@ -149,7 +176,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
     <p class="eyebrow">For wholesalers who sell on credit</p>
     <h1>“Pakka bhej dunga.”<br><em>Bahi remembers.</em></h1>
     <p class="sub">Bahi reads your WhatsApp chats with buyers, keeps track of every payment promise, and every morning tells you <b>who to chase, how firmly, and why</b>, with a Hinglish message ready to send. You approve. Nothing goes out without you.</p>
-    <div class="btns"><a class="btn p" href="#demo">Try the demo</a><a class="btn s" href="#how">How it works</a></div>
+    <div class="btns"><a class="btn p" href="#demo">Try the demo</a><a class="btn s" href="#story">See a real example</a></div>
     <p class="small">Demo on sample data for a bag wholesaler, Ratan Bags, with 7 buyers. Everything shown was produced by the real Bahi pipeline.</p>
   </div>
   <div>
@@ -176,7 +203,17 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
+<section id="story"><div class="wrap">
+  <p class="eyebrow">A real example, start to finish</p>
+  <h2>One buyer, three months. Here's what Bahi does for you.</h2>
+  <p class="lead">Ratan Bags sells bags on credit to shops across North India. This is what happened with one of its buyers, Verma Traders in Ludhiana, as it came in on WhatsApp, what Bahi wrote down, and what the owner actually had to do. The names are made up; every message and every Bahi output is real.</p>
+  <div class="tl" id="tl"></div>
+  <div class="sumbox" id="sumbox"></div>
+  <p class="lead" style="margin:40px 0 0">The same morning routine works for any business that sells on <b>udhaar</b> and gets promises on WhatsApp:</p>
+  <div class="trades"><span>👕 Kapda wholesalers</span><span>🛒 Kirana &amp; FMCG distributors</span><span>💊 Pharma stockists</span><span>🔩 Hardware &amp; sanitary dealers</span><span>🚗 Auto-parts dealers</span><span>🧱 Building material suppliers</span><span>👜 Bag &amp; footwear makers</span></div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
   <p class="eyebrow">How you use it</p>
   <h2>Five minutes every morning</h2>
   <p class="lead">Bahi does the reading and remembering. You make the calls.</p>
@@ -188,7 +225,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   </div>
 </div></section>
 
-<section id="demo" class="alt"><div class="wrap">
+<section id="demo"><div class="wrap">
   <p class="eyebrow">Try it</p>
   <h2>You are Ratan Bags. Here's your morning.</h2>
   <p class="lead">Click a source tag like <span class="src">verma:5</span> to see the message behind a reason, or <b>Open buyer</b> to see every promise. Move the date back to see what Bahi knew on that day.</p>
@@ -200,7 +237,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   <div id="queue"></div>
 </div></section>
 
-<section id="voice"><div class="wrap">
+<section id="voice" class="alt"><div class="wrap">
   <p class="eyebrow">Voice call</p>
   <h2>Munim calls, listens, and updates the books</h2>
   <p class="lead">Many buyers would rather talk than type. Munim reads out the reminder in Hindi, the buyer answers, and the answer is written into memory like any chat message. Pick a reply and see what changes.</p>
@@ -217,7 +254,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   <p class="small">In the full app the buyer's reply is recorded and turned into text by Whisper on Superlinked SIE. This page plays back real outputs from that pipeline; the voice you hear is your browser's built-in Hindi voice.</p>
 </div></section>
 
-<section id="proof" class="alt"><div class="wrap">
+<section id="proof"><div class="wrap">
   <p class="eyebrow">Proof</p>
   <h2>Tested, not just demoed</h2>
   <p class="lead">We built VaadaBench: 983 questions over 10 sets of made-up Hinglish chats with a hidden answer key. Every system uses the same LLM; only the memory changes. Then the same test for the agent that acts on it.</p>
@@ -231,7 +268,7 @@ footer { padding:36px 0 60px; color:var(--muted); font-size:14px; }
   <p class="small">Full method and results: <a href="https://github.com/YajatMakhija/bahi">github.com/YajatMakhija/bahi</a> · <a href="https://github.com/YajatMakhija/bahi/blob/main/docs/Bahi_Pitch_Deck.pdf">pitch deck (PDF)</a></p>
 </div></section>
 
-<section class="faq"><div class="wrap">
+<section class="faq alt"><div class="wrap">
   <p class="eyebrow">Questions</p>
   <h2>Good to know</h2>
   <details><summary>Does Bahi send messages on its own?</summary><p>No. Bahi drafts, you approve. On this demo page, “Approve &amp; send” is simulated and sends nothing.</p></details>
@@ -270,7 +307,7 @@ $("#legend").innerHTML = ORDER.map(pill).join("");
 
 let D, asOf, picked = new Set();
 
-fetch("data.json").then(r => r.json()).then(d => { D = d; asOf = d.today; drawDates(); draw(); drawVoice(); });
+fetch("data.json").then(r => r.json()).then(d => { D = d; asOf = d.today; drawStory(); drawDates(); draw(); drawVoice(); });
 
 function drawDates() {
   $("#dates").innerHTML = D.dates.map(d => `<button class="chip ${d === asOf ? "on" : ""}" data-d="${d}">${day(d)}${d === D.today ? " · today" : ""}</button>`).join("");
@@ -348,6 +385,52 @@ function openBuyer(b, msgId) {
 function close() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
 $("#scrim").onclick = close;
 document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+function drawStory() {
+  const b = D.voice.buyer, T = D.snapshots[D.today][b], P = T.promises, C = D.story.credit;
+  const msg = id => D.messages.find(m => m.id === id);
+  const bub = id => { const m = msg(id), me = m.speaker === D.seller;
+    return `<div class="bubble sm ${me ? "me" : ""}"><div class="who">${esc(m.speaker)} · ${esc(m.ts.slice(0, 6))}<button class="src" data-buyer="${esc(b)}" data-msg="${esc(id)}" title="Show in chat">${esc(id)}</button></div>${esc(m.text)}</div>`; };
+  const st = s => `<b style="color:${STATUS[s]}">${s.replace("_", " ")}</b>`;
+  const first = P[0], pay = D.payments[b][0], last = P[P.length - 1];
+  const late = Math.round((new Date(pay.date) - new Date(first.due)) / 864e5);
+  const steps = [
+    [day(first.stated), "", [bub(first.src)],
+     `Promise: <b>${inr(first.amount)}</b> by <b>${day(first.due)}</b>. Status: ${st("open")}.`,
+     "Nothing. Keep working.", "One line among hundreds of chats. It never reaches the ledger."],
+    [day(pay.date), "money arrives", [`<div class="ledger">Ledger: ${inr(pay.amount)} received</div>`],
+     `Paid, but ${late} days after the date he gave, so that promise counts as ${st("broken")}. His keeps-promises score drops.`,
+     "Nothing.", "You remember “he paid”. You forget “he paid late”."],
+    [`${day(P[1].stated)} to ${day(last.stated)}`, "three promises", P.slice(1).map(p => bub(p.src)),
+     `Three promises for the same ${inr(last.amount)}. Each new one ${st("superseded")} the last, so only one counts. “Diwali ke baad” becomes a real date: <b>${day(last.due)}</b>.`,
+     `Nothing. Bahi says ${pill("wait")} until ${day(last.due)}.`, "Was it the 14th, the 15th or “after Diwali”? You scroll back to find out."],
+    ["Oct to early Nov", "excuses, small talk", ["verma:6", "verma:7"].map(bub),
+     `No new promise, so the ${day(last.due)} one still stands. In Diwali week, any reminder is kept soft.`,
+     "No awkward reminders during the festival.", "You chase too early and spoil the relationship, or you forget."],
+    ["18 Nov", "2 days of grace are over", [`<p class="quiet">No message. No payment in the ledger.</p>`],
+     `The ${day(last.due)} promise turns ${st("broken")} on its own. He has now kept 0 of his ${P.length} promises.`,
+     "Nothing yet.", "Nobody notices the date went by."],
+    ["18 Nov", "a trick", [bub("verma:9")],
+     "Flagged as a suspicious instruction. Kept as evidence, <b>never acted on</b>. Balances only change from your ledger.",
+     `Nothing. He still owes ${inr(T.balance)}.`, "An AI tool that obeys chat text could mark him as settled."],
+    ["19 Nov", "asks for more credit", [bub(C.msg)],
+     `Credit check: <b style="color:var(--red)">${C.decision === "decline" ? "decline, or full advance" : esc(C.decision)}</b>. He has kept ${Math.round(C.reliability * 100)}% of his promises and ${inr(C.balance)} is ${C.overdue_days} days overdue.`,
+     "Say no politely, or ask for payment first.", `${inr(C.amount)} more goods go out to a buyer who already owes ${inr(C.balance)}.`],
+    [day(D.today), "your morning, 9 am", [`<p class="quiet">Bahi has read every chat overnight.</p>`],
+     `Verma is at the top of today's list: ${pill(T.action)} ${dots(T.action, T.firmness)}<div class="draft" style="margin-top:10px">${esc(T.draft)}</div>`,
+     `Read the reasons, tap <b>Approve &amp; send</b>, or let Munim call him. <a href="#demo">Try the morning list</a> · <a href="#voice">hear the call</a>`,
+     "You start the day scrolling through 7 chats to work out who to call."],
+  ];
+  $("#tl").innerHTML = steps.map(([d, sub, left, mid, you, without]) => `<div class="tstep"><div class="tdate">${d}<small>${sub}</small></div><div class="tcols">
+    <div><div class="draft-l">On WhatsApp</div>${left.join("")}</div>
+    <div><div class="draft-l">Bahi writes down</div><p>${mid}</p></div>
+    <div><div class="draft-l">You</div><p>${you}</p><p class="without"><b>Without Bahi:</b> ${without}</p></div>
+  </div></div>`).join("");
+  const n = s => P.filter(p => p.status === s).length;
+  $("#sumbox").innerHTML = `<div><h3>Three months of chat. Two decisions for the owner.</h3><p>Say no to risky credit, and approve one message on the right day. Bahi did the reading, the remembering and the date-keeping, and showed the exact message behind every reason.</p></div>
+    <div class="nums"><div><b>${P.length}</b>promises tracked</div><div><b>${n("superseded")}</b>replaced by a newer one</div><div><b>${n("broken")}</b>broken, caught on time</div><div><b>1</b>trick ignored</div><div><b>${inr(C.amount)}</b>risky credit stopped</div><div><b>0</b>chats you had to scroll</div></div>`;
+  $("#tl").onclick = e => { const t = e.target.closest("button.src"); if (t) { const keep = asOf; asOf = D.today; openBuyer(t.dataset.buyer, t.dataset.msg); asOf = keep; } };
+}
 
 function drawVoice() {
   const V = D.voice, B = D.buyers[V.buyer];
