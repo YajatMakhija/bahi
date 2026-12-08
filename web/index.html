@@ -91,6 +91,9 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:9px 16px; border-
 .fix p { margin:0; color:#C9CCD6; font-size:15px; }
 .approve { display:flex; align-items:center; gap:12px; margin-top:28px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:16px; }
 .approve b { color:var(--green); }
+.access { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; margin-top:28px; background:var(--ink); color:#D9D4C7; border-radius:18px; padding:20px 24px; font-size:16.5px; }
+.access .ai { font-size:30px; white-space:nowrap; }
+.access b { color:#fff; } .access a { color:var(--saffron); font-weight:600; }
 
 /* voice call */
 .call { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
@@ -123,6 +126,39 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:9px 16px; border-
 .why { background:var(--paper); border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:14px; }
 .draft-l { font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:6px; }
 .draft { background:#DCF3D0; border-radius:12px 12px 12px 4px; padding:12px 14px; font-size:15px; }
+
+/* Bahi for everyone: modes, owner lines, captions, tap replies */
+.modes { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+.mode { text-align:left; background:var(--card); border:2px solid var(--line); border-radius:18px; padding:16px 18px; display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; color:var(--ink); transition:border-color .2s, box-shadow .2s; }
+.mode .mi { grid-row:span 2; font-size:30px; }
+.mode b { font:600 19px 'Space Grotesk'; }
+.mode span:last-child { color:var(--muted); font-size:14.5px; }
+.mode.on { border-color:var(--ink); box-shadow:0 10px 26px rgba(22,27,46,.12); background:#FFF8EC; }
+.line.owner { background:#E9EEF8; color:var(--ink); margin-left:auto; }
+.line.bahi { background:#2E2716; border-left:3px solid var(--saffron); }
+.cap { margin-top:12px; background:#0F1322; border:2px solid var(--saffron); border-radius:14px; padding:14px 16px; font-size:22px; line-height:1.35; font-weight:500; }
+.cap small { display:block; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--saffron); font-weight:600; margin-bottom:4px; }
+.taps { margin-top:12px; display:grid; gap:8px; }
+.taps p { margin:0; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; }
+.tapb { text-align:left; background:#DCF3D0; color:var(--ink); border:2px solid transparent; border-radius:12px; padding:11px 14px; font-size:15.5px; animation:pulse 1.6s ease-in-out infinite; }
+.tapb:hover { border-color:var(--saffron); }
+@keyframes pulse { 50% { box-shadow:0 0 0 4px rgba(232,163,61,.35); } }
+.tapb .sg { font-size:20px; margin-right:8px; }
+.signb { border:1px dashed var(--saffron); background:transparent; color:var(--saffron); border-radius:12px; padding:10px 14px; font-weight:600; font-size:15px; }
+#c-cam { width:100%; max-width:280px; border-radius:12px; transform:scaleX(-1); justify-self:center; }
+.signst { text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; color:var(--saffron) !important; }
+.signst:empty { display:none; }
+.own { display:flex; gap:8px; }
+.own input { flex:1; border-radius:12px; border:1px solid #3A4160; background:#262C42; color:var(--paper); padding:10px 12px; font:inherit; font-size:15px; }
+.own button { border:0; border-radius:12px; background:var(--saffron); color:var(--ink); font-weight:600; padding:0 16px; }
+.log { list-style:none; margin:0 0 6px; padding:0; }
+.log li { display:grid; grid-template-columns:28px 1fr; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:15px; animation:rise .4s ease both; }
+.log li:last-child { border-bottom:0; }
+.log i { font-style:normal; }
+.log .q { color:var(--muted); font-size:13.5px; display:block; }
+.log .flow { margin-top:10px; }
+:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
+@media (max-width:700px) { .modes { grid-template-columns:1fr; } .cap { font-size:19px; } }
 
 /* video */
 .vid { display:block; width:100%; aspect-ratio:16/9; border-radius:20px; background:var(--ink); box-shadow:0 30px 70px -28px rgba(22,27,46,.5); }
@@ -199,7 +235,7 @@ footer a { color:#C9CCD6; }
 <nav><div class="wrap">
   <a class="brand" href="#">📒 Bahi</a>
   <a class="l" href="#problem">The problem</a>
-  <a class="l" href="#voice">Hear a call</a>
+  <a class="l" href="#voice">Try it</a>
   <a class="l" href="#watch">Watch the demo</a>
   <a class="l" href="#bench">Benchmarks</a>
   <a class="cta" href="https://github.com/YajatMakhija/bahi">GitHub ↗</a>
@@ -209,8 +245,8 @@ footer a { color:#C9CCD6; }
   <div>
     <div class="tag rise"><span class="dot"></span><span>For Indian businesses that sell on <b>udhaar</b></span></div>
     <h1 class="rise" style="animation-delay:.08s">Get your udhaar back.<br><em>Munim makes the calls.</em></h1>
-    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi.</p>
-    <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice">▶ Hear Munim call a buyer</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
+    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi. It works by voice alone or by tap alone, for owners who can't see or can't speak.</p>
+    <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice">▶ Try it: talk to Bahi</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
   </div>
   <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
     <div class="hd"><span>● One promise, start to finish</span><span class="prog" id="prog"><i></i><i></i><i></i><i></i></span></div>
@@ -239,25 +275,32 @@ footer a { color:#C9CCD6; }
       <div class="fix"><div class="ic">🛑</div><h3>Munim says “pay first”</h3><p>Before any new credit, Munim checks your rules and the buyer's real track record.</p></div>
     </div>
   </div>
+  <div class="access reveal"><div class="ai">🎙️ ✋</div><div><b>Not everyone can use an app.</b> 2.68 crore Indians live with a disability, and many more shop owners can't read well. Today they hand their phone to a family member to chase their own money. With Bahi, an owner who can't see just talks, and an owner who can't speak just taps. <a href="#voice">Try both ↓</a></div></div>
   <div class="approve reveal"><span style="font-size:22px">✋</span><span><b>You stay in control.</b> Munim drafts every message and call; nothing goes out without your yes.</span></div>
-  <p class="small">₹8.1 trillion: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay.</p>
+  <p class="small">₹8.1 trillion: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay. 2.68 crore: Census of India 2011.</p>
 </div></section>
 
 <section id="voice"><div class="wrap">
-  <p class="eyebrow">Try it · the voice call</p>
-  <h2>Hear Munim call a buyer</h2>
-  <p class="lead">Verma Traders owes ₹80,000 and broke his promise. Munim calls him. Pick how Verma answers, press play, and see what Bahi does with his answer.</p>
+  <p class="eyebrow">Try it · Bahi for everyone</p>
+  <h2>Munim works however you run your shop</h2>
+  <p class="lead">Many shop owners can't see a screen, can't read, or can't speak on the phone, and today they need a family member just to chase their own money. Bahi works for them too. Pick who you are, pick how Verma answers, and press play.</p>
+  <div class="modes" role="group" aria-label="Who is using Bahi">
+    <button class="mode on" data-m="see" aria-pressed="true"><span class="mi">🎙️</span><b>I can't see the screen</b><span>Talk to Bahi. It answers out loud, then Munim makes the call.</span></button>
+    <button class="mode" data-m="speak" aria-pressed="false"><span class="mi">✋</span><b>I can't speak</b><span>Munim speaks for you. Read the buyer's words, then tap or sign your reply.</span></button>
+  </div>
   <div class="call">
     <div class="phone">
-      <div class="ptop"><div class="avatar">VT</div><div><div class="nm">Verma Traders</div><div class="st" id="c-st">Ludhiana · Munim is ready to call</div></div><div class="timer" id="c-t">0:00</div></div>
-      <div class="olabel">1 · How Verma answers</div>
+      <div class="ptop"><div class="avatar" id="c-av">📒</div><div><div class="nm" id="c-nm">Bahi</div><div class="st" id="c-st">Voice mode · ready to listen</div></div><div class="timer" id="c-t">0:00</div></div>
+      <div class="olabel">How Verma answers</div>
       <div class="ochips" id="c-opts"></div>
-      <button class="callbtn" id="c-go">📞 Play the call</button>
-      <div class="lines" id="c-lines"><p class="empty">The call transcript appears here as they speak.</p></div>
+      <button class="callbtn" id="c-go">▶ Start</button>
+      <div class="lines" id="c-lines" aria-live="polite"><p class="empty">The conversation appears here as it happens.</p></div>
+      <div class="cap" id="c-cap" aria-live="assertive" hidden></div>
+      <div class="taps" id="c-taps" hidden></div>
     </div>
-    <div class="result" id="v-result"><p class="stepl">2 · After the call, Bahi updates the books</p><p class="wait">Press “Play the call” to see it happen.</p></div>
+    <div class="result" id="v-result"></div>
   </div>
-  <p class="small">Voices pre-recorded with Sarvam AI. Verma's answer goes through the real pipeline: Whisper on Superlinked SIE turns speech into text, Bahi files it in memory, and Munim decides what to do next. Sample data, no real buyers.</p>
+  <p class="small">Voices pre-recorded with Sarvam AI. The owner's voice and Verma's answer both go through the real pipeline: Whisper on Superlinked SIE turns speech into text, then Bahi's code picks the command or files the answer. Everything Bahi says out loud is built by code from Munim's real decisions. A reply you type is spoken by your browser's own voice. Hand signs are read by Google's MediaPipe gesture model inside your browser, so the video never leaves your device; it knows two signs today (👍 ✌️), not full Indian Sign Language yet. Sample data, no real buyers.</p>
 </div></section>
 
 <section id="watch" class="alt"><div class="wrap">
@@ -355,27 +398,42 @@ document.querySelector(".tabs").onclick = e => { const t = e.target.closest(".ta
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
   document.querySelectorAll(".bench").forEach(x => x.classList.toggle("on", x.id === t.dataset.b)); };
 
-// voice call: pre-recorded clips from call.json, Bahi's real output for each answer
-let D, CALL, outcome = "promise", run = 0;
+// Bahi for everyone: pre-recorded clips (call.json, access.json), Bahi's real output for each answer
+let D, CALL, ACC, mode = "see", outcome = "promise", run = 0;
 fetch("data.json").then(r => r.json()).then(d => { D = d; });
 fetch("call.json").then(r => r.json()).then(c => { CALL = c; });
+fetch("access.json").then(r => r.json()).then(a => { ACC = a; });
+const WHO = { owner:"You · Ratan ji", bahi:"Bahi → you", munim:"Munim · on the call", buyer:"Verma Traders" };
+const CMD = c => c[0] === "today" ? "today's list" : c[0] === "call" ? `call ${D ? D.buyers[c[1]].name : c[1]}` : "not understood";
 
 function drawVoice() {
   $("#c-opts").innerHTML = Object.keys(OUT).map(k => `<button class="chip ${k === outcome ? "on" : ""}" data-o="${k}">${OUT[k]}</button>`).join("");
 }
 $("#c-opts").onclick = e => { const k = e.target.dataset.o; if (!k) return; outcome = k; stopCall(); drawVoice(); };
+document.querySelector(".modes").onclick = e => { const b = e.target.closest(".mode"); if (!b) return; mode = b.dataset.m; stopCall();
+  document.querySelectorAll(".mode").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); reset(); };
 $("#c-go").onclick = () => run ? stopCall() : playCall();
-drawVoice();
+function head(av, nm, st) { $("#c-av").textContent = av; $("#c-nm").textContent = nm; $("#c-st").textContent = st; }
+function reset() {
+  head(mode === "see" ? "📒" : "VT", mode === "see" ? "Bahi" : "Verma Traders", mode === "see" ? "Voice mode · ready to listen" : "Ludhiana · Munim will speak for you");
+  $("#c-lines").innerHTML = `<p class="empty">The conversation appears here as it happens.</p>`; $("#c-t").textContent = "0:00";
+  $("#c-cap").hidden = $("#c-taps").hidden = true;
+  $("#v-result").innerHTML = mode === "see"
+    ? `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't see the screen, so everything is by voice: ask Bahi who to call, hear the answer, say “call Verma”, then hear what Verma said. Press “Start”.</p>`
+    : `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't speak, so Munim talks on the call. Verma's words appear as big captions, and the owner taps a reply, types one, or shows a hand sign to the camera, and Munim says it. Press “Start”.</p>`;
+}
+drawVoice(); reset();
+
+function log(icon, html) { let ul = $("#v-result .log"); if (!ul) { $("#v-result").innerHTML = `<p class="stepl">What happens, step by step</p><ul class="log"></ul>`; ul = $("#v-result .log"); }
+  ul.insertAdjacentHTML("beforeend", `<li><i>${icon}</i><span>${html}</span></li>`); }
 
 function result(r) {
   const before = D ? D.voice.before : { action:"chase" };
-  return `<p class="stepl">2 · After the call, Bahi updates the books</p>
-    <div class="flow"><span>🎙 Verma's answer</span>→<span>Whisper on SIE</span>→<span>Bahi's memory</span>→<span>Munim decides</span></div>
+  return `<div class="flow"><span>🎙️ Verma's answer</span>→<span>Whisper on SIE</span>→<span>Bahi's memory</span>→<span>Munim decides</span></div>
     <p class="heard">Whisper heard: <i>“${esc(r.heard || r.text)}”</i></p>
     <p class="heard">Bahi files it as <b>${LABEL[r.label] || esc(r.label)}</b>.</p>
     <div class="change">Before: ${pill(before.action)} <b>→</b> Now: ${pill(r.action)}</div>
-    <div class="why">${WHY[r.label] || ""}</div>
-    ${r.draft ? `<div class="draft-l">Munim's next message</div><div class="draft">${esc(r.draft)}</div>` : ""}`;
+    <div class="why">${WHY[r.label] || ""}</div>`;
 }
 
 function ring() {  // two short rings of the Indian ring-back tone (400 + 450 Hz)
@@ -390,34 +448,99 @@ function ring() {  // two short rings of the Indian ring-back tone (400 + 450 Hz
 }
 function speak(line) {
   if (line.audio) return new Promise(res => { const a = new Audio(line.audio); a.onended = a.onerror = res; CALL._audio = a; a.play().catch(res); });
+  if (line.typed && "speechSynthesis" in window) return new Promise(res => {  // a reply the owner typed: the browser's own voice
+    const u = new SpeechSynthesisUtterance(line.roman), v = speechSynthesis.getVoices().find(v => /^hi/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang));
+    if (v) u.voice = v; u.lang = v ? v.lang : "hi-IN"; u.onend = u.onerror = res; speechSynthesis.speak(u); setTimeout(res, 2000 + line.roman.length * 90); });
   return sleep(900 + line.roman.length * 55);  // no clip: captions only, paced like speech
 }
+async function say(line, id) {
+  if (id !== run) return;
+  const box = $("#c-lines"); box.querySelector(".empty")?.remove();
+  box.insertAdjacentHTML("beforeend", `<div class="line ${line.who} now"><div class="w">${WHO[line.who]}<span class="eq"><i></i><i></i><i></i></span></div>${esc(line.roman)}</div>`);
+  const el = box.lastElementChild; box.scrollTop = box.scrollHeight;
+  if (mode === "speak" && (line.who === "buyer" || line.who === "munim")) { $("#c-cap").hidden = false;
+    $("#c-cap").innerHTML = `<small>${line.who === "buyer" ? "Verma is saying" : "Munim is saying, for you"}</small>${esc(line.roman)}`; }
+  await speak(line);
+  el.classList.remove("now"); el.querySelector(".eq")?.remove();
+  await sleep(300);
+}
+function choose(id, suggested) {  // the owner who can't speak picks Munim's next words
+  const opts = [suggested, ...(ACC.taps[outcome] || [])];
+  $("#c-taps").hidden = false;
+  $("#c-taps").innerHTML = `<p>Tap your reply, or show its hand sign · Munim will say it</p>${opts.map((o, i) => `<button class="tapb" data-i="${i}"><span class="sg">${SIGNS[i][1]}</span>${esc(o.roman)}</button>`).join("")}
+    <button class="signb" id="c-sign">📷 Answer with a hand sign</button><video id="c-cam" playsinline muted hidden></video><p class="signst" id="c-signst" aria-live="polite"></p>
+    <div class="own"><input id="c-own" placeholder="…or type your own reply" aria-label="Type your own reply"><button id="c-say">Say it</button></div>`;
+  return new Promise(res => {
+    const done = l => { $("#c-taps").hidden = true; res(l); };
+    $("#c-taps").onclick = e => { const b = e.target.closest(".tapb"); if (b) done(opts[+b.dataset.i]); };
+    $("#c-sign").onclick = () => { $("#c-sign").hidden = true; signs((i, score) => done({ ...opts[i], via:`${SIGNS[i][1]} (${Math.round(score * 100)}% sure)` }), () => id === run && !$("#c-taps").hidden); };
+    $("#c-say").onclick = () => { const t = $("#c-own").value.trim(); if (t) done({ who:"munim", roman:t, typed:true }); };
+    $("#c-own").onkeydown = e => { if (e.key === "Enter") $("#c-say").click(); };
+    const stop = setInterval(() => { if (id !== run) { clearInterval(stop); $("#c-taps").hidden = true; res(null); } }, 300);
+  });
+}
+// Hand signs: Google's MediaPipe gesture model, run in the browser. The video never leaves the device.
+// ponytail: two signs (👍 ✌️) from the stock model; full Indian Sign Language needs a model trained on ISL videos
+const SIGNS = [["Thumb_Up", "👍"], ["Victory", "✌️"]], MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+let GR;
+async function signs(pick, alive) {
+  const st = $("#c-signst"), v = $("#c-cam");
+  st.textContent = "Loading the hand-sign model…";
+  try {
+    if (!GR) { const m = await import(`${MP}/vision_bundle.mjs`), fs = await m.FilesetResolver.forVisionTasks(`${MP}/wasm`);
+      GR = await m.GestureRecognizer.createFromOptions(fs, { runningMode:"VIDEO", numHands:1, baseOptions:{
+        modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" } }); }
+    v.srcObject = await navigator.mediaDevices.getUserMedia({ video:{ width:320, height:240, facingMode:"user" } });
+    v.hidden = false; await v.play();
+  } catch (e) { st.textContent = "No camera here, so tap a reply instead."; return; }
+  const off = () => { v.srcObject && v.srcObject.getTracks().forEach(t => t.stop()); v.hidden = true; };
+  let last = null, n = 0;
+  (function loop() {
+    if (!alive()) return off();
+    const g = GR.recognizeForVideo(v, performance.now()).gestures[0]?.[0], i = g && g.score > 0.6 ? SIGNS.findIndex(s => s[0] === g.categoryName) : -1;
+    n = i === last ? n + 1 : 0; last = i;
+    st.textContent = i < 0 ? "Show 👍 or ✌️ to the camera…" : `Seeing ${SIGNS[i][1]}… hold it`;
+    if (i >= 0 && n >= 10) { off(); return pick(i, g.score); }  // held for ~10 frames, so a passing hand doesn't count
+    requestAnimationFrame(loop);
+  })();
+}
 function stopCall() {
-  run = 0; if (CALL && CALL._audio) CALL._audio.pause();
-  clearInterval(CALL && CALL._tick); $("#c-go").textContent = "📞 Play the call"; $("#c-go").classList.remove("end");
+  run = 0; if (CALL && CALL._audio) CALL._audio.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();
+  clearInterval(CALL && CALL._tick); $("#c-go").textContent = "▶ Start"; $("#c-go").classList.remove("end");
 }
 async function playCall() {
-  if (!CALL) return toast("Loading the call, try again in a second");
-  const id = run = Date.now(), lines = [...CALL.opening, ...CALL.outcomes[outcome]], box = $("#c-lines");
-  $("#c-go").textContent = "■ End call"; $("#c-go").classList.add("end");
-  box.innerHTML = ""; $("#v-result").innerHTML = `<p class="stepl">2 · After the call, Bahi updates the books</p><p class="wait">Listening…</p>`;
-  $("#c-st").textContent = "Calling…"; $("#c-t").textContent = "0:00";
+  if (!CALL || !ACC || !D) return toast("Loading the demo, try again in a second");
+  const id = run = Date.now();
+  $("#c-go").textContent = "■ Stop"; $("#c-go").classList.add("end");
+  reset(); $("#v-result").innerHTML = ""; $("#c-t").textContent = "0:00";
+  if (mode === "see") {
+    head("📒", "Bahi", "Voice mode · listening");
+    for (const l of ACC.ask) {
+      await say(l, id); if (id !== run) return;
+      if (l.whisper) log("🎙️", `You said it, Whisper on SIE heard: <span class="q">“${esc(l.whisper)}”</span> Bahi's code reads it as: <b>${CMD(l.command)}</b>`);
+      else if (l.audio.includes("today")) log("📒", `Bahi read today's list out loud, built from Munim's decisions: <b>4 to remind</b>, 1 to leave alone`);
+    }
+  } else log("✋", "The owner can't speak, so Munim makes the call and says the reminder.");
+  head("VT", "Verma Traders", "Calling…"); log("📞", "Munim calls Verma Traders");
   await ring(); if (id !== run) return;
   const t0 = Date.now(); $("#c-st").textContent = "Connected";
   CALL._tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("#c-t").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500);
-  for (const line of lines) {
+  let replied = false;
+  for (let line of [...CALL.opening, ...CALL.outcomes[outcome]]) {
     if (id !== run) return;
-    const who = line.who === "munim" ? "Munim · Ratan Bags" : "Verma Traders";
-    box.insertAdjacentHTML("beforeend", `<div class="line ${line.who} now"><div class="w">${who}<span class="eq"><i></i><i></i><i></i></span></div>${esc(line.roman)}</div>`);
-    const el = box.lastElementChild; box.scrollTop = box.scrollHeight;
-    await speak(line);
-    el.classList.remove("now"); el.querySelector(".eq").remove();
-    if (line.reply && line.bahi) $("#v-result").innerHTML = result({ ...line.bahi, heard: line.whisper });
-    await sleep(350);
+    if (mode === "speak" && replied && line.who === "munim") {
+      line = await choose(id, line); if (!line || id !== run) return;
+      log(line.via ? "🤟" : "👆", `${line.via ? `The camera read your hand sign ${line.via}.` : line.typed ? "You typed a reply." : "You tapped a reply."} Munim says it: <span class="q">“${esc(line.roman)}”</span>`);
+    }
+    await say(line, id);
+    if (line.reply && line.bahi) { replied = true; log("🎙️", `Verma answered. <b>Bahi updates the books:</b>${result({ ...line.bahi, heard: line.whisper })}`); }
   }
   if (id !== run) return;
-  clearInterval(CALL._tick); $("#c-st").textContent = "Call ended · answer saved to Bahi's memory";
-  run = 0; $("#c-go").textContent = "📞 Play again"; $("#c-go").classList.remove("end");
+  clearInterval(CALL._tick); $("#c-cap").hidden = true;
+  if (mode === "see") { head("📒", "Bahi", "Voice mode · telling you what happened"); await say(ACC.report[outcome], id); if (id !== run) return;
+    $("#v-result .log").insertAdjacentHTML("beforeend", `<li><i>📒</i><span>Bahi told you the result out loud. No screen needed, start to finish.</span></li>`); }
+  $("#c-st").textContent = mode === "see" ? "Done · all by voice" : "Call ended · answer saved to Bahi's memory";
+  run = 0; $("#c-go").textContent = "▶ Play again"; $("#c-go").classList.remove("end");
 }
 </script>
 </body>

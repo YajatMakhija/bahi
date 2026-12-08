@@ -1,0 +1,84 @@
+{
+ "ask": [
+  {
+   "who": "owner",
+   "roman": "Munim, aaj kisko phone karna hai?",
+   "dev": "मुनीम, आज किसको फ़ोन करना है?",
+   "audio": "access/ask0.mp3",
+   "whisper": "Munim, aaj kisko phone karna hai?",
+   "command": [
+    "today",
+    null
+   ]
+  },
+  {
+   "who": "bahi",
+   "roman": "Aaj 4 logon ko yaad dilana hai. Sabse pehle Verma Traders: ₹80,000, 82 din se baaki, 15 November ka promise toot gaya. Phir Mehta Retail: ₹40,000, 63 din se baaki, 5 November ka promise toot gaya. Phir Khan Wholesale: ₹1,10,000, 47 din se baaki, promise mein koi date nahi. Phir Rajesh: ₹65,000, 51 din se baaki, bas halka sa yaad dilana hai. Gupta ji ka promise 28 November ka hai, unhe abhi call nahi karna. Pehle Verma ji ko call karun?",
+   "dev": "आज 4 लोगों को याद दिलाना है। सबसे पहले वर्मा ट्रेडर्स, ₹80,000, 82 दिन से बाकी, 15 नवंबर का प्रॉमिस टूट गया। फिर मेहता रिटेल, ₹40,000, 63 दिन से बाकी, 5 नवंबर का प्रॉमिस टूट गया। फिर ख़ान होलसेल, ₹1,10,000, 47 दिन से बाकी, प्रॉमिस में कोई डेट नहीं। फिर राजेश, ₹65,000, 51 दिन से बाकी, बस हल्का सा याद दिलाना है। गुप्ता जी का प्रॉमिस 28 नवंबर का है, उन्हें अभी कॉल नहीं करना। पहले वर्मा जी को कॉल करूँ?",
+   "audio": "access/today.mp3"
+  },
+  {
+   "who": "owner",
+   "roman": "Haan, Verma ko call karo.",
+   "dev": "हाँ, वर्मा को कॉल करो।",
+   "audio": "access/ask1.mp3",
+   "whisper": "Haan, Verma ko call karo.",
+   "command": [
+    "call",
+    "verma"
+   ]
+  },
+  {
+   "who": "bahi",
+   "roman": "Theek hai, Verma ji ko call kar rahi hoon.",
+   "dev": "ठीक है, वर्मा जी को कॉल कर रही हूँ।",
+   "audio": "access/calling.mp3"
+  }
+ ],
+ "report": {
+  "promise": {
+   "who": "bahi",
+   "roman": "Verma ji ne ₹80,000 Monday, 23 November tak bhejne ka promise kiya hai. Maine likh liya hai, us din ledger check karungi.",
+   "dev": "वर्मा जी ने ₹80,000 मंडे, 23 नवंबर तक भेजने का प्रॉमिस किया है। मैंने लिख लिया है, उस दिन लेजर चेक करूँगी।",
+   "audio": "access/report_promise.mp3"
+  },
+  "partial_payment": {
+   "who": "bahi",
+   "roman": "Verma ji kehte hain ₹30,000 bhej diye hain, par ledger mein abhi nahi aaye. Unse UTR maanga hai, paisa aate hi bataungi.",
+   "dev": "वर्मा जी कहते हैं ₹30,000 भेज दिए हैं, पर लेजर में अभी नहीं आए। उनसे यू टी आर माँगा है, पैसा आते ही बताऊँगी।",
+   "audio": "access/report_partial_payment.mp3"
+  },
+  "dispute": {
+   "who": "bahi",
+   "roman": "Verma ji ne shikayat ki hai: 20 piece kharab nikle. Maine payment ke call rok diye hain. Aap ek baar unse baat kar lijiye.",
+   "dev": "वर्मा जी ने शिकायत की है: 20 पीस ख़राब निकले। मैंने पेमेंट के कॉल रोक दिए हैं। आप एक बार उनसे बात कर लीजिए।",
+   "audio": "access/report_dispute.mp3"
+  }
+ },
+ "taps": {
+  "promise": [
+   {
+    "who": "munim",
+    "roman": "Theek hai Verma ji, Monday ka likh liya. Bas is baar pakka kijiyega. Thank you!",
+    "dev": "ठीक है वर्मा जी, मंडे का लिख लिया। बस इस बार पक्का कीजिएगा। थैंक यू!",
+    "audio": "access/tap_promise.mp3"
+   }
+  ],
+  "partial_payment": [
+   {
+    "who": "munim",
+    "roman": "Theek hai ji. Baaki ₹50,000, 30 November tak zaroor bhej dijiye. Thank you!",
+    "dev": "ठीक है जी। बाकी पचास हज़ार, तीस नवंबर तक ज़रूर भेज दीजिए। थैंक यू!",
+    "audio": "access/tap_partial_payment.mp3"
+   }
+  ],
+  "dispute": [
+   {
+    "who": "munim",
+    "roman": "Achha ji. Kharab piece ki photo WhatsApp pe bhej dijiye, Ratan ji khud dekhenge.",
+    "dev": "अच्छा जी। ख़राब पीस की फ़ोटो व्हाट्सऐप पे भेज दीजिए, रतन जी ख़ुद देखेंगे।",
+    "audio": "access/tap_dispute.mp3"
+   }
+  ]
+ }
+}
