@@ -10,9 +10,18 @@ Infer-a-Thon Track 1 (Agentic Businesses in India), Geek Room × Superlinked.
 
 [![Bahi demo video](web/demo.jpg)](https://bahi-nu.vercel.app/#watch)
 
-**Live demo:** [bahi-nu.vercel.app](https://bahi-nu.vercel.app): the problem, how Bahi helps, a playable Munim phone call and the demo video, from real Bahi outputs on sample data ([web/](web/), rebuilt with `uv run python web/export.py`).
+**Live demo:** [bahi-nu.vercel.app](https://bahi-nu.vercel.app): the problem, how Bahi helps, a playable Munim phone call in two accessible modes (eyes-free voice, and captions with tap or hand-sign replies), the benchmarks and the demo video, from real Bahi outputs on sample data ([web/](web/), rebuilt with `uv run python web/export.py`).
 
 **Pitch deck:** [PDF](docs/Bahi_Pitch_Deck.pdf) · [HTML](docs/Bahi_Pitch_Deck.html) · [slide sources](docs/deck/)
+
+## Bahi for everyone
+
+Many shop owners can't see a screen, can't read, or can't speak on the phone (2.68 crore Indians live with a disability, Census 2011). Bahi works for them too:
+
+- **Can't see:** the owner talks. "Munim, aaj kisko phone karna hai?" goes through Whisper on SIE, plain code picks the command ([bahi/owner.py](bahi/owner.py)), and Bahi answers out loud with today's list, built by code from Munim's decisions. "Verma ko call karo" starts the call, and afterwards Bahi says what the buyer said and what it filed.
+- **Can't speak:** Munim talks on the call. The buyer's words appear as large captions, and the owner replies by tap, by typing (spoken by the browser) or with a hand sign: Google's MediaPipe gesture model reads 👍 or ✌️ from the camera inside the browser, so the video never leaves the device.
+
+Voices are pre-recorded with Sarvam AI by [web/make_access.py](web/make_access.py); the owner's recorded lines are checked through the real Whisper → command path when they are made.
 
 ## Run
 
@@ -96,6 +105,7 @@ Date resolution ("15 tarikh", "Monday pakka", "Diwali ke baad"), promise status,
 - `bahi/mcp_server.py`: `get_party_context`, `check_credit_risk`, `log_commitment`
 - `vaadabench/gen.py`: seeded persona scripts → Hinglish chats, ledger, questions, exact answers (8 categories, no LLM judge)
 - `vaadabench/run.py`: full-context LLM vs plain RAG vs Bahi, all on the same LLM and the same questions
+- `bahi/owner.py`: owner voice mode: spoken commands, today's list and the after-call report as sentences, no LLM
 - `app.py`: queue, timeline with time slider, negotiation, voice call, leaderboard
 
 ## Honest limits (MVP)
@@ -105,3 +115,5 @@ Date resolution ("15 tarikh", "Monday pakka", "Diwali ke baad"), promise status,
 - Bahi's memory still misses some disputes and misreads some sarcasm as a payment claim (claim checking 87%); every hard-rule violation in the agent track traces back to a missed dispute.
 - Negotiation uses A2A-style task states (`input-required` / `completed`) in-process; the a2a-sdk wire server is next.
 - Buyer-agent claims are extracted with regex. A SIE zero-shot classifier is next.
+- Hand-sign replies know two signs (👍 ✌️) from MediaPipe's stock gesture model. Full Indian Sign Language needs a model trained on ISL videos.
+- In the accessible demo, the owner's questions are fixed recordings; a live microphone path is next.

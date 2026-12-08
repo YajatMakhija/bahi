@@ -145,9 +145,11 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:9px 16px; border-
 @keyframes pulse { 50% { box-shadow:0 0 0 4px rgba(232,163,61,.35); } }
 .tapb .sg { font-size:20px; margin-right:8px; }
 .signb { border:1px dashed var(--saffron); background:transparent; color:var(--saffron); border-radius:12px; padding:10px 14px; font-weight:600; font-size:15px; }
-#c-cam { width:100%; max-width:280px; border-radius:12px; transform:scaleX(-1); justify-self:center; }
+.cam { width:100%; max-width:280px; border-radius:12px; transform:scaleX(-1); justify-self:center; }
 .signst { text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; color:var(--saffron) !important; }
 .signst:empty { display:none; }
+.camtry { margin-top:18px; padding:16px 18px; border:1px dashed var(--saffron); border-radius:14px; background:#FFF8EC; display:grid; gap:10px; }
+.camtry p { margin:0; } .camtry .stepl { margin:0; } .camtry .signst { color:#8A5A12 !important; font-size:15px !important; }
 .own { display:flex; gap:8px; }
 .own input { flex:1; border-radius:12px; border:1px solid #3A4160; background:#262C42; color:var(--paper); padding:10px 12px; font:inherit; font-size:15px; }
 .own button { border:0; border-radius:12px; background:var(--saffron); color:var(--ink); font-weight:600; padding:0 16px; }
@@ -245,7 +247,7 @@ footer a { color:#C9CCD6; }
   <div>
     <div class="tag rise"><span class="dot"></span><span>For Indian businesses that sell on <b>udhaar</b></span></div>
     <h1 class="rise" style="animation-delay:.08s">Get your udhaar back.<br><em>Munim makes the calls.</em></h1>
-    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi. It works by voice alone or by tap alone, for owners who can't see or can't speak.</p>
+    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi. It works by voice alone, or by tap and hand sign, for owners who can't see or can't speak.</p>
     <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice">▶ Try it: talk to Bahi</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
   </div>
   <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
@@ -275,7 +277,7 @@ footer a { color:#C9CCD6; }
       <div class="fix"><div class="ic">🛑</div><h3>Munim says “pay first”</h3><p>Before any new credit, Munim checks your rules and the buyer's real track record.</p></div>
     </div>
   </div>
-  <div class="access reveal"><div class="ai">🎙️ ✋</div><div><b>Not everyone can use an app.</b> 2.68 crore Indians live with a disability, and many more shop owners can't read well. Today they hand their phone to a family member to chase their own money. With Bahi, an owner who can't see just talks, and an owner who can't speak just taps. <a href="#voice">Try both ↓</a></div></div>
+  <div class="access reveal"><div class="ai">🎙️ ✋</div><div><b>Not everyone can use an app.</b> 2.68 crore Indians live with a disability, and many more shop owners can't read well. Today they hand their phone to a family member to chase their own money. With Bahi, an owner who can't see just talks, and an owner who can't speak taps or shows a hand sign to the camera. <a href="#voice">Try both ↓</a> · <a href="#voice" class="go-speak">Try the hand-sign camera ↓</a></div></div>
   <div class="approve reveal"><span style="font-size:22px">✋</span><span><b>You stay in control.</b> Munim drafts every message and call; nothing goes out without your yes.</span></div>
   <p class="small">₹8.1 trillion: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay. 2.68 crore: Census of India 2011.</p>
 </div></section>
@@ -413,6 +415,7 @@ $("#c-opts").onclick = e => { const k = e.target.dataset.o; if (!k) return; outc
 document.querySelector(".modes").onclick = e => { const b = e.target.closest(".mode"); if (!b) return; mode = b.dataset.m; stopCall();
   document.querySelectorAll(".mode").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); reset(); };
 $("#c-go").onclick = () => run ? stopCall() : playCall();
+document.querySelector(".go-speak").onclick = () => document.querySelector('.mode[data-m="speak"]').click();
 function head(av, nm, st) { $("#c-av").textContent = av; $("#c-nm").textContent = nm; $("#c-st").textContent = st; }
 function reset() {
   head(mode === "see" ? "📒" : "VT", mode === "see" ? "Bahi" : "Verma Traders", mode === "see" ? "Voice mode · ready to listen" : "Ludhiana · Munim will speak for you");
@@ -420,8 +423,19 @@ function reset() {
   $("#c-cap").hidden = $("#c-taps").hidden = true;
   $("#v-result").innerHTML = mode === "see"
     ? `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't see the screen, so everything is by voice: ask Bahi who to call, hear the answer, say “call Verma”, then hear what Verma said. Press “Start”.</p>`
-    : `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't speak, so Munim talks on the call. Verma's words appear as big captions, and the owner taps a reply, types one, or shows a hand sign to the camera, and Munim says it. Press “Start”.</p>`;
+    : `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't speak, so Munim talks on the call. Verma's words appear as big captions, and the owner taps a reply, types one, or shows a hand sign to the camera, and Munim says it. Press “Start”.</p>
+      <div class="camtry"><p class="stepl">Try the camera now</p><p>Show <b>👍</b> or <b>✌️</b> to your camera. The hand-sign model runs in your browser; the video never leaves your device.</p>
+      <button class="signb" id="cam-try">📷 Turn on the camera</button><video class="cam" id="cam-v" playsinline muted hidden></video><p class="signst" id="cam-st" aria-live="polite"></p></div>`;
 }
+$("#v-result").addEventListener("click", e => {  // the camera on its own, before any call
+  if (e.target.id !== "cam-try") return;
+  const btn = e.target; btn.hidden = true;
+  signs($("#cam-v"), $("#cam-st"), (i, score) => {
+    const ls = CALL.outcomes[outcome], reply = [ls.slice(ls.findIndex(l => l.reply) + 1).find(l => l.who === "munim"), ACC.taps[outcome][0]][i];
+    $("#cam-st").innerHTML = `Seen ${SIGNS[i][1]} (${Math.round(score * 100)}% sure). On the call, Munim would now say: <i>“${esc(reply.roman)}”</i>`;
+    btn.textContent = "📷 Try another sign"; btn.hidden = false;
+  }, () => mode === "speak" && !run && btn.isConnected).then(ok => { if (!ok) btn.hidden = false; });
+});
 drawVoice(); reset();
 
 function log(icon, html) { let ul = $("#v-result .log"); if (!ul) { $("#v-result").innerHTML = `<p class="stepl">What happens, step by step</p><ul class="log"></ul>`; ul = $("#v-result .log"); }
@@ -468,12 +482,12 @@ function choose(id, suggested) {  // the owner who can't speak picks Munim's nex
   const opts = [suggested, ...(ACC.taps[outcome] || [])];
   $("#c-taps").hidden = false;
   $("#c-taps").innerHTML = `<p>Tap your reply, or show its hand sign · Munim will say it</p>${opts.map((o, i) => `<button class="tapb" data-i="${i}"><span class="sg">${SIGNS[i][1]}</span>${esc(o.roman)}</button>`).join("")}
-    <button class="signb" id="c-sign">📷 Answer with a hand sign</button><video id="c-cam" playsinline muted hidden></video><p class="signst" id="c-signst" aria-live="polite"></p>
+    <button class="signb" id="c-sign">📷 Answer with a hand sign</button><video class="cam" id="c-cam" playsinline muted hidden></video><p class="signst" id="c-signst" aria-live="polite"></p>
     <div class="own"><input id="c-own" placeholder="…or type your own reply" aria-label="Type your own reply"><button id="c-say">Say it</button></div>`;
   return new Promise(res => {
     const done = l => { $("#c-taps").hidden = true; res(l); };
     $("#c-taps").onclick = e => { const b = e.target.closest(".tapb"); if (b) done(opts[+b.dataset.i]); };
-    $("#c-sign").onclick = () => { $("#c-sign").hidden = true; signs((i, score) => done({ ...opts[i], via:`${SIGNS[i][1]} (${Math.round(score * 100)}% sure)` }), () => id === run && !$("#c-taps").hidden); };
+    $("#c-sign").onclick = () => { $("#c-sign").hidden = true; signs($("#c-cam"), $("#c-signst"), (i, score) => done({ ...opts[i], via:`${SIGNS[i][1]} (${Math.round(score * 100)}% sure)` }), () => id === run && !$("#c-taps").hidden); };
     $("#c-say").onclick = () => { const t = $("#c-own").value.trim(); if (t) done({ who:"munim", roman:t, typed:true }); };
     $("#c-own").onkeydown = e => { if (e.key === "Enter") $("#c-say").click(); };
     const stop = setInterval(() => { if (id !== run) { clearInterval(stop); $("#c-taps").hidden = true; res(null); } }, 300);
@@ -483,8 +497,7 @@ function choose(id, suggested) {  // the owner who can't speak picks Munim's nex
 // ponytail: two signs (👍 ✌️) from the stock model; full Indian Sign Language needs a model trained on ISL videos
 const SIGNS = [["Thumb_Up", "👍"], ["Victory", "✌️"]], MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 let GR;
-async function signs(pick, alive) {
-  const st = $("#c-signst"), v = $("#c-cam");
+async function signs(v, st, pick, alive) {
   st.textContent = "Loading the hand-sign model…";
   try {
     if (!GR) { const m = await import(`${MP}/vision_bundle.mjs`), fs = await m.FilesetResolver.forVisionTasks(`${MP}/wasm`);
@@ -492,7 +505,7 @@ async function signs(pick, alive) {
         modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" } }); }
     v.srcObject = await navigator.mediaDevices.getUserMedia({ video:{ width:320, height:240, facingMode:"user" } });
     v.hidden = false; await v.play();
-  } catch (e) { st.textContent = "No camera here, so tap a reply instead."; return; }
+  } catch (e) { st.textContent = "Couldn't open a camera here. Allow camera access, or tap instead."; return false; }
   const off = () => { v.srcObject && v.srcObject.getTracks().forEach(t => t.stop()); v.hidden = true; };
   let last = null, n = 0;
   (function loop() {
@@ -503,6 +516,7 @@ async function signs(pick, alive) {
     if (i >= 0 && n >= 10) { off(); return pick(i, g.score); }  // held for ~10 frames, so a passing hand doesn't count
     requestAnimationFrame(loop);
   })();
+  return true;
 }
 function stopCall() {
   run = 0; if (CALL && CALL._audio) CALL._audio.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();
