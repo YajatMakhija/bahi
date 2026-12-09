@@ -110,6 +110,7 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 <h1 class="in" style="font-size:200px;">Bahi</h1>
 <p class="lead in2" style="margin-top:32px; width:960px; font-size:44px; line-height:1.3; color:#F6F1E7;">The memory layer Indian trade credit is missing.</p>
 <p class="lead in3" style="margin-top:40px; width:960px;">A memory engine that turns Hinglish WhatsApp chats, voice notes and ledgers into tracked promises, <span class="accent">Munim</span>, an agent that decides who to chase and who gets credit, and <span class="accent">VaadaBench</span>, a benchmark that proves it.</p>
+<p class="in3" style="margin-top:32px; width:960px; font-size:28px; line-height:1.4; color:#F6F1E7; border-left:6px solid #E8A33D; padding-left:24px;"><b style="color:#E8A33D;">Built for everyone.</b> An owner who can’t see just talks to it. An owner who can’t speak answers the call with a hand sign on camera.</p>
 <div class="in2" style="position:absolute; right:128px; top:50%; transform:translateY(-50%); width:600px; display:flex; flex-direction:column; gap:20px;">
 <div class="bubble"><p class="who" style="color:#E8A33D;">Verma Traders · 12 Nov</p><p>“15 Nov tak 80 hazar pakka bhej dunga”</p></div>
 <p class="mono" style="font-size:22px; color:#E8A33D; padding-left:28px;">↓ Bahi remembers</p>
@@ -122,6 +123,18 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 </div>
 <p class="note" style="position:absolute; left:128px; bottom:64px; width:1664px;">Yajat Makhija · Built on Superlinked SIE</p>
 <aside>Bahi comes from bahi-khata, the red-bound trade ledger every Indian shop keeps. Munim is the accountant who keeps it. Vaada means promise. In one line: memory benchmarks are English and personal; Indian trade runs on Hinglish promises. We built VaadaBench to measure that, and Bahi to solve it.</aside>
+</section>
+<section id="access" style="flex-direction:row; align-items:center; gap:80px;">
+<div style="flex:1; display:flex; flex-direction:column; gap:26px;">
+<p class="eyebrow" style="margin-bottom:0;">Bahi for everyone · try it at bahi-nu.vercel.app</p>
+<h2 style="font-size:58px;">Chase your udhaar without seeing a screen or saying a word</h2>
+<p class="lead" style="font-size:26px;">2.68 crore Indians live with a disability (Census 2011). Today a shop owner who can’t see or can’t speak hands the phone to a family member to chase their own money.</p>
+<div><p class="tag red">🎙️ Can’t see</p><p style="margin-top:10px; font-size:24px;">The owner asks “Munim, aaj kisko phone karna hai?” Whisper on SIE hears it, Bahi reads out today’s list, Munim makes the call, and Bahi says what happened. No screen at all.</p></div>
+<div><p class="tag">✋ Can’t speak</p><p style="margin-top:10px; font-size:24px;">Munim talks on the call. The buyer’s words appear as big captions, and the owner taps, types or <b>shows a hand sign to the camera</b>: 👍 or ✌️ picks the reply, and Munim says it.</p></div>
+<p class="note">Hand signs: Google’s MediaPipe gesture model, run in the browser, so the video never leaves the phone. Two signs today; full Indian Sign Language is next.</p>
+</div>
+<img src="deck/assets/access_speak.png" alt="The can't-speak mode: Verma's words as a big caption, and replies picked by tap, typing or hand sign" style="height:880px; border-radius:24px; box-shadow:0 24px 64px rgba(22,27,46,0.22);">
+<aside>This is the same agent, made usable by owners who can't see or can't speak. On the left, the eyes-free flow: the owner talks, Whisper on SIE turns it into text, plain code picks the command, and every sentence Bahi says is built by code from Munim's real decisions. On the right, the can't-speak flow from the live site: the buyer's words appear as captions, and the owner answers by tap, by typing, or with a hand sign the camera reads in the browser. It is honest about scope: two signs today, full Indian Sign Language next.</aside>
 </section>
 <section id="problem" style="padding:128px 128px 160px;">
 <p class="eyebrow">The problem</p>
@@ -244,18 +257,6 @@ x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}
 </div>
 </div>
 <aside>Voice matters because much of Indian trade is phone calls, not text. In the demo, Munim speaks the draft, the owner records the buyer’s reply, Whisper on SIE transcribes it, and the reply flows through the same memory pipeline as a WhatsApp message. The MCP server makes Bahi a memory layer rather than a closed app: any agent can ask what a buyer promised before it acts.</aside>
-</section>
-<section id="access" style="flex-direction:row; align-items:center; gap:80px;">
-<div style="flex:1; display:flex; flex-direction:column; gap:26px;">
-<p class="eyebrow" style="margin-bottom:0;">Bahi for everyone</p>
-<h2 style="font-size:58px;">Chase your udhaar without seeing a screen or saying a word</h2>
-<p class="lead" style="font-size:26px;">2.68 crore Indians live with a disability (Census 2011). Today a shop owner who can’t see or can’t speak hands the phone to a family member to chase their own money.</p>
-<div><p class="tag red">🎙️ Can’t see</p><p style="margin-top:10px; font-size:24px;">The owner asks “Munim, aaj kisko phone karna hai?” Whisper on SIE hears it, Bahi reads out today’s list, Munim makes the call, and Bahi says what happened. No screen at all.</p></div>
-<div><p class="tag">✋ Can’t speak</p><p style="margin-top:10px; font-size:24px;">Munim talks on the call. The buyer’s words appear as big captions, and the owner taps, types or <b>shows a hand sign to the camera</b>: 👍 or ✌️ picks the reply, and Munim says it.</p></div>
-<p class="note">Hand signs: Google’s MediaPipe gesture model, run in the browser, so the video never leaves the phone. Two signs today; full Indian Sign Language is next.</p>
-</div>
-<img src="deck/assets/access_speak.png" alt="The can't-speak mode: Verma's words as a big caption, and replies picked by tap, typing or hand sign" style="height:880px; border-radius:24px; box-shadow:0 24px 64px rgba(22,27,46,0.22);">
-<aside>This is the same agent, made usable by owners who can't see or can't speak. On the left, the eyes-free flow: the owner talks, Whisper on SIE turns it into text, plain code picks the command, and every sentence Bahi says is built by code from Munim's real decisions. On the right, the can't-speak flow from the live site: the buyer's words appear as captions, and the owner answers by tap, by typing, or with a hand sign the camera reads in the browser. It is honest about scope: two signs today, full Indian Sign Language next.</aside>
 </section>
 <section id="vaadabench">
 <p class="eyebrow">Proof · VaadaBench</p>

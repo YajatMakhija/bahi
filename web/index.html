@@ -52,7 +52,14 @@ nav a.cta { background:var(--ink); color:var(--paper); padding:9px 16px; border-
 @keyframes ping { 0% { box-shadow:0 0 0 0 rgba(46,125,50,.5); } 70%, 100% { box-shadow:0 0 0 9px rgba(46,125,50,0); } }
 .hero h1 { font-size:64px; line-height:1.02; margin:0 0 22px; }
 .hero h1 em { font-style:normal; color:var(--red); }
-.lede { font-size:21px; color:#3C4152; margin:0 0 32px; }
+.lede { font-size:21px; color:#3C4152; margin:0 0 22px; }
+.topbar { display:block; background:var(--ink); color:#F6F1E7; text-align:center; padding:10px 16px; font-size:15px; text-decoration:none; }
+.topbar b { color:var(--saffron); } .topbar u { color:var(--saffron); text-underline-offset:3px; margin-left:6px; white-space:nowrap; }
+.a11y { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 26px; }
+.a11y a { display:flex; gap:12px; align-items:center; background:var(--card); border:2px solid var(--line); border-radius:16px; padding:12px 14px; color:#3C4152; text-decoration:none; font-size:14.5px; line-height:1.35; transition:border-color .2s, transform .2s; }
+.a11y a:hover { border-color:var(--saffron); transform:translateY(-2px); }
+.a11y span { font-size:28px; } .a11y b { display:block; color:var(--ink); font-size:15.5px; }
+@media (max-width:700px) { .a11y { grid-template-columns:1fr; } .topbar { font-size:13.5px; } }
 .rot { display:inline-block; color:var(--red); font-weight:600; border-bottom:3px solid var(--saffron); transition:opacity .35s, transform .35s; }
 .rot.out { opacity:0; transform:translateY(-8px); }
 .rise { opacity:0; transform:translateY(18px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -234,6 +241,7 @@ footer a { color:#C9CCD6; }
 </head>
 <body>
 
+<a class="topbar" href="#voice" data-mode="speak"><b>New · Bahi for everyone:</b> can't see? Just talk to it. Can't speak? Show 👍 to your camera and Munim speaks for you. <u>Try it →</u></a>
 <nav><div class="wrap">
   <a class="brand" href="#">📒 Bahi</a>
   <a class="l" href="#problem">The problem</a>
@@ -247,8 +255,12 @@ footer a { color:#C9CCD6; }
   <div>
     <div class="tag rise"><span class="dot"></span><span>For Indian businesses that sell on <b>udhaar</b></span></div>
     <h1 class="rise" style="animation-delay:.08s">Get your udhaar back.<br><em>Munim makes the calls.</em></h1>
-    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi. It works by voice alone, or by tap and hand sign, for owners who can't see or can't speak.</p>
-    <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice">▶ Try it: talk to Bahi</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
+    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi.</p>
+    <div class="a11y rise" style="animation-delay:.21s">
+      <a href="#voice" data-mode="see"><span>🎙️</span><div><b>Can't see the screen?</b>Just talk. Bahi answers out loud.</div></a>
+      <a href="#voice" data-mode="speak"><span>✋</span><div><b>Can't speak?</b>Show 👍 to your camera. Munim speaks for you.</div></a>
+    </div>
+    <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice" data-mode="see">▶ Try it: talk to Bahi</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
   </div>
   <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
     <div class="hd"><span>● One promise, start to finish</span><span class="prog" id="prog"><i></i><i></i><i></i><i></i></span></div>
@@ -416,6 +428,7 @@ document.querySelector(".modes").onclick = e => { const b = e.target.closest(".m
   document.querySelectorAll(".mode").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); reset(); };
 $("#c-go").onclick = () => run ? stopCall() : playCall();
 document.querySelector(".go-speak").onclick = () => document.querySelector('.mode[data-m="speak"]').click();
+document.querySelectorAll("a[data-mode]").forEach(a => a.addEventListener("click", () => document.querySelector(`.mode[data-m="${a.dataset.mode}"]`).click()));
 function head(av, nm, st) { $("#c-av").textContent = av; $("#c-nm").textContent = nm; $("#c-st").textContent = st; }
 function reset() {
   head(mode === "see" ? "📒" : "VT", mode === "see" ? "Bahi" : "Verma Traders", mode === "see" ? "Voice mode · ready to listen" : "Ludhiana · Munim will speak for you");
