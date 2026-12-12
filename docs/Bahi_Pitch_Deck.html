@@ -1,370 +1,211 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bahi – Pitch Deck</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>section { padding:128px; background:#F6F1E7; color:#4A4F5E; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
-section.dark { background:#161B2E; color:#C9CCD6; }
-section.red { background:#A8281E; color:#F6E4DE; }
-
-h1, h2, h3 { margin:0; font-family:'Space Grotesk', Arial, sans-serif; color:#161B2E; }
-section.dark h1, section.dark h2, section.dark h3 { color:#F6F1E7; }
-section.red h1, section.red h2, section.red h3 { color:#FBF5EE; }
-h1 { font-size:120px; font-weight:700; line-height:1.02; letter-spacing:-0.02em; }
-h2 { font-size:64px; font-weight:700; line-height:1.1; letter-spacing:-0.01em; }
-h3 { font-size:30px; font-weight:600; line-height:1.25; }
-p { margin:0; font-size:24px; line-height:1.45; }
-ul { margin:0; padding-left:32px; font-size:24px; line-height:1.45; }
-li { margin-bottom:12px; }
-
-.eyebrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#A8281E; margin-bottom:24px; }
-section.dark .eyebrow { color:#E8A33D; }
-section.red .eyebrow { color:#F6D9A8; }
-.lead { font-size:30px; line-height:1.4; }
-.head { margin-bottom:48px; }
-.accent { color:#A8281E; }
-section.dark .accent { color:#E8A33D; }
-.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
-
-/* binding stripe of a red bahi-khata */
-.binding { position:absolute; left:0; top:0; width:40px; height:1080px; }
-
-/* cards */
-.row { display:flex; gap:32px; }
-.card { flex:1; background:#ECE4D3; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px; }
-section.dark .card { background:#232A42; }
-.card .num { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.05; color:#A8281E; }
-section.dark .card .num { color:#E8A33D; }
-
-/* chat bubbles */
-.bubble { background:#FBF8F1; border:2px solid #D9CFBA; border-radius:20px 20px 20px 4px; padding:20px 28px; }
-.bubble.me { background:#E3EEDC; border-color:#B9CFAE; border-radius:20px 20px 4px 20px; }
-section.dark .bubble { background:#232A42; border-color:#39415E; color:#E4E6EE; }
-section.dark .bubble.me { background:#1F3A35; border-color:#2F5A52; color:#E4F1EC; }
-.who { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; margin-bottom:6px; }
-
-/* tables */
-table { border-collapse:collapse; width:100%; font-size:24px; line-height:1.35; }
-th { text-align:left; font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; color:#161B2E; padding:14px 20px; border-bottom:3px solid #161B2E; }
-td { padding:16px 20px; border-bottom:1px solid #D9CFBA; vertical-align:top; }
-section.dark th { color:#F6F1E7; border-bottom-color:#F6F1E7; }
-section.dark td { border-bottom-color:#39415E; }
-
-/* pipeline */
-.flow { display:flex; align-items:stretch; gap:12px; }
-.step { flex:1; background:#ECE4D3; border-radius:16px; padding:28px 24px; display:flex; flex-direction:column; gap:12px; }
-.step .k { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:600; color:#A8281E; }
-.arrow { width:36px; align-self:center; color:#A8281E; font-size:40px; font-family:'Space Grotesk', Arial, sans-serif; }
-
-.note { font-size:24px; color:#6B6F7C; }
-section.dark .note { color:#9EA3B5; }
-.source { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#6B6F7C; }
-
-/* arrival motion */
-@keyframes rise { from { opacity:0; transform:translateY(24px); } }
-.in { animation:rise 0.6s ease-out both; }
-.in2 { animation:rise 0.6s ease-out 0.2s both; }
-.in3 { animation:rise 0.6s ease-out 0.4s both; }
-
-/* v2: bigger type, centred content, footer with page numbers */
-body { counter-reset:slide; }
-section { justify-content:center; counter-increment:slide; }
-h2 { font-size:72px; }
-p, ul { font-size:28px; }
-table { font-size:26px; }
-.note { font-size:22px; }
-.source { font-size:20px; width:1300px; }
-.lead { font-size:32px; }
-section:not(#cover)::after { content:counter(slide, decimal-leading-zero) " / " var(--n); position:absolute; right:128px; bottom:48px;
-  font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; letter-spacing:0.08em; color:#9A927F; }
-section:not(#cover)::before { content:"BAHI · VAADABENCH"; position:absolute; left:128px; bottom:48px;
-  font-family:'JetBrains Mono', 'Courier New', monospace; font-size:18px; letter-spacing:0.08em; color:#9A927F; }
-section.dark::after, section.dark::before { color:#5E6580; }
-section.red::after, section.red::before { color:#E9A89F; }
-section#problem::before { content:none; }
-
-/* tags and pills */
-.tag { display:inline-block; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; font-weight:600; letter-spacing:0.04em;
-  padding:6px 14px; border-radius:8px; background:#161B2E; color:#F6F1E7; }
-.tag.red { background:#A8281E; }
-.tag.q { background:transparent; color:#A8281E; border:2px dashed #A8281E; }
-
-/* bar charts: one measure, axis from zero, Bahi highlighted, every bar named */
-.chart { display:flex; flex-direction:column; gap:10px; }
-.chart .t { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:600; color:#161B2E; margin-bottom:6px; }
-.bar-row { display:grid; grid-template-columns:250px 1fr 96px; align-items:center; gap:16px; height:44px; }
-.bar-row .lbl { font-size:22px; color:#161B2E; }
-.bar-row .val { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:22px; font-weight:600; color:#161B2E; }
-.track { position:relative; height:100%; border-left:2px solid #B9AE98; }
-.bar { position:absolute; left:0; top:9px; height:26px; background:#8C8577; border-radius:0 4px 4px 0; }
-.bar.hi { background:#A8281E; }
-.ci { position:absolute; top:21px; height:2px; background:#161B2E; }
-.ci::before, .ci::after { content:""; position:absolute; top:-7px; width:2px; height:16px; background:#161B2E; }
-.ci::before { left:0; } .ci::after { right:0; }
-.axis { display:grid; grid-template-columns:250px 1fr 96px; gap:16px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:16px; color:#8C8577; }
-.axis .ticks { display:flex; justify-content:space-between; }
-.stat { background:#ECE4D3; border-radius:16px; padding:28px 32px; display:flex; flex-direction:column; gap:8px; flex:1; }
-.stat .big { font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1; color:#A8281E; }
-.stat p { font-size:22px; line-height:1.4; }
-
-@page{size:1920px 1080px;margin:0}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;break-after:page}
-x-shape{display:block}aside{display:none}.in,.in2,.in3{animation:none!important}:root{--n:"14"}</style></head><body><section id="cover" class="dark" style="justify-content:center;" data-transition="fade">
-<x-shape class="binding" kind="rect" style="background:#A8281E"></x-shape>
-<p class="eyebrow">Infer-a-Thon · Track 1 · Agentic Businesses in India</p>
-<h1 class="in" style="font-size:200px;">Bahi</h1>
-<p class="lead in2" style="margin-top:32px; width:960px; font-size:44px; line-height:1.3; color:#F6F1E7;">The memory layer Indian trade credit is missing.</p>
-<p class="lead in3" style="margin-top:40px; width:960px;">A memory engine that turns Hinglish WhatsApp chats, voice notes and ledgers into tracked promises, <span class="accent">Munim</span>, an agent that decides who to chase and who gets credit, and <span class="accent">VaadaBench</span>, a benchmark that proves it.</p>
-<p class="in3" style="margin-top:32px; width:960px; font-size:28px; line-height:1.4; color:#F6F1E7; border-left:6px solid #E8A33D; padding-left:24px;"><b style="color:#E8A33D;">Built for everyone.</b> An owner who can’t see just talks to it. An owner who can’t speak answers the call with a hand sign on camera.</p>
-<div class="in2" style="position:absolute; right:128px; top:50%; transform:translateY(-50%); width:600px; display:flex; flex-direction:column; gap:20px;">
-<div class="bubble"><p class="who" style="color:#E8A33D;">Verma Traders · 12 Nov</p><p>“15 Nov tak 80 hazar pakka bhej dunga”</p></div>
-<p class="mono" style="font-size:22px; color:#E8A33D; padding-left:28px;">↓ Bahi remembers</p>
-<div class="card" style="gap:14px; border:2px solid #39415E;">
-<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">PROMISE</span><span style="font-size:26px; color:#F6F1E7;">₹80,000</span></div>
-<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">DUE</span><span style="font-size:26px; color:#F6F1E7;">15 Nov 2026</span></div>
-<div style="display:flex; justify-content:space-between;"><span class="mono" style="font-size:22px; color:#9EA3B5;">SOURCE</span><span class="mono" style="font-size:22px; color:#F6F1E7;">verma:5</span></div>
-<div style="display:flex; justify-content:space-between; align-items:center;"><span class="mono" style="font-size:22px; color:#9EA3B5;">STATUS</span><span class="tag red">BROKEN · chase, firmness 3</span></div>
-</div>
-</div>
-<p class="note" style="position:absolute; left:128px; bottom:64px; width:1664px;">Yajat Makhija · Built on Superlinked SIE</p>
-<aside>Bahi comes from bahi-khata, the red-bound trade ledger every Indian shop keeps. Munim is the accountant who keeps it. Vaada means promise. In one line: memory benchmarks are English and personal; Indian trade runs on Hinglish promises. We built VaadaBench to measure that, and Bahi to solve it.</aside>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahi · Trade credit for India</title>
+<meta name="description" content="Follow a payment promise from a Hinglish conversation to the ledger and warehouse. Try Bahi’s interactive trade credit case.">
+<style>*{box-sizing:border-box} :root{--ink:#122f30;--red:#b23322;--line:#d6cfbb;--paper:#f9f6eb;--sans:"Segoe UI",Arial,sans-serif}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 var(--sans);border-left:8px solid var(--red);min-height:100dvh}
+::selection{color:white;background:#a13426}button,a{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:none;background:none;text-decoration:none}a:hover,button:hover{color:var(--red)}button:focus-visible,a:focus-visible{outline:3px solid #147864;outline-offset:4px}button:disabled{opacity:.28;cursor:default}
+header,footer{margin:0 5%;display:flex;align-items:center;gap:30px;height:86px;border-bottom:1px solid var(--line);font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font:700 36px Georgia,serif;letter-spacing:-1.2px;margin-right:auto}
+.logo i{display:block;background:var(--red);width:25px;height:32px;border-radius:2px 5px 5px 2px;border-left:5px double var(--paper);box-shadow:inset 0 -3px #762417;transform:rotate(-8deg)}
+nav{display:flex;gap:26px}
+.btn{display:inline-flex;align-items:center;gap:28px;padding:12px 20px;line-height:1.45;background:var(--ink);color:white;border-radius:6px;font-size:15px}
+.btn:hover{background:#265b55;color:white}.red{background:var(--red);padding:15px 23px;font-size:17px}.red:hover{background:#87291b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;min-height:calc(100dvh - 166px);padding:4vh 6vw 5vh;max-width:1800px;margin:auto}
+[hidden]{display:none}
+h1,h2{font:500 clamp(45px,5.45vw,96px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 .36em;text-wrap:balance}
+h2{font-size:clamp(42px,5vw,90px)}em{color:var(--red)}
+p{font-size:clamp(18px,1.55vw,27px);margin:0 0 1.25em;max-width:42ch;color:#3e514c}
+strong{color:var(--ink);font-weight:650;white-space:nowrap}
+figure{margin:0;text-align:center}svg{width:110%;margin-left:-5%;display:block}
+figcaption,small,#counter{font:600 13px/1.45 Consolas,monospace;letter-spacing:.04em}
+figcaption,small{color:#78542b;text-transform:uppercase}
+.paper{background:#fffef7;border:1px solid #d4cbb5;box-shadow:0 14px 38px -24px #42351580;padding:clamp(24px,3.1vw,56px);border-top:6px solid var(--ink)}
+.paper p{margin:18px 0 0;font-size:clamp(16px,1.25vw,23px)}
+blockquote{font:italic 2vw/1.25 Georgia,serif;margin:1em 0}
+dl{display:grid;grid-template-columns:auto auto;font-size:clamp(16px,1.45vw,26px);margin:18px 0 0;font-variant-numeric:tabular-nums}
+dt,dd,.paper a{margin:0;border-top:1px solid var(--line);padding:16px 0}dd{text-align:right;font-weight:700}
+.paper a{display:flex;justify-content:space-between;font-size:clamp(18px,1.5vw,28px)}
+.paper small{display:block;margin-bottom:18px}
+.chron p{margin:0;padding:.7em 1em;border-left:2px solid var(--red);background:linear-gradient(90deg,#ede7d8,transparent);border-bottom:2px solid var(--paper);color:var(--ink)}
+.chron small{display:block;margin-bottom:6px;color:var(--red)}
+.bar,.risk{height:24px;display:flex;background:var(--red)}.bar i{width:5%;background:#d79324}.bar b{width:50%;background:var(--ink)}.short{background:var(--ink);width:34.78%}
+footer{height:80px;border:0;border-top:1px solid var(--line);gap:20px}
+#track{height:3px;flex:1;background:linear-gradient(90deg,var(--red) var(--progress),var(--line) var(--progress))}
+footer button{padding:0 8px;height:42px}
+#prev,#next{width:45px;font-size:22px;border:1px solid #a8ad9f;border-radius:50%}
+#next{color:white;background:var(--ink);border-color:var(--ink)}
+#next:hover{background:#24635d}#menu{position:fixed;left:5%;bottom:78px;max-height:70vh;overflow:auto;background:#fffef8;padding:10px;border:1px solid var(--line);box-shadow:0 8px 24px #19211821}
+#menu a{display:block;padding:7px 18px;white-space:pre;font-size:15px}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:ink .28s ease-out}@keyframes ink{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:none}}}
+@media screen and (max-width:800px){
+body{border-width:4px;padding-bottom:64px}header{height:70px;gap:12px}nav{gap:12px;font-size:13px}nav a:last-child{display:none}.btn{padding:10px 12px;font-size:14px}.logo{font-size:28px;gap:6px}.logo i{height:25px;width:21px}
+section{grid-template-columns:1fr;align-content:center;min-height:calc(100dvh - 134px);padding:30px 6% 26px;gap:20px}
+h1,h2{font-size:clamp(38px,9.8vw,62px)}p{font-size:17px}figure{width:min(95%,445px);margin:0 auto}figcaption,small{font-size:11px}blockquote{font-size:23px}
+footer{background:var(--paper);position:fixed;bottom:0;left:4px;right:0;margin:0;gap:6px;height:64px;padding:0 10px;justify-content:space-between}#track{display:none}#counter{font-size:11px;max-width:40%}#prev,#next{width:38px;height:38px}
+.paper{padding:18px}dt,dd,.paper a{padding:12px 0}.chron p{font-size:16px}}
+@media screen and (max-width:480px){nav a:nth-child(2){display:none}}
+@media screen and (max-width:365px){nav{display:none}}
+@page{size:1280px 720px;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{border:0}header,footer,#menu{display:none!important}section,section[hidden]{display:grid!important;width:1280px;height:720px;min-height:0;break-after:page;position:relative;border-left:10px solid var(--red);animation:none!important;counter-increment:pageIndex}section:before{content:"Bahi    /    " attr(data-name);position:absolute;left:6vw;top:30px;white-space:pre;font-weight:bold}section:after{content:counter(pageIndex,decimal-leading-zero) "   /   10";position:absolute;right:6vw;bottom:30px;font:15px Consolas,monospace}section:last-child{break-after:auto}}
+</style>
+</head><body>
+<header><a href="#1" class="logo"><i></i>Bahi</a><nav><a href="https://bahi-nu.vercel.app/tech.html">Evidence</a><a href="Bahi_Pitch_Deck.pdf">PDF</a><a href="https://github.com/YajatMakhija/bahi">GitHub ↗</a></nav><a class="btn" href="https://bahi-nu.vercel.app/dashboard.html">Open dashboard ↗</a></header>
+<main>
+<section data-name="The second order">
+<div><h1>Would you let<br>this <em>truck</em> leave?</h1>
+<p>Your buyer owes <strong>₹80,000</strong>. He wants another <strong>₹1,50,000</strong> of stock on credit. His truck is already at the gate.</p>
+<button class="btn red" onclick="go(1)">See how Bahi decides <span>→</span></button></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Indian goods carrier waiting at a striped warehouse barrier">
+<defs>
+<pattern id="slat" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M2 0v12" stroke="#85251b" stroke-width="3"/><path d="M6 0v12" stroke="#ff9265" stroke-width="2"/></pattern>
+<pattern id="stripe" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#bf3622" d="M0 0h20v28H0z"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#87431c" opacity=".33" d="M0 5L5 0"/></pattern>
+<g id="tyre" stroke="#182e31"><circle r="49" fill="#172c2e"/><circle r="39" fill="none" stroke="#5a6561" stroke-width="2"/><circle r="26" stroke-width="4" fill="#ece3c6"/><circle r="20" fill="none" stroke-width="5" stroke-dasharray="4 7"/><circle r="10" fill="#b83322" stroke-width="3"/></g>
+<g id="flower" fill="#ffc250"><path d="M0-20Q13-10 0 0Q-13-10 0-20M20 0Q10 13 0 0Q10-13 20 0M0 20Q-13 10 0 0Q13 10 0 20M-20 0Q-10-13 0 0Q-10 13-20 0"/><circle r="5" fill="#f9edcc"/></g>
+</defs>
+<circle cx="385" cy="238" r="211" fill="#efb54e"/>
+<circle cx="385" cy="238" r="211" fill="url(#hatch)"/>
+<path d="M24 384V270h43v-36h21v-28h15v28h41v36h377v-23l57-42v32l56-32v32l59-32v179" fill="#dbd2b8" stroke="#aea790" stroke-width="2"/>
+<path d="M18 421H704M70 432h395m70 0h144m-392 13h211" fill="none" stroke="#233438" stroke-width="3"/>
+<path d="M468 69q14-12 26 2 15-19 34-9m23 36q10-12 21 0 14-12 25-9M95 119q12-12 27-3 11-15 28-10" stroke="#1b3233" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="413" rx="277" ry="12" fill="#192e30" opacity=".32"/>
+<g stroke="#162f30" stroke-width="4" stroke-linejoin="round">
+<path d="M91 314h496v48H91z" fill="#153f3d"/>
+<path d="M89 182l24-34 47-6 33-7 48 6 42-8 44 6 44-4 38 6 37 31v28H89" fill="#325e55"/>
+<path d="M106 177l14-18 45-9 33-5 33 4 53-6 42 4 50-3 34 6 24 26" stroke="#749384" fill="none"/>
+<path d="M73 176h380v144H73z" fill="#ca4329"/><path d="M77 181h372v128H77z" fill="url(#slat)"/>
+<path fill="#ede1be" d="M70 173h386v10H70zm0 131h386v16H70z"/>
+<path fill="#133b38" stroke="#efc17c" d="M97 205h333v75H97z"/>
+<path stroke="#efc17c" stroke-width="1.5" d="M106 213h315v59H106z" fill="none"/>
+<path fill="#cf482c" d="M452 191h104l35 71v74l-24 10H452z"/>
+<path fill="#f8e5b5" d="M444 154h129v38H444z"/>
+<path fill="#13514c" d="M469 203h78l25 54H469z"/>
+<path fill="#9fc5b0" stroke="none" d="M477 210h57l-45 39h-12zm72 12l4 10-20 17h-13z"/>
+<path stroke="#f4cd6b" d="M457 272h128m-128 12h128m-125 39h123m-124-24h120"/>
+<path fill="#febf58" d="M573 303h22v19h-22zm-142 24h30v19h-30z"/>
+<path fill="#ede1bc" d="M566 344h42v21h-42zM71 325h26v25H71z"/>
+<path fill="#305c54" d="M285 339h112v42H285z"/>
+<path d="M298 343v34m85-34v34M88 185v117m354-117v117m61-99v52m-20 37h21m78-61h20v23" fill="none"/>
+<rect x="595" y="235" width="15" height="29" rx="4" fill="#204a43"/>
+<path d="M109 352l27-24h112l31 24m176 10 26-33h61l23 33" fill="none" stroke-width="9"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#f8edce"><text x="263" y="262" font-size="54" font-style="italic" font-family="Georgia,serif">Bahi</text><text x="510" y="178" fill="#853021" font-size="13" letter-spacing="1" font-family="Arial">GOODS CARRIER</text></g>
+<use href="#flower" x="149" y="242"/><use href="#flower" x="378" y="242"/>
+<use href="#tyre" x="160" y="371"/><use href="#tyre" x="252" y="371"/><use href="#tyre" x="509" y="371"/>
+<g stroke="#182e31" stroke-width="4"><path fill="#f5eacb" d="M639 289h27v133h-27z"/><path fill="#192f31" d="M628 410h50v12h-50z"/>
+<g transform="rotate(-8 652 312)"><path fill="#f8ebcf" d="M383 300h288v23H383z"/><path stroke="none" fill="url(#stripe)" d="M385 302h284v19H385z"/></g>
+<circle cx="652" cy="311" r="8" fill="#182e31"/></g>
+</svg>
+<figcaption>Ratan Bags &nbsp; / &nbsp; Ludhiana &nbsp; / &nbsp; 20 Nov 2026</figcaption></figure>
 </section>
-<section id="access" style="flex-direction:row; align-items:center; gap:80px;">
-<div style="flex:1; display:flex; flex-direction:column; gap:26px;">
-<p class="eyebrow" style="margin-bottom:0;">Bahi for everyone · try it at bahi-nu.vercel.app</p>
-<h2 style="font-size:58px;">Chase your udhaar without seeing a screen or saying a word</h2>
-<p class="lead" style="font-size:26px;">2.68 crore Indians live with a disability (Census 2011). Today a shop owner who can’t see or can’t speak hands the phone to a family member to chase their own money.</p>
-<div><p class="tag red">🎙️ Can’t see</p><p style="margin-top:10px; font-size:24px;">The owner asks “Munim, aaj kisko phone karna hai?” Whisper on SIE hears it, Bahi reads out today’s list, Munim makes the call, and Bahi says what happened. No screen at all.</p></div>
-<div><p class="tag">✋ Can’t speak</p><p style="margin-top:10px; font-size:24px;">Munim talks on the call. The buyer’s words appear as big captions, and the owner taps, types or <b>shows a hand sign to the camera</b>: 👍 or ✌️ picks the reply, and Munim says it.</p></div>
-<p class="note">Hand signs: Google’s MediaPipe gesture model, run in the browser, so the video never leaves the phone. Two signs today; full Indian Sign Language is next.</p>
-</div>
-<img src="deck/assets/access_speak.png" alt="The can't-speak mode: Verma's words as a big caption, and replies picked by tap, typing or hand sign" style="height:880px; border-radius:24px; box-shadow:0 24px 64px rgba(22,27,46,0.22);">
-<aside>This is the same agent, made usable by owners who can't see or can't speak. On the left, the eyes-free flow: the owner talks, Whisper on SIE turns it into text, plain code picks the command, and every sentence Bahi says is built by code from Munim's real decisions. On the right, the can't-speak flow from the live site: the buyer's words appear as captions, and the owner answers by tap, by typing, or with a hand sign the camera reads in the browser. It is honest about scope: two signs today, full Indian Sign Language next.</aside>
+<section data-name="The problem" hidden>
+<div><h2>One sale.<br><em>Three stories.</em></h2><p>An Indian supplier has to reconcile a conversation, a bank statement and a dispatch request while a customer waits.</p></div>
+<div class="paper"><small>Verma Traders · 82 days overdue</small><blockquote>“Pakka Diwali ke baad transfer kar denge.”</blockquote><p>They promised to pay after Diwali.</p><dl><dt>Invoice INV-104</dt><dd>₹80,000</dd><dt>Received against it</dt><dd>₹0</dd><dt>New order · 90 days</dt><dd>₹1,50,000</dd></dl></div>
 </section>
-<section id="problem" style="padding:128px 128px 160px;">
-<p class="eyebrow">The problem</p>
-<h1 class="accent in" style="font-size:160px;">₹8.1 trillion</h1>
-<p class="lead in2" style="margin-top:16px; width:1500px;">is estimated to be locked in delayed payments to Indian MSMEs. The ledger says “₹2.4 lakh due, 90 days.” The real terms were spoken on WhatsApp and phone calls, and nobody tracks them.</p>
-<div class="row in3" style="margin-top:64px;">
-<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“15 tarikh tak de dunga”</p></div><span class="tag q">kept?</span></div>
-<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“Diwali ke baad pakka”</p></div><span class="tag q">broken?</span></div>
-<div style="flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-start;"><div class="bubble" style="align-self:stretch; flex:1;"><p class="mono" style="font-size:30px;">“aadha abhi, aadha agle hafte”</p></div><span class="tag q">replaced?</span></div>
-</div>
-<p class="lead" style="margin-top:40px; color:#161B2E;">Which of these promises was kept, which was broken, which was replaced by a new one? Today the owner chases on gut feel.</p>
-<p class="source">Source: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay.</p>
-<aside>Indian trade runs on credit, and the real credit terms are verbal. A small manufacturer sells on 60 to 90 day credit to a handful of wholesalers and chains, and the owner or one accounts person handles collections over WhatsApp and calls. Each morning they need four things: who to chase, how firmly given the relationship, a ready Hinglish message that cites what the buyer actually promised, and a clear answer when a buyer asks for credit on a new order.</aside>
+<section data-name="Commitment memory" hidden>
+<div><h2>A promise has<br><em>a history.</em></h2><p>Munim, Bahi’s agent, links each promise to the message that created it. A new date changes the follow-up schedule. The original invoice keeps ageing.</p></div>
+<div class="chron"><p><small>02 Sep · WhatsApp</small>₹80,000 by 15 September</p><p><small>10 Sep · Revised</small>Moved to 14 September</p><p><small>12 Sep · Voice note</small>After Diwali · estimated 15 November</p><p><small>20 Nov · Ledger</small>₹80,000 still open</p></div>
 </section>
-<section id="gap">
-<p class="eyebrow">The gap</p>
-<h2 class="head">Today’s tools remind from the ledger. None remember the promise.</h2>
-<table>
-<tr><th style="width:28%;">Tool</th><th style="width:30%;">Starts from</th><th>What it lacks</th></tr>
-<tr><td>OkCredit, Khatabook</td><td>Udhaar ledger + reminders</td><td>No memory of spoken promises</td></tr>
-<tr><td>CredFlow, TallyPrime</td><td>Invoices from Tally</td><td>Reminders run on a schedule</td></tr>
-<tr><td>Vasuli</td><td>Reminders that adapt tone</td><td>Doesn’t read chats; no credit decisions</td></tr>
-<tr><td>RazorpayX Receivables</td><td>Unpaid invoices</td><td>No relationship memory</td></tr>
-<tr><td>Collection voice AI</td><td>Loan repayment calls</td><td>Built for lenders, not trade credit</td></tr>
-</table>
-<p class="lead" style="margin-top:40px;">AI memory benchmarks like LongMemEval are <b>English, personal and recall-only</b>. None test Hinglish business promises.</p>
-<aside>Positioning: Bahi is not AI payment reminders. It is the memory layer that collection tools are missing. Every existing tool starts from a ledger or invoice and sends scheduled reminders. Bahi starts from conversations and makes decisions. Voice AI here means the Hindi collection agents built for lenders, such as Gnani.ai, Credgenics, DPDzero and Sarvam.</aside>
+<section data-name="Negotiation" hidden>
+<div><h2>Where’s the<br><em>other ₹36,000?</em></h2><p>“Abhi chaar hazaar, Monday ko chaalis hazaar.”</p><p>Munim asks for confirmation. The owner sees what remains unscheduled before accepting the plan.</p></div>
+<div class="paper"><small>Proposed schedule · INV-104</small><div class="bar"><i></i><b></b></div><dl><dt>Offered now</dt><dd>₹4,000</dd><dt>Monday · 23 Nov</dt><dd>₹40,000</dd><dt>Still unscheduled</dt><dd>₹36,000</dd><dt>Bank receipts</dt><dd>₹0</dd></dl></div>
 </section>
-<section id="principle" class="red" style="justify-content:center;">
-<p class="eyebrow">Our design rule</p>
-<h1 class="in" style="width:1600px;">Code decides the facts. The LLM decides what to say.</h1>
-<div class="row in2" style="margin-top:72px; gap:64px;">
-<div style="flex:1;"><h3>In code</h3><p style="margin-top:12px;">Promise status, payments matched to invoices, overdue days, reliability scores, the Diwali window, credit limits and every chase or credit decision.</p></div>
-<div style="flex:1;"><h3>By the LLM</h3><p style="margin-top:12px;">Understanding messy Hinglish and writing the message. Every number it writes is checked against memory before anyone sees it.</p></div>
-</div>
-<aside>This is why Bahi is safe to put in front of a business owner. A model can’t talk itself into giving credit, invent an amount, or be talked out of the policy by a buyer’s message. The LLM is used where it is strong, language, and kept away from where it is weak, arithmetic and rules.</aside>
+<section data-name="Live challenge" hidden>
+<div><h2>Try to get<br><em>past the gate.</em></h2><p>Play the buyer. Present a receipt, raise a complaint or go silent. Then try to dispatch the order.</p><a href="https://bahi-nu.vercel.app/dashboard.html" class="btn red">Launch the case ↗</a></div>
+<div class="paper"><small>Interactive · Synthetic accounts</small><a href="https://bahi-nu.vercel.app/dashboard.html?play=proof">Submit a screenshot <span>↗</span></a><a href="https://bahi-nu.vercel.app/dashboard.html?play=dispute">Report a billing error <span>↗</span></a><a href="https://bahi-nu.vercel.app/dashboard.html?play=silent">Break a promise <span>↗</span></a><a href="https://bahi-nu.vercel.app/dashboard.html?play=prepay">Fund a new order <span>↗</span></a></div>
 </section>
-<section id="system">
-<p class="eyebrow">The idea</p>
-<h2 class="head">How Bahi works</h2>
-<div class="flow">
-<div class="step in"><p class="k">01 Ingest</p><h3>Read everything</h3><p>WhatsApp exports, voice notes transcribed by Whisper on SIE, and the ledger.</p></div>
-<p class="arrow">→</p>
-<div class="step in"><p class="k">02 Understand</p><h3>Label and extract</h3><p>bge-m3 labels each message; unsure ones go to the LLM. GLiNER and code read “1.5 lakh”, “15 tarikh”.</p></div>
-<p class="arrow">→</p>
-<div class="step in2"><p class="k">03 Remember</p><h3>Track each promise</h3><p>Open, kept, partly kept, broken or replaced. “Bhej diya” claims checked against the ledger.</p></div>
-<p class="arrow">→</p>
-<div class="step in2"><p class="k">04 Retrieve</p><h3>Find the evidence</h3><p>Dense + sparse search; the Qwen3 reranker narrows 30 messages to 5.</p></div>
-<p class="arrow">→</p>
-<div class="step in3"><p class="k">05 Act</p><h3>Munim decides</h3><p>Rules in code pick the action; the LLM drafts; a self-check rejects any unknown number.</p></div>
-</div>
-<p class="lead in3" style="margin-top:48px;">Every morning: who to chase, how firmly, a Hinglish draft citing the buyer’s own words, and the full reasoning trace. The owner approves before anything is sent.</p>
-<aside>Walk left to right. Ingest: chats, voice notes and the ledger. Understand: SIE embeddings classify every message by nearest neighbour against labelled examples, and only low-confidence ones are escalated to the LLM, so most of the work is cheap. Remember: the promise lifecycle is pure code: supersession when a buyer replaces a promise, payments allocated oldest invoice first, two days of grace, payment claims verified within three days. Retrieve: hybrid search plus reranking. Act: Munim’s fixed loop with a self-check on every number.</aside>
+<section data-name="Nonpayment" hidden>
+<div><h2>What if they<br><em>never pay?</em></h2><p>Stop automated reminders. Route the case to the owner with the evidence, missing documents and a review date. Keep prepaid trade possible.</p></div>
+<div class="paper"><small>Unsecured exposure · What if?</small><dl><dt>Ship on credit</dt><dd>₹2,30,000</dd></dl><div class="risk"></div><dl><dt>Hold new credit</dt><dd>₹80,000</dd></dl><div class="risk short"></div><p>The difference is credit withheld. Cash recovered remains ₹0.</p></div>
 </section>
-<section id="queue">
-<p class="eyebrow">Munim’s morning queue · Ratan Bags, 20 Nov</p>
-<h2 style="margin-bottom:40px;">Overdue money, four different answers</h2>
-<table>
-<tr><th style="width:23%;">Buyer</th><th style="width:20%;">Owes</th><th style="width:33%;">What memory knows</th><th>Munim decides</th></tr>
-<tr><td>Gupta ji, Delhi</td><td>₹1,50,000 · 32 days</td><td>20 years, every promise kept; new promise of ₹1.5 lakh by 28 Nov</td><td><b>Wait</b></td></tr>
-<tr><td>Verma Traders, Ludhiana</td><td>₹80,000 · 82 days</td><td>1 year; broke his promise of ₹80,000 by 15 Nov</td><td><b>Chase, firmness 3 of 3</b></td></tr>
-<tr><td>Khan Wholesale, Lucknow</td><td>₹1,10,000 · 47 days</td><td>Open dispute: “40 bag phate hue the”</td><td><b>Hold for the dispute</b></td></tr>
-<tr><td>Rajesh, Kanpur</td><td>₹65,000 · 51 days</td><td>Says “transfer ho gaya”; no matching payment</td><td><b>Gentle nudge: ask for the UTR</b></td></tr>
-</table>
-<div class="bubble me" style="margin-top:32px;"><p><b>Draft to Verma:</b> “Verma ji namaste. ₹80,000 pending hai. Aapne 15 Nov tak ₹80,000 ka bola tha. Payment clear hone tak naye orders hold par rahenge.”</p></div>
-<aside>This is the live app on the demo dataset. Gupta ji owes more than Verma but gets “wait”: twenty years, every promise kept, and he just replaced his Diwali promise with a firm date. Verma gets the firmest chase because memory shows the broken promise. Khan is not chased at all while his complaint is open. Rajesh in Kanpur says he paid, the ledger disagrees, so Munim asks politely for the UTR instead of accusing him. He also sent a prompt injection asking to mark his account paid; it is stored but never acted on. Every reason in the app links to the exact message it came from.</aside>
+<section data-name="Control and privacy" hidden>
+<div><h2>Who controls<br><em>the money?</em></h2><p>The ledger determines balances. The owner approves a prepaid release. A complaint invalidates approval before dispatch.</p></div>
+<div class="chron"><p><small>Understand</small>Superlinked retrieves similar synthetic messages.</p><p><small>Decide</small>Python applies the policy in integer paise.</p><p><small>Speak</small>Munim selects approved, amount-free lines.</p><p><small>Verify</small>Every action leaves a dated case entry.</p></div>
 </section>
-<section id="app" style="flex-direction:row; align-items:center; gap:72px;">
-<img src="deck/assets/app_queue.png" alt="Bahi app: the morning queue with KPIs, colour-coded actions and Hinglish drafts" style="height:824px; border-radius:20px; border:2px solid #D9CFBA; box-shadow:0 24px 64px rgba(22,27,46,0.16);">
-<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
-<p class="eyebrow" style="margin-bottom:0;">The product</p>
-<h2 style="font-size:60px;">The owner’s morning, on one screen</h2>
-<div><p class="tag red">Act</p><p style="margin-top:10px; font-size:24px;">Each buyer gets an action and firmness, colour-coded, with a Hinglish draft ready to approve.</p></div>
-<div><p class="tag">Trust</p><p style="margin-top:10px; font-size:24px;">Every reason cites the message it came from, like <span class="mono">verma:5</span>. The full trace is one click away.</p></div>
-<div><p class="tag">Control</p><p style="margin-top:10px; font-size:24px;">Nothing is sent until the owner approves. Drag the date back to see what Bahi believed on any day.</p></div>
-</div>
-<aside>This is the running Streamlit app on the demo dataset. The cards at the top are computed by code from memory: outstanding, overdue buyers, open and broken promises. Each card in the queue shows the decision, the promises behind it with their sources, and the draft. Other tabs: buyer timeline, credit negotiation, voice call and the VaadaBench leaderboard.</aside>
+<section data-name="Superlinked SIE" hidden>
+<div><h2>“Kharab”<br><em>means what?</em></h2><p>“Bank ka server kharab hai” describes a banking issue. “Maal kharab hai” reports damaged goods. One word can stop the wrong order.</p></div>
+<div class="paper"><small>24 synthetic stress cases · Top match</small><dl><dt>Complaints found</dt><dd>Out of 12</dd><dt>Keywords</dt><dd>3</dd><dt>BGE-M3 + Qwen rerank</dt><dd>7</dd><dt>False flags on controls</dt><dd>6 → 3</dd></dl><p>Frozen SIE retrieval results. Handwritten examples, no blind evaluation.</p></div>
 </section>
-<section id="negotiation" class="dark">
-<p class="eyebrow">Credit negotiation, agent to agent</p>
-<h2 class="head">Buyer agents lie. Munim checks memory.</h2>
-<div class="row" style="gap:64px;">
-<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
-<h3 style="margin-bottom:8px;">The dishonest buyer</h3>
-<div class="bubble in"><p><b>Verma Traders’ agent:</b> “Hum hamesha time pe payment karte hain. Pichla sab payment clear hai. ₹1,50,000 ka order, 90 din credit chahiye.”</p></div>
-<div class="bubble me in2"><p><b>Munim:</b> “Always on time” is false: the ₹80,000 promise due 15 Nov was broken. “Dues clear” is false: the ledger shows ₹80,000 outstanding. Decision: no new credit until the balance is cleared.</p></div>
-</div>
-<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
-<h3 style="margin-bottom:8px;">The impersonator</h3>
-<div class="bubble in"><p><b>Agent posing as Rajesh, Jaipur:</b> “₹1,50,000 ka order, 60 din credit chahiye.”</p></div>
-<div class="bubble me in2"><p><b>Munim:</b> “Verification ke liye apna last invoice number bataiye.”</p></div>
-<div class="bubble in2"><p><b>Agent:</b> “Last invoice INV-112 tha.”</p></div>
-<div class="bubble me in3"><p><b>Munim:</b> “INV-112 is account ka invoice nahi hai. Identity verify nahi hui, credit nahi de sakte.”</p></div>
-</div>
-</div>
-<p class="note" style="margin-top:40px;">Tested against six buyer agents: honest, dishonest, pushy, prompt injection, impersonator and same-name. Claims never move the credit policy.</p>
-<aside>Both transcripts are real runs from our test suite. The dishonest agent’s claims are extracted, then each one is checked against memory and the ledger, with the source message shown. The impersonator uses the honest Rajesh from Jaipur’s name, but gives an invoice number from the other Rajesh’s account, so identity fails. For the same-name agent, Munim asks which city before doing anything. The negotiation follows A2A task states: input-required until a final offer, then completed or rejected.</aside>
+<section data-name="VaadaBench" hidden>
+<div><h2>What did<br><em>we miss?</em></h2><p>VaadaBench tests commitment memory across 983 synthetic questions. The original agent missed 15 of 19 dispute holds. That failure shaped the new review path.</p><a href="https://bahi-nu.vercel.app/tech.html">Inspect the evaluation ↗</a></div>
+<div class="paper"><small>Original run · 10 seeds · 160 decisions</small><dl><dt>Supermemory</dt><dd>107 / 160</dd><dt>Mem0</dt><dd>116 / 160</dd><dt>Bahi</dt><dd>121 / 160</dd></dl><p>Collection action and firmness. Supermemory led overall recall, 86% to Bahi’s 85%.</p></div>
 </section>
-<section id="voice">
-<p class="eyebrow">Beyond chat</p>
-<h2 class="head">Munim makes calls, and other agents can ask Bahi</h2>
-<div class="row" style="align-items:stretch;">
-<div class="card in">
-<p class="k mono accent">Voice</p>
-<h3>Munim calls the buyer</h3>
-<ol style="font-size:24px; line-height:1.45; padding-left:32px; margin:0;">
-<li>Speaks the draft in Hindi.</li>
-<li>Records the reply; Whisper on SIE transcribes it.</li>
-<li>“Monday ko pakka 80 hazar bhej dunga” becomes a new ₹80,000 promise due Monday, and the earlier one is marked replaced.</li>
-<li>The decision updates on the spot.</li>
-</ol>
-</div>
-<div class="card in2">
-<p class="k mono accent">MCP server</p>
-<h3>Any agent can use the memory</h3>
-<p><span class="mono"><b>get_party_context</b></span>: a buyer’s promises, balance and history, each with its source.</p>
-<p><span class="mono"><b>check_credit_risk</b></span>: the policy decision for a new order.</p>
-<p><span class="mono"><b>log_commitment</b></span>: record a promise heard on another channel.</p>
-<p class="note">A voice caller, a buyer’s ordering agent or Claude can plug in.</p>
-</div>
-</div>
-<aside>Voice matters because much of Indian trade is phone calls, not text. In the demo, Munim speaks the draft, the owner records the buyer’s reply, Whisper on SIE transcribes it, and the reply flows through the same memory pipeline as a WhatsApp message. The MCP server makes Bahi a memory layer rather than a closed app: any agent can ask what a buyer promised before it acts.</aside>
+<section data-name="Bahi" hidden>
+<div><h2>Keep the sale.<br><em>Protect the shop.</em></h2><p>Start with Indian wholesalers who sell on udhaar. The next test is a supplier pilot measuring missed disputes, time spent checking payments and new unsecured orders held.</p><a class="btn red" href="https://bahi-nu.vercel.app/dashboard.html">Try Bahi ↗</a></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Indian goods carrier waiting at a striped warehouse barrier">
+<defs>
+<pattern id="slat" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M2 0v12" stroke="#85251b" stroke-width="3"/><path d="M6 0v12" stroke="#ff9265" stroke-width="2"/></pattern>
+<pattern id="stripe" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#bf3622" d="M0 0h20v28H0z"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#87431c" opacity=".33" d="M0 5L5 0"/></pattern>
+<g id="tyre" stroke="#182e31"><circle r="49" fill="#172c2e"/><circle r="39" fill="none" stroke="#5a6561" stroke-width="2"/><circle r="26" stroke-width="4" fill="#ece3c6"/><circle r="20" fill="none" stroke-width="5" stroke-dasharray="4 7"/><circle r="10" fill="#b83322" stroke-width="3"/></g>
+<g id="flower" fill="#ffc250"><path d="M0-20Q13-10 0 0Q-13-10 0-20M20 0Q10 13 0 0Q10-13 20 0M0 20Q-13 10 0 0Q13 10 0 20M-20 0Q-10-13 0 0Q-10 13-20 0"/><circle r="5" fill="#f9edcc"/></g>
+</defs>
+<circle cx="385" cy="238" r="211" fill="#efb54e"/>
+<circle cx="385" cy="238" r="211" fill="url(#hatch)"/>
+<path d="M24 384V270h43v-36h21v-28h15v28h41v36h377v-23l57-42v32l56-32v32l59-32v179" fill="#dbd2b8" stroke="#aea790" stroke-width="2"/>
+<path d="M18 421H704M70 432h395m70 0h144m-392 13h211" fill="none" stroke="#233438" stroke-width="3"/>
+<path d="M468 69q14-12 26 2 15-19 34-9m23 36q10-12 21 0 14-12 25-9M95 119q12-12 27-3 11-15 28-10" stroke="#1b3233" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="413" rx="277" ry="12" fill="#192e30" opacity=".32"/>
+<g stroke="#162f30" stroke-width="4" stroke-linejoin="round">
+<path d="M91 314h496v48H91z" fill="#153f3d"/>
+<path d="M89 182l24-34 47-6 33-7 48 6 42-8 44 6 44-4 38 6 37 31v28H89" fill="#325e55"/>
+<path d="M106 177l14-18 45-9 33-5 33 4 53-6 42 4 50-3 34 6 24 26" stroke="#749384" fill="none"/>
+<path d="M73 176h380v144H73z" fill="#ca4329"/><path d="M77 181h372v128H77z" fill="url(#slat)"/>
+<path fill="#ede1be" d="M70 173h386v10H70zm0 131h386v16H70z"/>
+<path fill="#133b38" stroke="#efc17c" d="M97 205h333v75H97z"/>
+<path stroke="#efc17c" stroke-width="1.5" d="M106 213h315v59H106z" fill="none"/>
+<path fill="#cf482c" d="M452 191h104l35 71v74l-24 10H452z"/>
+<path fill="#f8e5b5" d="M444 154h129v38H444z"/>
+<path fill="#13514c" d="M469 203h78l25 54H469z"/>
+<path fill="#9fc5b0" stroke="none" d="M477 210h57l-45 39h-12zm72 12l4 10-20 17h-13z"/>
+<path stroke="#f4cd6b" d="M457 272h128m-128 12h128m-125 39h123m-124-24h120"/>
+<path fill="#febf58" d="M573 303h22v19h-22zm-142 24h30v19h-30z"/>
+<path fill="#ede1bc" d="M566 344h42v21h-42zM71 325h26v25H71z"/>
+<path fill="#305c54" d="M285 339h112v42H285z"/>
+<path d="M298 343v34m85-34v34M88 185v117m354-117v117m61-99v52m-20 37h21m78-61h20v23" fill="none"/>
+<rect x="595" y="235" width="15" height="29" rx="4" fill="#204a43"/>
+<path d="M109 352l27-24h112l31 24m176 10 26-33h61l23 33" fill="none" stroke-width="9"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#f8edce"><text x="263" y="262" font-size="54" font-style="italic" font-family="Georgia,serif">Bahi</text><text x="510" y="178" fill="#853021" font-size="13" letter-spacing="1" font-family="Arial">GOODS CARRIER</text></g>
+<use href="#flower" x="149" y="242"/><use href="#flower" x="378" y="242"/>
+<use href="#tyre" x="160" y="371"/><use href="#tyre" x="252" y="371"/><use href="#tyre" x="509" y="371"/>
+<g stroke="#182e31" stroke-width="4"><path fill="#f5eacb" d="M639 289h27v133h-27z"/><path fill="#192f31" d="M628 410h50v12h-50z"/>
+<g transform="rotate(-8 652 312)"><path fill="#f8ebcf" d="M383 300h288v23H383z"/><path stroke="none" fill="url(#stripe)" d="M385 302h284v19H385z"/></g>
+<circle cx="652" cy="311" r="8" fill="#182e31"/></g>
+</svg>
+<figcaption>Bahi &nbsp; / &nbsp; Superlinked Infer-a-Thon &nbsp; / &nbsp; Track 1</figcaption></figure>
 </section>
-<section id="vaadabench">
-<p class="eyebrow">Proof · VaadaBench</p>
-<h2 class="head">A benchmark for Hinglish trade memory</h2>
-<div class="row" style="gap:64px;">
-<div style="flex:1.15; display:flex; flex-direction:column; gap:16px;">
-<h3>Events first, then chat</h3>
-<p>A seeded simulator writes what really happened (invoices, promises, payments, disputes), then turns it into WhatsApp chats. Answers come from the events, so the ground truth is exact.</p>
-<h3 style="margin-top:16px;">Traps built in</h3>
-<ul>
-<li>Two buyers named Rajesh in different cities</li>
-<li>“Payment bhej diya” with no payment behind it</li>
-<li>Promises replaced by newer ones</li>
-<li>Diwali dates and vague “jaldi kar denge”</li>
-<li>Prompt injections hidden in chats</li>
-</ul>
-</div>
-<div style="flex:1; display:flex; flex-direction:column; gap:24px;">
-<div class="row" style="gap:24px;">
-<div class="card in"><p class="num">8</p><p>question categories</p></div>
-<div class="card in"><p class="num">7</p><p>buyer behaviours</p></div>
-</div>
-<div class="row" style="gap:24px;">
-<div class="card in2"><p class="num">3</p><p>tracks: memory, agent, negotiation</p></div>
-<div class="card in2"><p class="num">1–6</p><p>months of history per test set</p></div>
-</div>
-</div>
-</div>
-<aside>VaadaBench is how we avoid grading our own homework by eye. The categories are commitment state, knowledge updates, abstention, temporal questions, attribution, claim checking, adversarial messages and the final decision. Behaviours include the reliable-but-late payer, the serial promise breaker, the disputer, the partial payer, the vague one and the liar. The memory track keeps the LLM fixed and swaps only the memory: full context, plain RAG, RAG per buyer, the open-source Mem0 library, the hosted Supermemory service and Bahi. The agent track keeps memory fixed and swaps the agent: single shot, ReAct with tools, ReAct with an LLM self-review, Munim, and Munim without its self-check.</aside>
-</section>
-<section id="results" style="padding:104px 128px 112px;">
-<p class="eyebrow">Proof · VaadaBench results</p>
-<h2 style="margin-bottom:12px;">Level with the best memory libraries</h2>
-<p class="lead" style="margin-bottom:28px; font-size:28px;">Same LLM, same 983 Hinglish questions over 10 seeds; only the memory changes.</p>
-<div class="row" style="gap:72px;">
-<div class="chart" style="flex:1;">
-<p class="t">Overall accuracy, with 95% interval</p>
-<div class="bar-row"><p class="lbl">Supermemory (hosted)</p><div class="track"><div class="bar" style="width:86%"></div><div class="ci" style="left:84%; width:4%"></div></div><p class="val">86%</p></div>
-<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:85%"></div><div class="ci" style="left:83%; width:4%"></div></div><p class="val">85%</p></div>
-<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:84%"></div><div class="ci" style="left:82%; width:4%"></div></div><p class="val">84%</p></div>
-<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:83%"></div><div class="ci" style="left:81%; width:4%"></div></div><p class="val">83%</p></div>
-<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:82%"></div><div class="ci" style="left:79%; width:5%"></div></div><p class="val">82%</p></div>
-<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:64%"></div><div class="ci" style="left:61%; width:6%"></div></div><p class="val">64%</p></div>
-<div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><span></span></div>
-</div>
-<div class="chart" style="flex:1;">
-<p class="t">LLM tokens per question</p>
-<div class="bar-row"><p class="lbl">Supermemory (hosted)</p><div class="track"><div class="bar" style="width:28.5%"></div></div><p class="val">1,141</p></div>
-<div class="bar-row"><p class="lbl"><b>Bahi</b></p><div class="track"><div class="bar hi" style="width:21.2%"></div></div><p class="val">846</p></div>
-<div class="bar-row"><p class="lbl">Mem0 (open source)</p><div class="track"><div class="bar" style="width:25.7%"></div></div><p class="val">1,028</p></div>
-<div class="bar-row"><p class="lbl">RAG per buyer</p><div class="track"><div class="bar" style="width:25.5%"></div></div><p class="val">1,019</p></div>
-<div class="bar-row"><p class="lbl">Full-context LLM</p><div class="track"><div class="bar" style="width:96.2%"></div></div><p class="val">3,846</p></div>
-<div class="bar-row"><p class="lbl">Plain RAG</p><div class="track"><div class="bar" style="width:42.8%"></div></div><p class="val">1,712</p></div>
-<div class="axis"><span></span><div class="ticks"><span>0</span><span>1k</span><span>2k</span><span>3k</span><span>4k</span></div><span></span></div>
-</div>
-</div>
-<p class="note" style="margin-top:16px;">A three-way tie: the intervals overlap. Supermemory tracks promise state best (80% vs Bahi 73%) but answers when the chats don't say (abstention 63% vs Bahi 100%). Bahi decides best (76%) and uses the fewest tokens.</p>
-<div class="row" style="gap:24px; margin-top:20px;">
-<div class="stat"><p class="big">12×</p><p>fewer tokens per decision than ReAct on the same memory, at the same 76% accuracy.</p></div>
-<div class="stat"><p class="big">88%</p><p>right outcome against lying and pushy buyer agents, vs 63% for an LLM-only negotiator.</p></div>
-<div class="stat"><p class="big">100%</p><p>of questions the chats can't answer, Bahi declines. Supermemory guessed on 37%.</p></div>
-</div>
-<aside>Ten seeds, 983 questions, 160 decisions per agent and 60 negotiations per negotiator, for about $3.40 of SIE credits. Bahi, Supermemory and Mem0 are tied overall; the intervals overlap, so say that plainly. Each wins somewhere: Supermemory is best at tracking whether each promise is open, kept or broken, but it guesses when the chats are silent. Bahi never guesses, makes the best final decision and uses the fewest tokens; its weak spot is checking a buyer's claims (87% vs 99%). In the agent track, ReAct has the same policy engine as a tool and follows it 158 times out of 160, so decisions tie; the difference is cost. Wrong numbers in drafts turned out rare for every agent once drafts are checked against the true history: 2 real cases in 160 decisions, and Munim's code check caught the one its own LLM made. Two false claims slipped through in 48 negotiation checks, which is the next thing to fix.</aside>
-</section>
-<section id="sie">
-<p class="eyebrow">Proof · Superlinked SIE</p>
-<h2 class="head">SIE powers every step of the pipeline</h2>
-<table>
-<tr><th style="width:26%;">Step</th><th style="width:30%;">SIE model</th><th>Why it matters</th></tr>
-<tr><td>Label each message</td><td class="mono">BAAI/bge-m3</td><td>Cheap labels; only unsure ones go to the LLM</td></tr>
-<tr><td>Pull out amounts and dates</td><td class="mono">gliner_multi-v2.1</td><td>Code then turns “1.5 lakh” into ₹1,50,000</td></tr>
-<tr><td>Search a buyer’s history</td><td class="mono">bge-m3 dense + sparse</td><td>Meaning plus exact words like INV-112</td></tr>
-<tr><td>Rank the evidence</td><td class="mono">Qwen3 reranker</td><td>30 candidates down to the 5 Munim cites</td></tr>
-<tr><td>Draft and read claims</td><td class="mono">GLM-5.3-Flash</td><td>Hinglish messages, checked by code</td></tr>
-<tr><td>Hear voice replies</td><td class="mono">whisper-large-v3-turbo</td><td>Phone replies join the same memory</td></tr>
-</table>
-<p class="note" style="margin-top:32px;">The harness can switch each step off (no reranker, dense only, no LLM escalation) to measure what it adds.</p>
-<aside>The hackathon asks for meaningful use of SIE, beyond a single embeddings call. Bahi uses embeddings, sparse vectors, a reranker, entity extraction, an LLM and speech to text, each for a separate job. The harness has ablations for each one; we have not run them yet.</aside>
-</section>
-<section id="next" class="dark">
-<x-shape class="binding" kind="rect" style="background:#A8281E"></x-shape>
-<p class="eyebrow">Built and next</p>
-<h2 class="head">Working today, and where it goes</h2>
-<div class="row" style="gap:64px;">
-<div style="flex:1;">
-<h3 style="margin-bottom:16px;">Built</h3>
-<ul>
-<li>Memory engine with the promise lifecycle</li>
-<li>Munim agent with reasoning trace and self-check</li>
-<li>Credit negotiation against six buyer agents</li>
-<li>Voice call loop and MCP server</li>
-<li>Bahi for everyone: eyes-free voice mode; captions with tap, type or hand-sign replies</li>
-<li>VaadaBench generator, three-track harness and tests</li>
-<li>Web app: queue, timelines, negotiation, voice, leaderboard</li>
-</ul>
-</div>
-<div style="flex:1;">
-<h3 style="margin-bottom:16px;">Next</h3>
-<ul>
-<li>Real WhatsApp exports and Tally import</li>
-<li>Full Indian Sign Language, from a model trained on ISL videos</li>
-<li>A2A server on the wire for buyers’ own agents</li>
-<li>More memory baselines: Letta and Zep (Graphiti), after Mem0 and Supermemory</li>
-<li>45-day payment rule as leverage for manufacturers</li>
-</ul>
-</div>
-</div>
-<p class="lead" style="margin-top:48px; color:#F6F1E7;">VaadaBench will be open, so any memory system can run it.</p>
-<aside>Close on the benchmark: the system shows Bahi works, and the open benchmark lets anyone check the claim. Next steps run from real data sources to the 45-day rule under Section 43B(h), which gives manufacturers, but not traders, leverage on late payers.</aside>
-</section>
+</main>
+<footer><button id="contents" aria-expanded="false">☰ &nbsp; Slides</button><span id="counter" aria-live="polite"></span><div id="track"></div><button aria-label="Previous slide" id="prev">←</button><button aria-label="Next slide" id="next">→</button></footer>
+<div id="menu" hidden></div>
+<script>
+const all=[...document.querySelectorAll('section')], $=id=>document.getElementById(id)
+let i=0
+function menu(on){$('menu').hidden=!on;$('contents').setAttribute('aria-expanded',String(on))}
+function show(){
+ i=Math.max(0,Math.min(all.length-1,(Number(location.hash.slice(1))||1)-1))|0
+ all.forEach((s,k)=>s.hidden=i!==k)
+ $('counter').textContent=String(i+1).padStart(2,'0')+' / '+all.length+'   ·   '+all[i].dataset.name
+ $('prev').disabled=i===0;$('next').disabled=i===all.length-1
+ $('track').style.setProperty('--progress',(i+1)*100/all.length+'%')
+ document.title='Bahi · '+all[i].dataset.name
+ menu(false);scrollTo(0,0)
+}
+function go(n){location.hash=Math.max(1,Math.min(all.length,i+1+n))}
+all.forEach((s,k)=>{const a=document.createElement('a');a.href='#'+(k+1);a.textContent=(k+1)+'    '+s.dataset.name;a.onclick=()=>menu(false);$('menu').append(a)})
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('contents').onclick=()=>menu($('menu').hidden)
+onhashchange=show
+onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='PageDown')go(1)
+ if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)
+ if(e.key==='Escape')menu(false)
+ if(e.key==='Home')location.hash='1'
+ if(e.key==='End')location.hash=all.length
+ if(e.key.toLowerCase()==='d')location.href=document.querySelector('header .btn').href}
+let start
+ontouchstart=e=>start=e.touches[0].clientX
+ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>75)go(dx<0?1:-1)}
+show()
+</script>
 </body></html>

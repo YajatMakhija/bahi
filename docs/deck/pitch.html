@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahi · Trade credit for India</title>
+<meta name="description" content="Follow a payment promise from a Hinglish conversation to the ledger and warehouse. Try Bahi’s interactive trade credit case.">
+<style>{{css}}</style>
+</head><body>
+<header><a href="#1" class="logo"><i></i>Bahi</a><nav><a href="tech.html">Evidence</a><a href="Bahi_Pitch_Deck.pdf">PDF</a><a href="https://github.com/YajatMakhija/bahi">GitHub ↗</a></nav><a class="btn" href="dashboard.html">Open dashboard ↗</a></header>
+<main>
+<section data-name="The second order">
+<div><h1>Would you let<br>this <em>truck</em> leave?</h1>
+<p>Your buyer owes <strong>₹80,000</strong>. He wants another <strong>₹1,50,000</strong> of stock on credit. His truck is already at the gate.</p>
+<button class="btn red" onclick="go(1)">See how Bahi decides <span>→</span></button></div>
+<figure>{{truck}}<figcaption>Ratan Bags &nbsp; / &nbsp; Ludhiana &nbsp; / &nbsp; 20 Nov 2026</figcaption></figure>
+</section>
+<section data-name="The problem" hidden>
+<div><h2>One sale.<br><em>Three stories.</em></h2><p>An Indian supplier has to reconcile a conversation, a bank statement and a dispatch request while a customer waits.</p></div>
+<div class="paper"><small>Verma Traders · 82 days overdue</small><blockquote>“Pakka Diwali ke baad transfer kar denge.”</blockquote><p>They promised to pay after Diwali.</p><dl><dt>Invoice INV-104</dt><dd>₹80,000</dd><dt>Received against it</dt><dd>₹0</dd><dt>New order · 90 days</dt><dd>₹1,50,000</dd></dl></div>
+</section>
+<section data-name="Commitment memory" hidden>
+<div><h2>A promise has<br><em>a history.</em></h2><p>Munim, Bahi’s agent, links each promise to the message that created it. A new date changes the follow-up schedule. The original invoice keeps ageing.</p></div>
+<div class="chron"><p><small>02 Sep · WhatsApp</small>₹80,000 by 15 September</p><p><small>10 Sep · Revised</small>Moved to 14 September</p><p><small>12 Sep · Voice note</small>After Diwali · estimated 15 November</p><p><small>20 Nov · Ledger</small>₹80,000 still open</p></div>
+</section>
+<section data-name="Negotiation" hidden>
+<div><h2>Where’s the<br><em>other ₹36,000?</em></h2><p>“Abhi chaar hazaar, Monday ko chaalis hazaar.”</p><p>Munim asks for confirmation. The owner sees what remains unscheduled before accepting the plan.</p></div>
+<div class="paper"><small>Proposed schedule · INV-104</small><div class="bar"><i></i><b></b></div><dl><dt>Offered now</dt><dd>₹4,000</dd><dt>Monday · 23 Nov</dt><dd>₹40,000</dd><dt>Still unscheduled</dt><dd>₹36,000</dd><dt>Bank receipts</dt><dd>₹0</dd></dl></div>
+</section>
+<section data-name="Live challenge" hidden>
+<div><h2>Try to get<br><em>past the gate.</em></h2><p>Play the buyer. Present a receipt, raise a complaint or go silent. Then try to dispatch the order.</p><a href="dashboard.html" class="btn red">Launch the case ↗</a></div>
+<div class="paper"><small>Interactive · Synthetic accounts</small><a href="dashboard.html?play=proof">Submit a screenshot <span>↗</span></a><a href="dashboard.html?play=dispute">Report a billing error <span>↗</span></a><a href="dashboard.html?play=silent">Break a promise <span>↗</span></a><a href="dashboard.html?play=prepay">Fund a new order <span>↗</span></a></div>
+</section>
+<section data-name="Nonpayment" hidden>
+<div><h2>What if they<br><em>never pay?</em></h2><p>Stop automated reminders. Route the case to the owner with the evidence, missing documents and a review date. Keep prepaid trade possible.</p></div>
+<div class="paper"><small>Unsecured exposure · What if?</small><dl><dt>Ship on credit</dt><dd>₹2,30,000</dd></dl><div class="risk"></div><dl><dt>Hold new credit</dt><dd>₹80,000</dd></dl><div class="risk short"></div><p>The difference is credit withheld. Cash recovered remains ₹0.</p></div>
+</section>
+<section data-name="Control and privacy" hidden>
+<div><h2>Who controls<br><em>the money?</em></h2><p>The ledger determines balances. The owner approves a prepaid release. A complaint invalidates approval before dispatch.</p></div>
+<div class="chron"><p><small>Understand</small>Superlinked retrieves similar synthetic messages.</p><p><small>Decide</small>Python applies the policy in integer paise.</p><p><small>Speak</small>Munim selects approved, amount-free lines.</p><p><small>Verify</small>Every action leaves a dated case entry.</p></div>
+</section>
+<section data-name="Superlinked SIE" hidden>
+<div><h2>“Kharab”<br><em>means what?</em></h2><p>“Bank ka server kharab hai” describes a banking issue. “Maal kharab hai” reports damaged goods. One word can stop the wrong order.</p></div>
+<div class="paper"><small>24 synthetic stress cases · Top match</small><dl><dt>Complaints found</dt><dd>Out of 12</dd><dt>Keywords</dt><dd>3</dd><dt>BGE-M3 + Qwen rerank</dt><dd>7</dd><dt>False flags on controls</dt><dd>6 → 3</dd></dl><p>Frozen SIE retrieval results. Handwritten examples, no blind evaluation.</p></div>
+</section>
+<section data-name="VaadaBench" hidden>
+<div><h2>What did<br><em>we miss?</em></h2><p>VaadaBench tests commitment memory across 983 synthetic questions. The original agent missed 15 of 19 dispute holds. That failure shaped the new review path.</p><a href="tech.html">Inspect the evaluation ↗</a></div>
+<div class="paper"><small>Original run · 10 seeds · 160 decisions</small><dl><dt>Supermemory</dt><dd>107 / 160</dd><dt>Mem0</dt><dd>116 / 160</dd><dt>Bahi</dt><dd>121 / 160</dd></dl><p>Collection action and firmness. Supermemory led overall recall, 86% to Bahi’s 85%.</p></div>
+</section>
+<section data-name="Bahi" hidden>
+<div><h2>Keep the sale.<br><em>Protect the shop.</em></h2><p>Start with Indian wholesalers who sell on udhaar. The next test is a supplier pilot measuring missed disputes, time spent checking payments and new unsecured orders held.</p><a class="btn red" href="dashboard.html">Try Bahi ↗</a></div>
+<figure>{{truck}}<figcaption>Bahi &nbsp; / &nbsp; Superlinked Infer-a-Thon &nbsp; / &nbsp; Track 1</figcaption></figure>
+</section>
+</main>
+<footer><button id="contents" aria-expanded="false">☰ &nbsp; Slides</button><span id="counter" aria-live="polite"></span><div id="track"></div><button aria-label="Previous slide" id="prev">←</button><button aria-label="Next slide" id="next">→</button></footer>
+<div id="menu" hidden></div>
+<script>
+const all=[...document.querySelectorAll('section')], $=id=>document.getElementById(id)
+let i=0
+function menu(on){$('menu').hidden=!on;$('contents').setAttribute('aria-expanded',String(on))}
+function show(){
+ i=Math.max(0,Math.min(all.length-1,(Number(location.hash.slice(1))||1)-1))|0
+ all.forEach((s,k)=>s.hidden=i!==k)
+ $('counter').textContent=String(i+1).padStart(2,'0')+' / '+all.length+'   ·   '+all[i].dataset.name
+ $('prev').disabled=i===0;$('next').disabled=i===all.length-1
+ $('track').style.setProperty('--progress',(i+1)*100/all.length+'%')
+ document.title='Bahi · '+all[i].dataset.name
+ menu(false);scrollTo(0,0)
+}
+function go(n){location.hash=Math.max(1,Math.min(all.length,i+1+n))}
+all.forEach((s,k)=>{const a=document.createElement('a');a.href='#'+(k+1);a.textContent=(k+1)+'    '+s.dataset.name;a.onclick=()=>menu(false);$('menu').append(a)})
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('contents').onclick=()=>menu($('menu').hidden)
+onhashchange=show
+onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='PageDown')go(1)
+ if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)
+ if(e.key==='Escape')menu(false)
+ if(e.key==='Home')location.hash='1'
+ if(e.key==='End')location.hash=all.length
+ if(e.key.toLowerCase()==='d')location.href=document.querySelector('header .btn').href}
+let start
+ontouchstart=e=>start=e.touches[0].clientX
+ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>75)go(dx<0?1:-1)}
+show()
+</script>
+</body></html>

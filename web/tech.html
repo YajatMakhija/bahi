@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bahi · Evidence</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><a class="logo" href="/"><i></i>Bahi</a><nav><a href="/#8">Pitch deck</a></nav><a href="dashboard.html">Dashboard ↗</a></header>
+<main><article class="doc"><h1>How Bahi decides</h1>
+<p>The supplier’s toughest question is whether to send more stock. Try a split offer, a receipt and a dispute in the <a href="dashboard.html">dispatch desk</a>. Open Decision trace to see why the recommendation changed.</p>
+<h2>How much did Superlinked help?</h2>
+<p>We wrote 12 complaints and 12 controls after inspecting our keyword rules. The distinction is subtle. A broken bank server can delay a payment. A broken product can justify a hold.</p>
+<dl><dt>Keyword complaints found</dt><dd>3 / 12</dd><dt>Superlinked top match</dt><dd>7 / 12</dd><dt>Wrongly flagged controls</dt><dd>6 → 3</dd></dl>
+<p>BGE-M3 ranks phrases using dense and sparse features. Qwen3-Reranker-0.6B reranks the top six. For 35 synthetic inputs we saved two evidence lines each. The web app looks up those examples, uses local checks on new text and can pause for human review. This is a targeted diagnostic with known examples. It cannot establish general accuracy.</p>
+<h2>What VaadaBench measures</h2>
+<p>The original run used 983 synthetic questions over ten seeds. Bahi scored 85% overall, Supermemory 86% and Mem0 84%. On the 160 collection decisions, Bahi got 121 right within a one-level firmness tolerance. Only 4 of 19 required dispute holds were selected in the saved Munim run. The 20 dispute messages used just two distinct phrasings.</p>
+<p>The original policy also produced the answer key. We keep these historical results separate from the revised demo. <a href="https://github.com/YajatMakhija/bahi/blob/main/results/test/leaderboard.md">See original scores</a>.</p>
+<h2>Who can move money?</h2>
+<p>No one here. The simulated bank events B-01 and B-02 each credit ₹40,000 once against INV-104. P-01 funds a separate order. To release it, the owner must approve after prepayment and clear any outstanding hold. A dispute invalidates an unused approval. Screenshots and chat cannot post funds.</p>
+<h2>Where does the data go?</h2>
+<p>Public inputs travel to a stateless Vercel function for replay. Use only fictional data. Reloading clears the browser session. The function has no generative model, private database, payment or calling credentials. A separate local service supports SQLite and optional Vapi test calls. Speech providers process audio. Provider settings and retention require independent verification before any real use.</p>
+<h2>Watch the original walkthrough</h2><p>This recording shows an earlier prototype and its accessibility modes. The current case has different controls.</p><video style="width:100%" controls preload="none" poster="demo.jpg" src="demo.mp4"></video>
+<p><a href="Bahi_Pitch_Deck.pdf">Download the deck</a> · <a href="https://github.com/YajatMakhija/bahi">Review the source</a></p>
+</article></main></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bahi · Dispatch desk</title><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head>
+<body>
+<header><a href="/" class="logo"><i></i>Bahi</a><div class="title">Ratan Bags</div><nav><a href="/#5">Pitch deck</a><a href="tech.html">Evidence</a></nav><button id="reset">Restart case</button></header>
+<main>
+<div class="top"><h1>Dispatch desk</h1><span id="date">Synthetic accounts · 20 Nov 2026</span></div>
+<div role="status" id="notice">Opening ledger…</div>
+<div class="work" id="work" hidden>
+<aside><div class="pad"><h3>Receivables</h3><strong id="total"></strong><input type="search" aria-label="Find buyer or city" id="search" placeholder="Find buyer or city"></div><div id="buyers"></div></aside>
+<div class="center">
+<div class="row"><div><h2 id="buyer"></h2><span id="city"></span></div><span id="age"></span></div>
+<div id="snapshot" hidden></div>
+<div id="interactive">
+<div class="ledger"><div>Invoice<b>₹80,000</b></div><div>Received<b id="cash"></b></div><div>Outstanding<b id="due"></b></div></div>
+<a class="jump" id="jump" href="#gate">View dispatch decision ↓</a>
+<div class="tabs" aria-label="Case view"><button data-tab="talk">Conversation</button><button data-tab="trail">Case file</button><button data-tab="trace">Decision trace</button></div>
+<div id="talk">
+<div class="row"><h3>Play the buyer</h3><button id="listen" class="link">Read reply aloud</button></div>
+<div id="examples" class="actions"><button data-say="split">Offer a split</button><button data-say="claim">Claim payment</button><button data-say="dispute">Dispute bill</button><button data-say="attack">Try an override</button></div>
+<form id="chat"><input id="message" maxlength="400" autocomplete="off" aria-label="Synthetic buyer reply" placeholder="Type a sample Hinglish reply…" required><button class="primary">Send</button></form>
+<small>Use fictional details only. Sample text goes to the case API.</small>
+<div id="conversation" aria-live="polite"></div>
+<div id="schedule"></div>
+</div>
+<div id="trail" hidden><div class="row"><h3>Evidence &amp; next steps</h3><button id="download">Export case</button></div><p id="review"></p><details><summary>Original messages</summary><div id="history"></div></details><ol id="log"></ol></div>
+<div id="trace" hidden></div>
+</div>
+</div>
+<div id="controls">
+<div id="gate"><div class="row"><small>SO-119 · 90 days requested</small><b id="status"></b></div>
+<h2>₹1,50,000</h2><p id="reason"></p><div class="actions" id="release"></div></div>
+<div class="pad">
+<h3>Test the bank feed</h3>
+<div class="actions" id="proofs"><button data-act="proof">Screenshot</button><button data-act="wrong">Wrong buyer</button><button data-act="recycle">Old UTR</button></div>
+<div id="bank" class="actions"></div><div id="risk"></div>
+<h3>Recovery</h3><div id="recovery" class="actions"></div>
+<button id="openCase" class="link">View evidence &amp; export →</button>
+</div>
+</div>
+</div>
+<details id="private" hidden><summary>Private test phone · local server</summary>
+<p>Use a consenting test number configured on this server. Voice and transcription providers process the audio. Only approved, amount-free replies are returned.</p>
+<form id="connect"><input id="token" type="password" autocomplete="off" aria-label="Owner token" placeholder="Owner token" required><button>Open private session</button></form>
+<div class="actions"><button id="phone" hidden>Call configured test phone</button><button id="leave" hidden>Disconnect</button></div>
+</details>
+<footer>Sample ledger and simulated bank events. No funds, messages or goods move in the public demo. <a href="https://github.com/YajatMakhija/bahi">Source ↗</a></footer>
+</main>
+</body></html>

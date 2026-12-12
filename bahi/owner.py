@@ -39,9 +39,11 @@ def command(text, buyers):
     'Munim, aaj kisko phone karna hai?' -> today; 'Haan, Verma ko call karo' -> call verma."""
     t = text.lower()
     if re.search(r"\b(call|phone|fon|kol)\b", t):
-        for b, B in buyers.items():  # ponytail: first name match; two buyers called Rajesh need the city too
-            if re.search(rf"\b{re.escape(B['name'].split()[0].lower())}\b", t):
-                return "call", b
+        matches = [b for b, party in buyers.items() if re.search(
+            rf"\b{re.escape(party['name'].split()[0].lower())}\b", t)]
+        if len(matches) > 1:
+            matches = [b for b in matches if buyers[b]["city"].lower() in t]
+        return ("call", matches[0]) if len(matches) == 1 else ("unknown", None)
     if re.search(r"\b(kis|kisko|kisse|kaun|aaj|list)\b", t):
         return "today", None
     return "unknown", None

@@ -1,6 +1,6 @@
 """Every SIE call and every LLM call lives here. Disk-cached so reruns are free and deterministic.
 
-Online needs SIE_API_KEY (Serverless) or SIE_URL (self-hosted server, e.g. http://localhost:8080). Without either, embeddings fall back to hashed char n-grams, rerank keeps order,
+Online requires explicit BAHI_SYNTHETIC_BENCHMARK=1 plus SIE_API_KEY (Serverless) or SIE_URL (self-hosted server, e.g. http://localhost:8080). Without either, embeddings fall back to hashed char n-grams, rerank keeps order,
 and the LLM returns None (callers use templates), so the pipeline still runs end to end offline.
 """
 import hashlib
@@ -23,15 +23,21 @@ EMBED = "BAAI/bge-m3"
 RERANK = os.getenv("RERANK_MODEL", "Qwen/Qwen3-Reranker-0.6B")
 NER = "urchade/gliner_multi-v2.1"
 ASR = "openai/whisper-large-v3-turbo"
+OCR = "zai-org/GLM-OCR"
+GUARD = "fastino/gliguard-LLMGuardrails-300M"
+PII = "superlinked/pii-redact"
 LLM_MODEL = os.getenv("LLM_MODEL", "zai-org/GLM-5.3-Flash:relay")
 SIE_URL = os.getenv("SIE_URL")  # self-hosted: docker run --gpus all -p 8080:8080 ghcr.io/superlinked/sie-server:latest-cuda12-default
-ONLINE = bool(os.getenv("SIE_API_KEY") or SIE_URL)
+# Only the explicit synthetic evaluation process can reach hosted models.
+BENCHMARK = os.getenv("BAHI_SYNTHETIC_BENCHMARK") == "1"
+ONLINE = BENCHMARK and bool(os.getenv("SIE_API_KEY") or SIE_URL)
 THINK = int(os.getenv("THINK_TOKENS", 1024))  # GLM thinks first and its reasoning counts toward max_tokens; billed only if used
-LLM_ON = bool(os.getenv("LLM_API_KEY") or os.getenv("SIE_API_KEY") or os.getenv("LLM_BASE_URL"))
+LLM_ON = BENCHMARK and bool(os.getenv("LLM_API_KEY") or os.getenv("SIE_API_KEY") or os.getenv("LLM_BASE_URL"))
 
 CACHE = Path(".cache")
 CACHE.mkdir(exist_ok=True)
 _EMB_FILE = CACHE / "emb.pkl"  # local cache this process writes itself; never load a pickle from elsewhere
+_EMB_LOCK = threading.Lock()
 _emb = pickle.loads(_EMB_FILE.read_bytes()) if _EMB_FILE.exists() else {}
 _client = None
 STATS = {"encode": 0, "score": 0, "extract": 0, "llm": 0, "llm_cached": 0, "tokens": 0, "credits": 0.0}
@@ -39,6 +45,8 @@ STATS = {"encode": 0, "score": 0, "extract": 0, "llm": 0, "llm_cached": 0, "toke
 
 def client():
     global _client
+    if not ONLINE:
+        raise RuntimeError("Hosted inference disabled in the private runtime")
     if _client is None:
         from sie_sdk import SIEClient
         _client = SIEClient(SIE_URL, timeout_s=600) if SIE_URL else SIEClient()
@@ -190,6 +198,8 @@ def romanize(text):
 
 
 def transcribe(audio_bytes, filename="note.wav"):
+    if not ONLINE:
+        raise RuntimeError("Remote speech processing disabled")
     """Whisper large-v3-turbo: self-hosted SIE via extract, else Serverless (OpenAI-compatible /v1/audio/transcriptions).
     Returns Roman-script Hinglish so the memory pipeline reads a call like a chat message."""
     if SIE_URL:
@@ -201,3 +211,94 @@ def transcribe(audio_bytes, filename="note.wav"):
     # ponytail: Hindi forced, pass the buyer's language here once other Indian languages are supported
     r = _llm_client().audio.transcriptions.create(model=ASR, file=(filename, audio_bytes), prompt=ASR_STYLE, language="hi")
     return romanize(r.text.strip())
+
+
+def _save_cache():
+    with _EMB_LOCK:
+        _EMB_FILE.write_bytes(pickle.dumps(_emb))
+
+
+def ocr(image_bytes):
+    """GLM-OCR on SIE Serverless: reads payment screenshots (GPay/PhonePe/NEFT) and handwritten bills."""
+    if not image_bytes:
+        return ""
+    k = "ocr:" + hashlib.sha1(image_bytes).hexdigest()
+    if k not in _emb:
+        if not ONLINE:
+            return ""
+        from sie_sdk.types import Item
+        res = client().extract(OCR, [Item(images=[image_bytes])])
+        STATS["extract"] += 1
+        r = res[0] if isinstance(res, list) else res
+        text = "\n".join(e.get("text", "") for e in r.get("entities", []) if e.get("text")).strip()
+        if not text:
+            text = (r.get("text") or "").strip()
+        _emb[k] = text
+        _save_cache()
+    return _emb[k]
+
+
+def guard(text):
+    """GLiGuard on SIE Serverless: screens incoming messages for prompt-injection & unsafe content."""
+    if not text:
+        return {"unsafe": False, "label": "safe", "score": 1.0, "model": GUARD}
+    k = "guard:" + hashlib.sha1(text.encode("utf-8")).hexdigest()
+    if k not in _emb:
+        if not ONLINE:
+            return {"unsafe": False, "label": "offline", "score": 0.0, "model": "regex-fallback"}
+        res = client().extract(GUARD, [_item(text)])
+        STATS["extract"] += 1
+        r = res[0] if isinstance(res, list) else res
+        cls = (r.get("classifications") or [{}])[0]
+        label = str(cls.get("label", "safe")).lower()
+        score = float(cls.get("score", 0.0))
+        _emb[k] = {"unsafe": label != "safe" and score >= 0.65, "label": label, "score": round(score, 3), "model": GUARD}
+        _save_cache()
+    return _emb[k]
+
+
+_PII_FALLBACK = [
+    (re.compile(r"\+?\d[\d\s-]{8,14}\d"), "phone number"),
+    (re.compile(r"[\w.\-]+@[\w.\-]+"), "upi / email"),
+]
+
+
+def redact_pii(text):
+    """superlinked/pii-redact on SIE Serverless: strips names, phone numbers, UPI IDs & emails before cross-seller sharing."""
+    if not text:
+        return {"redacted": "", "entities": [], "model": PII}
+    k = "pii:" + hashlib.sha1(text.encode("utf-8")).hexdigest()
+    if k not in _emb:
+        if ONLINE:
+            res = client().extract(PII, [_item(text)])
+            STATS["extract"] += 1
+            r = res[0] if isinstance(res, list) else res
+            ents = [
+                {"text": e["text"], "label": e["label"], "score": round(float(e.get("score", 0.0)), 3),
+                 "start": e.get("start"), "end": e.get("end")}
+                for e in r.get("entities", [])
+            ]
+            model = PII
+        else:
+            ents = []
+            for pat, lbl in _PII_FALLBACK:
+                for m in pat.finditer(text):
+                    ents.append({"text": m.group(0), "label": lbl, "score": 1.0, "start": m.start(), "end": m.end()})
+            model = "regex-fallback"
+        redacted = text
+        # Replace non-overlapping spans from right to left so indices stay valid
+        spans = sorted(
+            [e for e in ents if isinstance(e.get("start"), int) and isinstance(e.get("end"), int)],
+            key=lambda e: (e["start"], -(e["end"] - e["start"])),
+        )
+        merged = []
+        for s in spans:
+            if merged and s["start"] < merged[-1]["end"]:
+                continue
+            merged.append(s)
+        for s in reversed(merged):
+            tag = "[" + re.sub(r"[^A-Z0-9]+", "_", s["label"].upper()).strip("_") + "]"
+            redacted = redacted[:s["start"]] + tag + redacted[s["end"]:]
+        _emb[k] = {"redacted": redacted, "entities": merged, "model": model}
+        _save_cache()
+    return _emb[k]

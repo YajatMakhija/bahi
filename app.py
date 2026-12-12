@@ -13,6 +13,9 @@ from vaadabench import agents
 from bahi.memory import Memory, fmt
 from vaadabench import gen
 
+if sie.BENCHMARK:
+    raise RuntimeError("Start Streamlit without synthetic benchmark mode")
+
 ROOT = Path("bench/dev/0")
 if not ROOT.exists():
     gen.write("dev", 0)
@@ -234,10 +237,11 @@ with tabs[2]:
                 st.caption(f"A2A task state: `{r.get('state')}`" + (f" · offer: {r['offer']}" if r.get("offer") else ""))
 
 with tabs[3]:
-    st.subheader("Munim calls the buyer, listens, and updates memory")
+    st.subheader("Rehearse a synthetic buyer conversation")
     b = st.selectbox("Buyer", list(mem.buyers), format_func=label, index=list(mem.buyers).index("verma") if "verma" in mem.buyers else 0, key="v_buyer")
     d = munim.decide(mem, b, as_of)
-    script = d["draft_message"] or f"{mem.buyers[b]['name']} ji namaste, {mem.seller} se baat kar rahe hain. Payment ka update dena tha?"
+    from web.api.case import SCRIPTS
+    script = SCRIPTS[{"hold_for_dispute": "dispute", "wait": "promise", "no_action": "blocked"}.get(d["action"], "welcome")]
     with st.container(border=True):
         st.html(f'{pill(d["action"])}<div class="msg" style="margin-top:10px"><div class="meta">MUNIM SAYS</div>{escape(script)}</div>')
         text = json.dumps(script).replace("<", "\\u003c")  # draft is LLM/buyer-influenced: keep it a JS string, never markup
@@ -247,13 +251,8 @@ with tabs[3]:
     c1, c2 = st.columns(2, gap="large")
     reply = None
     with c1:
-        audio = st.audio_input("Buyer's reply (record)")
-        if audio is not None and st.button("Transcribe with Whisper on SIE", icon=":material/graphic_eq:"):
-            try:
-                reply = sie.transcribe(audio.getvalue(), "reply.wav")
-                st.success(f"Transcript: {reply}")
-            except Exception as e:  # noqa: BLE001 - show any transcription failure in the demo, fall back to typing
-                st.error(f"Transcription failed: {e}")
+        st.caption("Remote transcription is disabled in this local demo. Use a fictional reply or open the new dispatch desk.")
+        st.link_button("Open the dispatch desk", "https://bahi-nu.vercel.app/dashboard.html")
     with c2:
         typed = st.text_input("…or type the buyer's reply", placeholder="Monday ko pakka 80 hazar bhej dunga")
         if typed and st.button("Log reply", icon=":material/edit_note:"):

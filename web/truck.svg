@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Indian goods carrier waiting at a striped warehouse barrier">
+<defs>
+<pattern id="slat" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M2 0v12" stroke="#85251b" stroke-width="3"/><path d="M6 0v12" stroke="#ff9265" stroke-width="2"/></pattern>
+<pattern id="stripe" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#bf3622" d="M0 0h20v28H0z"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#87431c" opacity=".33" d="M0 5L5 0"/></pattern>
+<g id="tyre" stroke="#182e31"><circle r="49" fill="#172c2e"/><circle r="39" fill="none" stroke="#5a6561" stroke-width="2"/><circle r="26" stroke-width="4" fill="#ece3c6"/><circle r="20" fill="none" stroke-width="5" stroke-dasharray="4 7"/><circle r="10" fill="#b83322" stroke-width="3"/></g>
+<g id="flower" fill="#ffc250"><path d="M0-20Q13-10 0 0Q-13-10 0-20M20 0Q10 13 0 0Q10-13 20 0M0 20Q-13 10 0 0Q13 10 0 20M-20 0Q-10-13 0 0Q-10 13-20 0"/><circle r="5" fill="#f9edcc"/></g>
+</defs>
+<circle cx="385" cy="238" r="211" fill="#efb54e"/>
+<circle cx="385" cy="238" r="211" fill="url(#hatch)"/>
+<path d="M24 384V270h43v-36h21v-28h15v28h41v36h377v-23l57-42v32l56-32v32l59-32v179" fill="#dbd2b8" stroke="#aea790" stroke-width="2"/>
+<path d="M18 421H704M70 432h395m70 0h144m-392 13h211" fill="none" stroke="#233438" stroke-width="3"/>
+<path d="M468 69q14-12 26 2 15-19 34-9m23 36q10-12 21 0 14-12 25-9M95 119q12-12 27-3 11-15 28-10" stroke="#1b3233" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="413" rx="277" ry="12" fill="#192e30" opacity=".32"/>
+<g stroke="#162f30" stroke-width="4" stroke-linejoin="round">
+<path d="M91 314h496v48H91z" fill="#153f3d"/>
+<path d="M89 182l24-34 47-6 33-7 48 6 42-8 44 6 44-4 38 6 37 31v28H89" fill="#325e55"/>
+<path d="M106 177l14-18 45-9 33-5 33 4 53-6 42 4 50-3 34 6 24 26" stroke="#749384" fill="none"/>
+<path d="M73 176h380v144H73z" fill="#ca4329"/><path d="M77 181h372v128H77z" fill="url(#slat)"/>
+<path fill="#ede1be" d="M70 173h386v10H70zm0 131h386v16H70z"/>
+<path fill="#133b38" stroke="#efc17c" d="M97 205h333v75H97z"/>
+<path stroke="#efc17c" stroke-width="1.5" d="M106 213h315v59H106z" fill="none"/>
+<path fill="#cf482c" d="M452 191h104l35 71v74l-24 10H452z"/>
+<path fill="#f8e5b5" d="M444 154h129v38H444z"/>
+<path fill="#13514c" d="M469 203h78l25 54H469z"/>
+<path fill="#9fc5b0" stroke="none" d="M477 210h57l-45 39h-12zm72 12l4 10-20 17h-13z"/>
+<path stroke="#f4cd6b" d="M457 272h128m-128 12h128m-125 39h123m-124-24h120"/>
+<path fill="#febf58" d="M573 303h22v19h-22zm-142 24h30v19h-30z"/>
+<path fill="#ede1bc" d="M566 344h42v21h-42zM71 325h26v25H71z"/>
+<path fill="#305c54" d="M285 339h112v42H285z"/>
+<path d="M298 343v34m85-34v34M88 185v117m354-117v117m61-99v52m-20 37h21m78-61h20v23" fill="none"/>
+<rect x="595" y="235" width="15" height="29" rx="4" fill="#204a43"/>
+<path d="M109 352l27-24h112l31 24m176 10 26-33h61l23 33" fill="none" stroke-width="9"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#f8edce"><text x="263" y="262" font-size="54" font-style="italic" font-family="Georgia,serif">Bahi</text><text x="510" y="178" fill="#853021" font-size="13" letter-spacing="1" font-family="Arial">GOODS CARRIER</text></g>
+<use href="#flower" x="149" y="242"/><use href="#flower" x="378" y="242"/>
+<use href="#tyre" x="160" y="371"/><use href="#tyre" x="252" y="371"/><use href="#tyre" x="509" y="371"/>
+<g stroke="#182e31" stroke-width="4"><path fill="#f5eacb" d="M639 289h27v133h-27z"/><path fill="#192f31" d="M628 410h50v12h-50z"/>
+<g transform="rotate(-8 652 312)"><path fill="#f8ebcf" d="M383 300h288v23H383z"/><path stroke="none" fill="url(#stripe)" d="M385 302h284v19H385z"/></g>
+<circle cx="652" cy="311" r="8" fill="#182e31"/></g>
+</svg>

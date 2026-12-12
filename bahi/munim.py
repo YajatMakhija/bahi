@@ -49,15 +49,20 @@ def allowed_numbers(st, buyer):
     return nums
 
 
-def self_check(draft, st, buyer):
-    ok = allowed_numbers(st, buyer)
+def self_check(draft, st, buyer, extra_allowed=()):
+    # A previous invoice or day count is never a valid current payment demand.
+    demand = re.search(r"(?:pay|send|transfer|clear|bhejiye|bhej do)\s*₹\s*([\d,]+)", draft, re.I)
+    if demand and int(demand[1].replace(",", "") or "0") != st["balance"]:
+        return [demand[1].replace(",", "")]
+    ok = allowed_numbers(st, buyer) | {str(x) for x in extra_allowed if x is not None}
     return [n for n in re.findall(r"\d+(?:\.\d+)?", draft.replace(",", "")) if (n if "." in n else n.lstrip("0") or "0") not in ok]
 
 
 def template_draft(buyer, st, action, firm):
     name = buyer["name"].split()[0]
     last = next((p for p in reversed(st["promises"]) if p["due"]), None)
-    said = f" Aapne {last['due']:%d %b} tak ₹{last['amount']:,} ka bola tha." if last else ""
+    fmt = "%d %b %Y" if last and last["due"].year != last["stated"].year else "%d %b"
+    said = f" Aapne {last['due']:{fmt}} tak ₹{last['amount']:,} ka bola tha." if last else ""
     if action == "hold_for_dispute":
         return f"{name} ji, aapki complaint note kar li hai. Owner jaldi resolve karenge, tab tak payment ki baat hold par hai."
     if st["unverified_recent"]:
@@ -117,3 +122,7 @@ def decide(mem, bid, as_of=None, selfcheck=True):
             trace.append({"step": "fallback template draft (self-check failed twice)" if bad else "template draft (no LLM)", "out": draft})
     return {"buyer_id": bid, "as_of": str(as_of), "action": action, "firmness": firm, "reasons": reasons,
             "evidence": [fmt(m) for m in ev], "draft_message": draft, "trace": trace}
+
+
+# Live text and speech use web.api.case.SCRIPTS. The generation loop above
+# is available only in the opt-in synthetic benchmark process.

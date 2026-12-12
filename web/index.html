@@ -1,574 +1,211 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bahi · get your udhaar back</title>
-<meta name="description" content="Bahi reads your WhatsApp chats with your buyers, remembers every payment promise, and its agent Munim follows up for you, even calling the buyer in Hindi.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root { --ink:#161B2E; --paper:#F6F1E7; --card:#FFFDF8; --red:#A8281E; --saffron:#E8A33D; --muted:#6B6F7B; --line:#DED3BD; --tan:#EDE4D1; --green:#2E7D32; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Inter, system-ui, sans-serif; }
-h1, h2, h3 { font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
-a { color:var(--red); }
-button { font:inherit; cursor:pointer; }
-.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-.eyebrow { color:var(--red); font-weight:600; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; margin:0 0 10px; }
-section { padding:96px 0; }
-section.alt { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-h2 { font-size:42px; line-height:1.1; margin:0 0 14px; }
-.lead { font-size:19px; color:#3C4152; max-width:720px; margin:0 0 40px; }
-.small { font-size:13.5px; color:var(--muted); margin:18px 0 0; }
-
-/* nav */
-nav { position:sticky; top:0; z-index:20; background:rgba(246,241,231,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-nav .wrap { display:flex; align-items:center; gap:28px; height:62px; }
-nav .brand { font-family:'Space Grotesk'; font-weight:700; font-size:22px; color:var(--ink); text-decoration:none; margin-right:auto; }
-nav a.l { color:var(--ink); text-decoration:none; font-size:15px; font-weight:500; }
-nav a.l:hover { color:var(--red); }
-nav a.cta { background:var(--ink); color:var(--paper); padding:9px 16px; border-radius:10px; text-decoration:none; font-size:14.5px; font-weight:600; }
-@media (max-width:760px) { nav a.l { display:none; } }
-
-/* buttons */
-.btns { display:flex; gap:12px; flex-wrap:wrap; }
-.btn { display:inline-block; padding:14px 24px; border-radius:12px; font-weight:600; text-decoration:none; border:1.5px solid var(--ink); transition:transform .15s, box-shadow .15s; }
-.btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(22,27,46,.14); }
-.btn.p { background:var(--red); border-color:var(--red); color:#fff; }
-.btn.s { color:var(--ink); background:transparent; }
-.btn.w { background:var(--paper); border-color:var(--paper); color:var(--ink); }
-.btn.o { color:var(--paper); border-color:#5E6580; }
-
-/* hero */
-.hero { padding:80px 0 96px; position:relative; overflow:hidden; }
-.hero::before { content:""; position:absolute; width:640px; height:640px; right:-180px; top:-220px; border-radius:50%;
-  background:radial-gradient(circle, rgba(232,163,61,.28), rgba(232,163,61,0) 65%); animation:glow 9s ease-in-out infinite alternate; pointer-events:none; }
-@keyframes glow { to { transform:translate(-60px,50px) scale(1.12); } }
-.hero .wrap { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
-.tag { display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13.5px; font-weight:500; margin-bottom:22px; }
-.tag .dot { width:8px; height:8px; border-radius:50%; background:var(--green); animation:ping 1.8s infinite; }
-@keyframes ping { 0% { box-shadow:0 0 0 0 rgba(46,125,50,.5); } 70%, 100% { box-shadow:0 0 0 9px rgba(46,125,50,0); } }
-.hero h1 { font-size:64px; line-height:1.02; margin:0 0 22px; }
-.hero h1 em { font-style:normal; color:var(--red); }
-.lede { font-size:21px; color:#3C4152; margin:0 0 22px; }
-.topbar { display:block; background:var(--ink); color:#F6F1E7; text-align:center; padding:10px 16px; font-size:15px; text-decoration:none; }
-.topbar b { color:var(--saffron); } .topbar u { color:var(--saffron); text-underline-offset:3px; margin-left:6px; white-space:nowrap; }
-.a11y { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 26px; }
-.a11y a { display:flex; gap:12px; align-items:center; background:var(--card); border:2px solid var(--line); border-radius:16px; padding:12px 14px; color:#3C4152; text-decoration:none; font-size:14.5px; line-height:1.35; transition:border-color .2s, transform .2s; }
-.a11y a:hover { border-color:var(--saffron); transform:translateY(-2px); }
-.a11y span { font-size:28px; } .a11y b { display:block; color:var(--ink); font-size:15.5px; }
-@media (max-width:700px) { .a11y { grid-template-columns:1fr; } .topbar { font-size:13.5px; } }
-.rot { display:inline-block; color:var(--red); font-weight:600; border-bottom:3px solid var(--saffron); transition:opacity .35s, transform .35s; }
-.rot.out { opacity:0; transform:translateY(-8px); }
-.rise { opacity:0; transform:translateY(18px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
-@keyframes rise { to { opacity:1; transform:none; } }
-
-/* hero: one promise, start to finish */
-.live { min-height:470px; background:var(--ink); color:var(--paper); border-radius:24px; padding:22px; box-shadow:0 28px 60px rgba(22,27,46,.25); }
-.live .hd { display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin-bottom:14px; }
-.live .prog { display:flex; gap:6px; } .live .prog i { width:22px; height:4px; border-radius:2px; background:#3A4160; transition:background .3s; } .live .prog i.on { background:var(--saffron); }
-.lstep { opacity:0; transform:translateY(12px) scale(.98); transition:opacity .5s, transform .5s; margin-bottom:12px; max-height:0; overflow:hidden; }
-.lstep.on { opacity:1; transform:none; max-height:220px; }
-.lstep .lbl2 { font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin:0 0 6px; }
-.lb { background:#DCF3D0; color:var(--ink); border-radius:14px 14px 14px 4px; padding:10px 14px; font-size:15.5px; }
-.lb.r { margin-left:30px; border-radius:14px 14px 4px 14px; }
-.lb .who { font-size:11.5px; color:#3F6B33; font-weight:600; }
-.lrec { background:#262C42; border-radius:12px; padding:10px 14px; font-size:14.5px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.lrec b.bad { color:#FF8A7A; }
-.lcall { background:#262C42; border-radius:12px; padding:10px 14px; font-size:14.5px; }
-.lok { background:var(--green); color:#fff; border-radius:12px; padding:10px 14px; font-size:14.5px; font-weight:500; margin-top:10px; }
-.eq { display:inline-flex; gap:3px; margin-left:6px; vertical-align:middle; color:var(--saffron); }
-.eq i { width:3px; height:10px; background:currentColor; border-radius:2px; animation:eq .8s infinite ease-in-out; }
-.eq i:nth-child(2) { animation-delay:.15s; } .eq i:nth-child(3) { animation-delay:.3s; }
-@keyframes eq { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
-
-/* problem -> help */
-.pairs { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-.pair { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; }
-.pain { background:var(--paper); border:1px solid var(--line); border-radius:18px 18px 0 0; padding:22px 22px 20px; }
-.chat { background:#DCF3D0; border-radius:14px 14px 14px 4px; padding:10px 14px; font-size:16px; font-weight:500; display:inline-block; margin-bottom:14px; }
-.pain h3 { margin:0 0 6px; font-size:19px; }
-.pain p { margin:0; color:#3C4152; font-size:15px; }
-.fix { background:var(--ink); color:var(--paper); border-radius:0 0 18px 18px; padding:22px; flex:1; position:relative; }
-.fix::before { content:"↓ Bahi"; position:absolute; top:-13px; left:22px; background:var(--saffron); color:var(--ink); font:700 12px 'Space Grotesk'; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
-.fix .ic { font-size:28px; line-height:1; margin:6px 0 10px; }
-.fix h3 { margin:0 0 6px; font-size:19px; color:#fff; }
-.fix p { margin:0; color:#C9CCD6; font-size:15px; }
-.approve { display:flex; align-items:center; gap:12px; margin-top:28px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:16px; }
-.approve b { color:var(--green); }
-.access { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; margin-top:28px; background:var(--ink); color:#D9D4C7; border-radius:18px; padding:20px 24px; font-size:16.5px; }
-.access .ai { font-size:30px; white-space:nowrap; }
-.access b { color:#fff; } .access a { color:var(--saffron); font-weight:600; }
-
-/* voice call */
-.call { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
-.phone { background:var(--ink); color:var(--paper); border-radius:24px; padding:20px; box-shadow:0 18px 40px rgba(22,27,46,.18); }
-.ptop { display:flex; align-items:center; gap:12px; }
-.avatar { width:48px; height:48px; border-radius:50%; background:var(--saffron); color:var(--ink); display:grid; place-items:center; font:700 18px 'Space Grotesk'; flex:none; }
-.ptop .nm { font:600 18px 'Space Grotesk'; }
-.ptop .st { font-size:13px; color:#B9B4A8; }
-.timer { margin-left:auto; font-family:'JetBrains Mono'; font-size:15px; color:#B9B4A8; }
-.olabel { font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; margin-top:16px; }
-.ochips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
-.chip { border:1px solid #3A4160; background:#262C42; color:var(--paper); border-radius:999px; padding:7px 14px; font-size:14px; }
-.chip.on { background:var(--paper); color:var(--ink); border-color:var(--paper); }
-.callbtn { border:0; border-radius:999px; padding:12px 22px; font-weight:600; color:#fff; background:var(--green); }
-.callbtn.end { background:var(--red); }
-.lines { background:#0F1322; border-radius:14px; padding:10px 12px; height:320px; overflow:auto; margin-top:14px; }
-.lines .empty { color:#8A8F9E; font-size:14px; padding:10px 4px; margin:0; }
-.line { margin:8px 0; padding:8px 12px; border-radius:12px; font-size:14.5px; max-width:88%; background:#26304D; }
-.line.buyer { background:#DCF3D0; color:var(--ink); margin-left:auto; }
-.line .w { font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; font-weight:600; margin-bottom:2px; }
-.line.now { outline:2px solid var(--saffron); }
-.result { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; min-height:300px; }
-.stepl { font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--red); font-weight:600; margin:0 0 12px; }
-.wait { color:var(--muted); margin:0; }
-.flow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:var(--muted); margin:0 0 16px; }
-.flow span { background:var(--tan); color:var(--ink); border-radius:999px; padding:2px 10px; }
-.heard { font-size:16px; margin:0 0 10px; }
-.pill { display:inline-block; padding:3px 11px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; white-space:nowrap; }
-.change { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 14px; font-size:15px; }
-.why { background:var(--paper); border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:14px; }
-.draft-l { font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:6px; }
-.draft { background:#DCF3D0; border-radius:12px 12px 12px 4px; padding:12px 14px; font-size:15px; }
-
-/* Bahi for everyone: modes, owner lines, captions, tap replies */
-.modes { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
-.mode { text-align:left; background:var(--card); border:2px solid var(--line); border-radius:18px; padding:16px 18px; display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; color:var(--ink); transition:border-color .2s, box-shadow .2s; }
-.mode .mi { grid-row:span 2; font-size:30px; }
-.mode b { font:600 19px 'Space Grotesk'; }
-.mode span:last-child { color:var(--muted); font-size:14.5px; }
-.mode.on { border-color:var(--ink); box-shadow:0 10px 26px rgba(22,27,46,.12); background:#FFF8EC; }
-.line.owner { background:#E9EEF8; color:var(--ink); margin-left:auto; }
-.line.bahi { background:#2E2716; border-left:3px solid var(--saffron); }
-.cap { margin-top:12px; background:#0F1322; border:2px solid var(--saffron); border-radius:14px; padding:14px 16px; font-size:22px; line-height:1.35; font-weight:500; }
-.cap small { display:block; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--saffron); font-weight:600; margin-bottom:4px; }
-.taps { margin-top:12px; display:grid; gap:8px; }
-.taps p { margin:0; font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:#B9B4A8; font-weight:600; }
-.tapb { text-align:left; background:#DCF3D0; color:var(--ink); border:2px solid transparent; border-radius:12px; padding:11px 14px; font-size:15.5px; animation:pulse 1.6s ease-in-out infinite; }
-.tapb:hover { border-color:var(--saffron); }
-@keyframes pulse { 50% { box-shadow:0 0 0 4px rgba(232,163,61,.35); } }
-.tapb .sg { font-size:20px; margin-right:8px; }
-.signb { border:1px dashed var(--saffron); background:transparent; color:var(--saffron); border-radius:12px; padding:10px 14px; font-weight:600; font-size:15px; }
-.cam { width:100%; max-width:280px; border-radius:12px; transform:scaleX(-1); justify-self:center; }
-.signst { text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; color:var(--saffron) !important; }
-.signst:empty { display:none; }
-.camtry { margin-top:18px; padding:16px 18px; border:1px dashed var(--saffron); border-radius:14px; background:#FFF8EC; display:grid; gap:10px; }
-.camtry p { margin:0; } .camtry .stepl { margin:0; } .camtry .signst { color:#8A5A12 !important; font-size:15px !important; }
-.own { display:flex; gap:8px; }
-.own input { flex:1; border-radius:12px; border:1px solid #3A4160; background:#262C42; color:var(--paper); padding:10px 12px; font:inherit; font-size:15px; }
-.own button { border:0; border-radius:12px; background:var(--saffron); color:var(--ink); font-weight:600; padding:0 16px; }
-.log { list-style:none; margin:0 0 6px; padding:0; }
-.log li { display:grid; grid-template-columns:28px 1fr; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:15px; animation:rise .4s ease both; }
-.log li:last-child { border-bottom:0; }
-.log i { font-style:normal; }
-.log .q { color:var(--muted); font-size:13.5px; display:block; }
-.log .flow { margin-top:10px; }
-:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
-@media (max-width:700px) { .modes { grid-template-columns:1fr; } .cap { font-size:19px; } }
-
-/* video */
-.vid { display:block; width:100%; aspect-ratio:16/9; border-radius:20px; background:var(--ink); box-shadow:0 30px 70px -28px rgba(22,27,46,.5); }
-
-/* benchmarks */
-.tabs { display:inline-flex; gap:6px; background:var(--tan); border-radius:999px; padding:5px; margin-bottom:26px; flex-wrap:wrap; }
-.tab { border:0; background:transparent; border-radius:999px; padding:9px 18px; font-weight:600; font-size:14.5px; color:var(--ink); }
-.tab.on { background:var(--ink); color:var(--paper); }
-.bench { display:none; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; }
-.bench.on { display:block; animation:rise .45s ease both; }
-.take { font:600 22px/1.3 'Space Grotesk'; margin:0 0 6px; }
-.sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
-.tw { overflow-x:auto; }
-.bt { width:100%; border-collapse:collapse; font-size:15px; min-width:760px; }
-.bt th { text-align:left; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; padding:0 12px 10px; border-bottom:2px solid var(--ink); vertical-align:bottom; }
-.bt td { padding:12px; border-bottom:1px solid var(--line); vertical-align:middle; }
-.bt tr.me td { background:#FBEFE4; }
-.bt tr.me td:first-child { font-weight:700; box-shadow:inset 4px 0 0 var(--red); }
-.bt td.sys { width:230px; min-width:200px; }
-.bt .sys small { display:block; color:var(--muted); font-size:12.5px; font-weight:400; }
-.bar { display:flex; align-items:center; gap:10px; min-width:150px; }
-.track { position:relative; flex:1; height:12px; background:var(--tan); border-radius:0 4px 4px 0; border-left:2px solid #B9AE98; }
-.fill { position:absolute; left:0; top:0; bottom:0; background:#8C8577; border-radius:0 4px 4px 0; }
-tr.me .fill { background:var(--red); }
-.ci { position:absolute; top:5px; height:2px; background:var(--ink); }
-.ci::before, .ci::after { content:""; position:absolute; top:-4px; width:2px; height:10px; background:var(--ink); }
-.ci::before { left:0; } .ci::after { right:0; }
-.bar b { font-family:'JetBrains Mono'; font-size:14px; min-width:58px; text-align:right; }
-.best { color:var(--green); font-weight:700; }
-.bt td.n { font-family:'JetBrains Mono'; font-size:14px; white-space:nowrap; }
-.vs { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-.vs > div { border-radius:16px; padding:22px; background:var(--paper); border:1px solid var(--line); }
-.vs .big { font:700 56px/1 'Space Grotesk'; margin:6px 0 8px; }
-.vs .me { background:var(--ink); color:var(--paper); border-color:var(--ink); }
-.vs .me .big { color:var(--saffron); }
-.vs p { margin:0; font-size:15px; }
-@media (max-width:700px) { .vs { grid-template-columns:1fr; } .bench { padding:18px; } }
-
-/* github */
-.gh { background:var(--ink); color:var(--paper); }
-.gh .wrap { max-width:820px; text-align:center; } .gh .btns { justify-content:center; } .gh .lead { margin-left:auto; margin-right:auto; }
-.gh h2 { color:#fff; }
-.gh .lead { color:#C9CCD6; margin-bottom:28px; }
-.nums { display:grid; gap:14px; }
-.nums div { background:#232A42; border-radius:16px; padding:16px 20px; color:#C9CCD6; font-size:15px; }
-.nums b { display:block; font:700 34px/1.1 'Space Grotesk'; color:var(--saffron); }
-footer { background:var(--ink); color:#8A8F9E; font-size:13.5px; padding:0 0 40px; }
-footer .wrap { border-top:1px solid #2C3350; padding-top:22px; }
-footer a { color:#C9CCD6; }
-
-/* scroll reveal */
-.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity:1; transform:none; }
-
-@media (max-width:900px) {
-  .hero .wrap, .call, .gh .wrap { grid-template-columns:1fr; }
-  .pairs { grid-template-columns:1fr; }
-  .hero h1 { font-size:46px; }
-}
-@media (max-width:560px) {
-  .hero { padding:48px 0 64px; } .hero h1 { font-size:38px; } .lede { font-size:18px; }
-  h2 { font-size:31px; } .lead { font-size:17px; } section { padding:64px 0; } .wrap { padding:0 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rise, .reveal, .lstep { animation:none !important; opacity:1 !important; transform:none !important; transition:none !important; max-height:none !important; }
-  .hero::before, .tag .dot, .eq i { animation:none; }
-}
-.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:12px 18px; border-radius:12px; font-size:14.5px; opacity:0; transition:opacity .2s; z-index:60; pointer-events:none; }
-.toast.on { opacity:1; }
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahi · Trade credit for India</title>
+<meta name="description" content="Follow a payment promise from a Hinglish conversation to the ledger and warehouse. Try Bahi’s interactive trade credit case.">
+<style>*{box-sizing:border-box} :root{--ink:#122f30;--red:#b23322;--line:#d6cfbb;--paper:#f9f6eb;--sans:"Segoe UI",Arial,sans-serif}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 var(--sans);border-left:8px solid var(--red);min-height:100dvh}
+::selection{color:white;background:#a13426}button,a{font:inherit;font-weight:600;color:inherit;cursor:pointer;border:none;background:none;text-decoration:none}a:hover,button:hover{color:var(--red)}button:focus-visible,a:focus-visible{outline:3px solid #147864;outline-offset:4px}button:disabled{opacity:.28;cursor:default}
+header,footer{margin:0 5%;display:flex;align-items:center;gap:30px;height:86px;border-bottom:1px solid var(--line);font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font:700 36px Georgia,serif;letter-spacing:-1.2px;margin-right:auto}
+.logo i{display:block;background:var(--red);width:25px;height:32px;border-radius:2px 5px 5px 2px;border-left:5px double var(--paper);box-shadow:inset 0 -3px #762417;transform:rotate(-8deg)}
+nav{display:flex;gap:26px}
+.btn{display:inline-flex;align-items:center;gap:28px;padding:12px 20px;line-height:1.45;background:var(--ink);color:white;border-radius:6px;font-size:15px}
+.btn:hover{background:#265b55;color:white}.red{background:var(--red);padding:15px 23px;font-size:17px}.red:hover{background:#87291b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;min-height:calc(100dvh - 166px);padding:4vh 6vw 5vh;max-width:1800px;margin:auto}
+[hidden]{display:none}
+h1,h2{font:500 clamp(45px,5.45vw,96px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 .36em;text-wrap:balance}
+h2{font-size:clamp(42px,5vw,90px)}em{color:var(--red)}
+p{font-size:clamp(18px,1.55vw,27px);margin:0 0 1.25em;max-width:42ch;color:#3e514c}
+strong{color:var(--ink);font-weight:650;white-space:nowrap}
+figure{margin:0;text-align:center}svg{width:110%;margin-left:-5%;display:block}
+figcaption,small,#counter{font:600 13px/1.45 Consolas,monospace;letter-spacing:.04em}
+figcaption,small{color:#78542b;text-transform:uppercase}
+.paper{background:#fffef7;border:1px solid #d4cbb5;box-shadow:0 14px 38px -24px #42351580;padding:clamp(24px,3.1vw,56px);border-top:6px solid var(--ink)}
+.paper p{margin:18px 0 0;font-size:clamp(16px,1.25vw,23px)}
+blockquote{font:italic 2vw/1.25 Georgia,serif;margin:1em 0}
+dl{display:grid;grid-template-columns:auto auto;font-size:clamp(16px,1.45vw,26px);margin:18px 0 0;font-variant-numeric:tabular-nums}
+dt,dd,.paper a{margin:0;border-top:1px solid var(--line);padding:16px 0}dd{text-align:right;font-weight:700}
+.paper a{display:flex;justify-content:space-between;font-size:clamp(18px,1.5vw,28px)}
+.paper small{display:block;margin-bottom:18px}
+.chron p{margin:0;padding:.7em 1em;border-left:2px solid var(--red);background:linear-gradient(90deg,#ede7d8,transparent);border-bottom:2px solid var(--paper);color:var(--ink)}
+.chron small{display:block;margin-bottom:6px;color:var(--red)}
+.bar,.risk{height:24px;display:flex;background:var(--red)}.bar i{width:5%;background:#d79324}.bar b{width:50%;background:var(--ink)}.short{background:var(--ink);width:34.78%}
+footer{height:80px;border:0;border-top:1px solid var(--line);gap:20px}
+#track{height:3px;flex:1;background:linear-gradient(90deg,var(--red) var(--progress),var(--line) var(--progress))}
+footer button{padding:0 8px;height:42px}
+#prev,#next{width:45px;font-size:22px;border:1px solid #a8ad9f;border-radius:50%}
+#next{color:white;background:var(--ink);border-color:var(--ink)}
+#next:hover{background:#24635d}#menu{position:fixed;left:5%;bottom:78px;max-height:70vh;overflow:auto;background:#fffef8;padding:10px;border:1px solid var(--line);box-shadow:0 8px 24px #19211821}
+#menu a{display:block;padding:7px 18px;white-space:pre;font-size:15px}
+@media(prefers-reduced-motion:no-preference){section:not([hidden]){animation:ink .28s ease-out}@keyframes ink{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:none}}}
+@media screen and (max-width:800px){
+body{border-width:4px;padding-bottom:64px}header{height:70px;gap:12px}nav{gap:12px;font-size:13px}nav a:last-child{display:none}.btn{padding:10px 12px;font-size:14px}.logo{font-size:28px;gap:6px}.logo i{height:25px;width:21px}
+section{grid-template-columns:1fr;align-content:center;min-height:calc(100dvh - 134px);padding:30px 6% 26px;gap:20px}
+h1,h2{font-size:clamp(38px,9.8vw,62px)}p{font-size:17px}figure{width:min(95%,445px);margin:0 auto}figcaption,small{font-size:11px}blockquote{font-size:23px}
+footer{background:var(--paper);position:fixed;bottom:0;left:4px;right:0;margin:0;gap:6px;height:64px;padding:0 10px;justify-content:space-between}#track{display:none}#counter{font-size:11px;max-width:40%}#prev,#next{width:38px;height:38px}
+.paper{padding:18px}dt,dd,.paper a{padding:12px 0}.chron p{font-size:16px}}
+@media screen and (max-width:480px){nav a:nth-child(2){display:none}}
+@media screen and (max-width:365px){nav{display:none}}
+@page{size:1280px 720px;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{border:0}header,footer,#menu{display:none!important}section,section[hidden]{display:grid!important;width:1280px;height:720px;min-height:0;break-after:page;position:relative;border-left:10px solid var(--red);animation:none!important;counter-increment:pageIndex}section:before{content:"Bahi    /    " attr(data-name);position:absolute;left:6vw;top:30px;white-space:pre;font-weight:bold}section:after{content:counter(pageIndex,decimal-leading-zero) "   /   10";position:absolute;right:6vw;bottom:30px;font:15px Consolas,monospace}section:last-child{break-after:auto}}
 </style>
-</head>
-<body>
-
-<a class="topbar" href="#voice" data-mode="speak"><b>New · Bahi for everyone:</b> can't see? Just talk to it. Can't speak? Show 👍 to your camera and Munim speaks for you. <u>Try it →</u></a>
-<nav><div class="wrap">
-  <a class="brand" href="#">📒 Bahi</a>
-  <a class="l" href="#problem">The problem</a>
-  <a class="l" href="#voice">Try it</a>
-  <a class="l" href="#watch">Watch the demo</a>
-  <a class="l" href="#bench">Benchmarks</a>
-  <a class="cta" href="https://github.com/YajatMakhija/bahi">GitHub ↗</a>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-  <div>
-    <div class="tag rise"><span class="dot"></span><span>For Indian businesses that sell on <b>udhaar</b></span></div>
-    <h1 class="rise" style="animation-delay:.08s">Get your udhaar back.<br><em>Munim makes the calls.</em></h1>
-    <p class="lede rise" style="animation-delay:.16s">Bahi reads your WhatsApp chats with your <span class="rot" id="rot">retailers</span>, remembers every payment promise, and its agent Munim follows up for you, even calling them in Hindi.</p>
-    <div class="a11y rise" style="animation-delay:.21s">
-      <a href="#voice" data-mode="see"><span>🎙️</span><div><b>Can't see the screen?</b>Just talk. Bahi answers out loud.</div></a>
-      <a href="#voice" data-mode="speak"><span>✋</span><div><b>Can't speak?</b>Show 👍 to your camera. Munim speaks for you.</div></a>
-    </div>
-    <div class="btns rise" style="animation-delay:.26s"><a class="btn p" href="#voice" data-mode="see">▶ Try it: talk to Bahi</a><a class="btn s" href="#watch">Watch the 2-min demo</a></div>
-  </div>
-  <div class="live rise" style="animation-delay:.3s" aria-label="One promise, start to finish">
-    <div class="hd"><span>● One promise, start to finish</span><span class="prog" id="prog"><i></i><i></i><i></i><i></i></span></div>
-    <div class="lstep"><p class="lbl2">12 Sep · on WhatsApp</p><div class="lb"><div class="who">Verma Traders</div>Pakka Diwali ke baad ₹80,000 transfer kar denge</div></div>
-    <div class="lstep"><p class="lbl2">Bahi writes it down</p><div class="lrec"><span>📒 Promise <b>₹80,000</b>, due <b>15 Nov</b></span><span id="lst">open</span></div></div>
-    <div class="lstep"><p class="lbl2">20 Nov · Munim calls</p><div class="lcall">📞 Calling Verma Traders <span class="eq"><i></i><i></i><i></i></span><br><span style="color:#D9D4C7">“Verma ji, ₹80,000 wale payment ke liye call kiya tha… ab 82 din ho gaye hain.”</span></div></div>
-    <div class="lstep"><div class="lb r"><div class="who">Verma Traders</div>Achha… Monday ko pakka 80 hazar bhej dunga.</div><div class="lok">✓ New promise saved: ₹80,000 by Mon 23 Nov. Bahi checks the ledger on Monday.</div></div>
-  </div>
-</div></header>
-
-<section id="problem" class="alt"><div class="wrap">
-  <p class="eyebrow">The problem</p>
-  <h2>Udhaar runs on promises. Promises get lost in chat.</h2>
-  <p class="lead">Wholesalers and distributors sell goods on credit to dozens of shops. The real payment terms are agreed on WhatsApp and phone calls, and nobody keeps track. An estimated <b>₹8.1 trillion</b> is stuck in delayed payments to Indian small businesses.</p>
-  <div class="pairs">
-    <div class="pair reveal">
-      <div class="pain"><span class="chat">“15 tarikh tak de dunga”</span><h3>Promises get forgotten</h3><p>By the 15th, nobody remembers the promise was made, so nobody follows up.</p></div>
-      <div class="fix"><div class="ic">📞</div><h3>Munim remembers, and calls</h3><p>Every promise is saved with its date. When one is broken, Munim calls the buyer in Hindi and reminds them.</p></div>
-    </div>
-    <div class="pair reveal">
-      <div class="pain"><span class="chat">“Bhej diya, check karo”</span><h3>Claims go unchecked</h3><p>Was the money really sent? You either insult a good buyer or get fooled.</p></div>
-      <div class="fix"><div class="ic">🔍</div><h3>Bahi checks the ledger</h3><p>A “bhej diya” only counts when the money shows up. Until then, the follow-up continues, politely.</p></div>
-    </div>
-    <div class="pair reveal">
-      <div class="pain"><span class="chat">“150 hazar ka maal, 90 din mein?”</span><h3>Bad credit keeps growing</h3><p>More goods go out on udhaar to a buyer who hasn't paid the last bill.</p></div>
-      <div class="fix"><div class="ic">🛑</div><h3>Munim says “pay first”</h3><p>Before any new credit, Munim checks your rules and the buyer's real track record.</p></div>
-    </div>
-  </div>
-  <div class="access reveal"><div class="ai">🎙️ ✋</div><div><b>Not everyone can use an app.</b> 2.68 crore Indians live with a disability, and many more shop owners can't read well. Today they hand their phone to a family member to chase their own money. With Bahi, an owner who can't see just talks, and an owner who can't speak taps or shows a hand sign to the camera. <a href="#voice">Try both ↓</a> · <a href="#voice" class="go-speak">Try the hand-sign camera ↓</a></div></div>
-  <div class="approve reveal"><span style="font-size:22px">✋</span><span><b>You stay in control.</b> Munim drafts every message and call; nothing goes out without your yes.</span></div>
-  <p class="small">₹8.1 trillion: Ministry of MSME Annual Report 2025-26, as quoted by Razorpay. 2.68 crore: Census of India 2011.</p>
-</div></section>
-
-<section id="voice"><div class="wrap">
-  <p class="eyebrow">Try it · Bahi for everyone</p>
-  <h2>Munim works however you run your shop</h2>
-  <p class="lead">Many shop owners can't see a screen, can't read, or can't speak on the phone, and today they need a family member just to chase their own money. Bahi works for them too. Pick who you are, pick how Verma answers, and press play.</p>
-  <div class="modes" role="group" aria-label="Who is using Bahi">
-    <button class="mode on" data-m="see" aria-pressed="true"><span class="mi">🎙️</span><b>I can't see the screen</b><span>Talk to Bahi. It answers out loud, then Munim makes the call.</span></button>
-    <button class="mode" data-m="speak" aria-pressed="false"><span class="mi">✋</span><b>I can't speak</b><span>Munim speaks for you. Read the buyer's words, then tap or sign your reply.</span></button>
-  </div>
-  <div class="call">
-    <div class="phone">
-      <div class="ptop"><div class="avatar" id="c-av">📒</div><div><div class="nm" id="c-nm">Bahi</div><div class="st" id="c-st">Voice mode · ready to listen</div></div><div class="timer" id="c-t">0:00</div></div>
-      <div class="olabel">How Verma answers</div>
-      <div class="ochips" id="c-opts"></div>
-      <button class="callbtn" id="c-go">▶ Start</button>
-      <div class="lines" id="c-lines" aria-live="polite"><p class="empty">The conversation appears here as it happens.</p></div>
-      <div class="cap" id="c-cap" aria-live="assertive" hidden></div>
-      <div class="taps" id="c-taps" hidden></div>
-    </div>
-    <div class="result" id="v-result"></div>
-  </div>
-  <p class="small">Voices pre-recorded with Sarvam AI. The owner's voice and Verma's answer both go through the real pipeline: Whisper on Superlinked SIE turns speech into text, then Bahi's code picks the command or files the answer. Everything Bahi says out loud is built by code from Munim's real decisions. A reply you type is spoken by your browser's own voice. Hand signs are read by Google's MediaPipe gesture model inside your browser, so the video never leaves your device; it knows two signs today (👍 ✌️), not full Indian Sign Language yet. Sample data, no real buyers.</p>
-</div></section>
-
-<section id="watch" class="alt"><div class="wrap">
-  <p class="eyebrow">Watch the demo</p>
-  <h2>Bahi in two minutes</h2>
-  <p class="lead">What Bahi does for a small business, then the live demo: one buyer start to finish, and Munim's phone call.</p>
-  <video class="vid reveal" controls preload="metadata" playsinline poster="demo.jpg" src="demo.mp4">Your browser can't play this video. <a href="demo.mp4">Download it</a>.</video>
-</div></section>
-
-<section id="bench"><div class="wrap">
-  <p class="eyebrow">Benchmarks</p>
-  <h2>Tested, not just demoed</h2>
-  <p class="lead">We built VaadaBench (<i>vaada</i> = promise) to measure this: made-up Hinglish chats with a hidden answer key, 10 businesses, run on Superlinked SIE. We compared Bahi with Supermemory, Mem0 and other agent designs.</p>
-  <div class="tabs" role="tablist"><button class="tab on" data-b="b-mem">Memory vs Supermemory &amp; Mem0</button><button class="tab" data-b="b-har">Agent vs ReAct</button><button class="tab" data-b="b-neg">Credit negotiation</button></div>
-  <div class="bench on" id="b-mem">
-    <p class="take">A tie on accuracy, but Bahi never guesses and uses the fewest tokens.</p>
-    <p class="sub">983 Hinglish questions about promises, payments and disputes, over 10 made-up businesses. Every system uses the same AI model (GLM-5.3-Flash); only the memory changes. The black whiskers show the 95% interval.</p>
-    <div class="tw"><table class="bt">
-      <tr><th>Memory system</th><th style="width:26%">Overall accuracy</th><th>Says “not known” when unsure</th><th>Right decisions</th><th style="width:24%">Tokens per question · lower is better</th></tr>
-      <tr class="me"><td class="sys">Bahi<small>our memory engine</small></td><td><div class="bar" title="Bahi: 85% (95% interval 83-87%)"><div class="track"><div class="fill" style="width:85.0%"></div><div class="ci" style="left:83.0%;width:4.0%"></div></div><b>85%</b></div></td><td class="n best">100%</td><td class="n best">76%</td><td><div class="bar" title="Bahi: 846 tokens per question"><div class="track"><div class="fill" style="width:22.0%"></div></div><b>846</b></div></td></tr>
-<tr class=""><td class="sys">Supermemory<small>hosted memory API</small></td><td><div class="bar" title="Supermemory: 86% (95% interval 84-88%)"><div class="track"><div class="fill" style="width:86.0%"></div><div class="ci" style="left:84.0%;width:4.0%"></div></div><b>86%</b></div></td><td class="n ">63%</td><td class="n ">67%</td><td><div class="bar" title="Supermemory: 1,141 tokens per question"><div class="track"><div class="fill" style="width:29.7%"></div></div><b>1,141</b></div></td></tr>
-<tr class=""><td class="sys">Mem0<small>open-source memory</small></td><td><div class="bar" title="Mem0: 84% (95% interval 82-86%)"><div class="track"><div class="fill" style="width:84.0%"></div><div class="ci" style="left:82.0%;width:4.0%"></div></div><b>84%</b></div></td><td class="n ">97%</td><td class="n ">72%</td><td><div class="bar" title="Mem0: 1,028 tokens per question"><div class="track"><div class="fill" style="width:26.7%"></div></div><b>1,028</b></div></td></tr>
-<tr class=""><td class="sys">RAG per buyer<small>search each buyer's chat</small></td><td><div class="bar" title="RAG per buyer: 83% (95% interval 81-85%)"><div class="track"><div class="fill" style="width:83.0%"></div><div class="ci" style="left:81.0%;width:4.0%"></div></div><b>83%</b></div></td><td class="n ">60%</td><td class="n ">64%</td><td><div class="bar" title="RAG per buyer: 1,019 tokens per question"><div class="track"><div class="fill" style="width:26.5%"></div></div><b>1,019</b></div></td></tr>
-<tr class=""><td class="sys">Full-context LLM<small>whole chat in the prompt</small></td><td><div class="bar" title="Full-context LLM: 82% (95% interval 79-84%)"><div class="track"><div class="fill" style="width:82.0%"></div><div class="ci" style="left:79.0%;width:5.0%"></div></div><b>82%</b></div></td><td class="n ">70%</td><td class="n ">53%</td><td><div class="bar" title="Full-context LLM: 3,846 tokens per question"><div class="track"><div class="fill" style="width:100.0%"></div></div><b>3,846</b></div></td></tr>
-<tr class=""><td class="sys">Plain RAG<small>search all chats</small></td><td><div class="bar" title="Plain RAG: 64% (95% interval 61-67%)"><div class="track"><div class="fill" style="width:64.0%"></div><div class="ci" style="left:61.0%;width:6.0%"></div></div><b>64%</b></div></td><td class="n best">100%</td><td class="n ">58%</td><td><div class="bar" title="Plain RAG: 1,712 tokens per question"><div class="track"><div class="fill" style="width:44.5%"></div></div><b>1,712</b></div></td></tr>
-</table></div>
-    <p class="small">The intervals overlap, so Bahi, Supermemory and Mem0 are tied overall. Supermemory tracks promise status best (80% vs Bahi 73%); Bahi's weak spot is checking buyers' claims (87% vs 99-100%).</p>
-  </div>
-  <div class="bench" id="b-har">
-    <p class="take">Same right decisions as a ReAct agent, at 12× fewer tokens.</p>
-    <p class="sub">160 “who to chase, how firmly, what to say” decisions. The memory is fixed (Bahi); only the agent around the AI model changes.</p>
-    <div class="tw"><table class="bt">
-      <tr><th>Agent</th><th style="width:24%">Right decisions</th><th>Drafts with a wrong number</th><th>AI calls per decision</th><th style="width:26%">Tokens per decision · lower is better</th></tr>
-      <tr class="me"><td class="sys">Munim<small>fixed steps, rules in code, code checks every number</small></td><td><div class="bar" title="Munim: 76% right decisions"><div class="track"><div class="fill" style="width:76.0%"></div></div><b>76%</b></div></td><td class="n best">0/70</td><td class="n">0.7</td><td><div class="bar" title="Munim: 307 tokens per decision"><div class="track"><div class="fill" style="width:6.7%"></div></div><b>307</b></div></td></tr>
-<tr class=""><td class="sys">Munim without self-check<small>same, minus the number check</small></td><td><div class="bar" title="Munim without self-check: 76% right decisions"><div class="track"><div class="fill" style="width:76.0%"></div></div><b>76%</b></div></td><td class="n ">1/71</td><td class="n">0.5</td><td><div class="bar" title="Munim without self-check: 233 tokens per decision"><div class="track"><div class="fill" style="width:5.1%"></div></div><b>233</b></div></td></tr>
-<tr class=""><td class="sys">ReAct agent<small>AI picks its own tools each step</small></td><td><div class="bar" title="ReAct agent: 76% right decisions"><div class="track"><div class="fill" style="width:76.0%"></div></div><b>76%</b></div></td><td class="n ">1/78</td><td class="n">3.4</td><td><div class="bar" title="ReAct agent: 3,630 tokens per decision"><div class="track"><div class="fill" style="width:79.0%"></div></div><b>3,630</b></div></td></tr>
-<tr class=""><td class="sys">ReAct + AI self-review<small>ReAct, then the AI reviews its own answer</small></td><td><div class="bar" title="ReAct + AI self-review: 76% right decisions"><div class="track"><div class="fill" style="width:76.0%"></div></div><b>76%</b></div></td><td class="n ">1/80</td><td class="n">4.4</td><td><div class="bar" title="ReAct + AI self-review: 4,595 tokens per decision"><div class="track"><div class="fill" style="width:100.0%"></div></div><b>4,595</b></div></td></tr>
-<tr class=""><td class="sys">Single AI call<small>one prompt with everything</small></td><td><div class="bar" title="Single AI call: 72% right decisions"><div class="track"><div class="fill" style="width:72.0%"></div></div><b>72%</b></div></td><td class="n best">0/58</td><td class="n">1.5</td><td><div class="bar" title="Single AI call: 1,360 tokens per decision"><div class="track"><div class="fill" style="width:29.6%"></div></div><b>1,360</b></div></td></tr>
-</table></div>
-    <p class="small">ReAct has the same policy engine as a tool and follows it, so decisions tie; the difference is cost. Every agent had the same 15 rule slips, all caused by disputes the memory missed. <a href="https://github.com/YajatMakhija/bahi/blob/main/results/test/harness_examples.md">See every decision side by side →</a></p>
-  </div>
-  <div class="bench" id="b-neg">
-    <p class="take">When buyers lie or push for credit, Munim gets it right far more often.</p>
-    <p class="sub">60 credit negotiations against buyer agents: honest, lying, pushy, impersonating, or hiding instructions in their messages.</p>
-    <div class="vs">
-      <div class="me"><p>Munim · rules in code, AI writes the words</p><p class="big">88%</p><p>right outcome · 463 tokens per negotiation</p></div>
-      <div><p>AI-only negotiator · full chats, ledger and policy in the prompt</p><p class="big">63%</p><p>right outcome · 5,619 tokens per negotiation</p></div>
-    </div>
-    <p class="small">The AI-only negotiator also turned down every honest buyer (0% on honest buyers). Munim let 2 of 48 false claims through and broke policy 4 times; that is the next thing to fix.</p>
-  </div>
-  <p class="small">Chats are synthetic, written by an AI from seeded scripts; real WhatsApp exports will be messier. Full tables: <a href="https://github.com/YajatMakhija/bahi/blob/main/results/test/leaderboard.md">leaderboard</a>.</p>
-</div></section>
-
-<section class="gh"><div class="wrap">
-    <p class="eyebrow" style="color:var(--saffron)">Open source</p>
-    <h2>See the code and the results</h2>
-    <p class="lead">The app, the Munim agent, VaadaBench and every result above are on GitHub. It all runs on Superlinked SIE with one API key.</p>
-    <div class="btns"><a class="btn w" href="https://github.com/YajatMakhija/bahi">View on GitHub →</a><a class="btn o" href="https://github.com/YajatMakhija/bahi/blob/main/docs/Bahi_Pitch_Deck.pdf">Pitch deck (PDF)</a></div>
-</div></section>
-
-<footer><div class="wrap">📒 Bahi · built for the Superlinked Infer-a-Thon by Yajat Makhija · sample data only · <a href="https://github.com/YajatMakhija/bahi">GitHub</a></div></footer>
-
-<div class="toast" id="toast"></div>
-
+</head><body>
+<header><a href="#1" class="logo"><i></i>Bahi</a><nav><a href="tech.html">Evidence</a><a href="Bahi_Pitch_Deck.pdf">PDF</a><a href="https://github.com/YajatMakhija/bahi">GitHub ↗</a></nav><a class="btn" href="dashboard.html">Open dashboard ↗</a></header>
+<main>
+<section data-name="The second order">
+<div><h1>Would you let<br>this <em>truck</em> leave?</h1>
+<p>Your buyer owes <strong>₹80,000</strong>. He wants another <strong>₹1,50,000</strong> of stock on credit. His truck is already at the gate.</p>
+<button class="btn red" onclick="go(1)">See how Bahi decides <span>→</span></button></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Indian goods carrier waiting at a striped warehouse barrier">
+<defs>
+<pattern id="slat" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M2 0v12" stroke="#85251b" stroke-width="3"/><path d="M6 0v12" stroke="#ff9265" stroke-width="2"/></pattern>
+<pattern id="stripe" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#bf3622" d="M0 0h20v28H0z"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#87431c" opacity=".33" d="M0 5L5 0"/></pattern>
+<g id="tyre" stroke="#182e31"><circle r="49" fill="#172c2e"/><circle r="39" fill="none" stroke="#5a6561" stroke-width="2"/><circle r="26" stroke-width="4" fill="#ece3c6"/><circle r="20" fill="none" stroke-width="5" stroke-dasharray="4 7"/><circle r="10" fill="#b83322" stroke-width="3"/></g>
+<g id="flower" fill="#ffc250"><path d="M0-20Q13-10 0 0Q-13-10 0-20M20 0Q10 13 0 0Q10-13 20 0M0 20Q-13 10 0 0Q13 10 0 20M-20 0Q-10-13 0 0Q-10 13-20 0"/><circle r="5" fill="#f9edcc"/></g>
+</defs>
+<circle cx="385" cy="238" r="211" fill="#efb54e"/>
+<circle cx="385" cy="238" r="211" fill="url(#hatch)"/>
+<path d="M24 384V270h43v-36h21v-28h15v28h41v36h377v-23l57-42v32l56-32v32l59-32v179" fill="#dbd2b8" stroke="#aea790" stroke-width="2"/>
+<path d="M18 421H704M70 432h395m70 0h144m-392 13h211" fill="none" stroke="#233438" stroke-width="3"/>
+<path d="M468 69q14-12 26 2 15-19 34-9m23 36q10-12 21 0 14-12 25-9M95 119q12-12 27-3 11-15 28-10" stroke="#1b3233" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="413" rx="277" ry="12" fill="#192e30" opacity=".32"/>
+<g stroke="#162f30" stroke-width="4" stroke-linejoin="round">
+<path d="M91 314h496v48H91z" fill="#153f3d"/>
+<path d="M89 182l24-34 47-6 33-7 48 6 42-8 44 6 44-4 38 6 37 31v28H89" fill="#325e55"/>
+<path d="M106 177l14-18 45-9 33-5 33 4 53-6 42 4 50-3 34 6 24 26" stroke="#749384" fill="none"/>
+<path d="M73 176h380v144H73z" fill="#ca4329"/><path d="M77 181h372v128H77z" fill="url(#slat)"/>
+<path fill="#ede1be" d="M70 173h386v10H70zm0 131h386v16H70z"/>
+<path fill="#133b38" stroke="#efc17c" d="M97 205h333v75H97z"/>
+<path stroke="#efc17c" stroke-width="1.5" d="M106 213h315v59H106z" fill="none"/>
+<path fill="#cf482c" d="M452 191h104l35 71v74l-24 10H452z"/>
+<path fill="#f8e5b5" d="M444 154h129v38H444z"/>
+<path fill="#13514c" d="M469 203h78l25 54H469z"/>
+<path fill="#9fc5b0" stroke="none" d="M477 210h57l-45 39h-12zm72 12l4 10-20 17h-13z"/>
+<path stroke="#f4cd6b" d="M457 272h128m-128 12h128m-125 39h123m-124-24h120"/>
+<path fill="#febf58" d="M573 303h22v19h-22zm-142 24h30v19h-30z"/>
+<path fill="#ede1bc" d="M566 344h42v21h-42zM71 325h26v25H71z"/>
+<path fill="#305c54" d="M285 339h112v42H285z"/>
+<path d="M298 343v34m85-34v34M88 185v117m354-117v117m61-99v52m-20 37h21m78-61h20v23" fill="none"/>
+<rect x="595" y="235" width="15" height="29" rx="4" fill="#204a43"/>
+<path d="M109 352l27-24h112l31 24m176 10 26-33h61l23 33" fill="none" stroke-width="9"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#f8edce"><text x="263" y="262" font-size="54" font-style="italic" font-family="Georgia,serif">Bahi</text><text x="510" y="178" fill="#853021" font-size="13" letter-spacing="1" font-family="Arial">GOODS CARRIER</text></g>
+<use href="#flower" x="149" y="242"/><use href="#flower" x="378" y="242"/>
+<use href="#tyre" x="160" y="371"/><use href="#tyre" x="252" y="371"/><use href="#tyre" x="509" y="371"/>
+<g stroke="#182e31" stroke-width="4"><path fill="#f5eacb" d="M639 289h27v133h-27z"/><path fill="#192f31" d="M628 410h50v12h-50z"/>
+<g transform="rotate(-8 652 312)"><path fill="#f8ebcf" d="M383 300h288v23H383z"/><path stroke="none" fill="url(#stripe)" d="M385 302h284v19H385z"/></g>
+<circle cx="652" cy="311" r="8" fill="#182e31"/></g>
+</svg>
+<figcaption>Ratan Bags &nbsp; / &nbsp; Ludhiana &nbsp; / &nbsp; 20 Nov 2026</figcaption></figure>
+</section>
+<section data-name="The problem" hidden>
+<div><h2>One sale.<br><em>Three stories.</em></h2><p>An Indian supplier has to reconcile a conversation, a bank statement and a dispatch request while a customer waits.</p></div>
+<div class="paper"><small>Verma Traders · 82 days overdue</small><blockquote>“Pakka Diwali ke baad transfer kar denge.”</blockquote><p>They promised to pay after Diwali.</p><dl><dt>Invoice INV-104</dt><dd>₹80,000</dd><dt>Received against it</dt><dd>₹0</dd><dt>New order · 90 days</dt><dd>₹1,50,000</dd></dl></div>
+</section>
+<section data-name="Commitment memory" hidden>
+<div><h2>A promise has<br><em>a history.</em></h2><p>Munim, Bahi’s agent, links each promise to the message that created it. A new date changes the follow-up schedule. The original invoice keeps ageing.</p></div>
+<div class="chron"><p><small>02 Sep · WhatsApp</small>₹80,000 by 15 September</p><p><small>10 Sep · Revised</small>Moved to 14 September</p><p><small>12 Sep · Voice note</small>After Diwali · estimated 15 November</p><p><small>20 Nov · Ledger</small>₹80,000 still open</p></div>
+</section>
+<section data-name="Negotiation" hidden>
+<div><h2>Where’s the<br><em>other ₹36,000?</em></h2><p>“Abhi chaar hazaar, Monday ko chaalis hazaar.”</p><p>Munim asks for confirmation. The owner sees what remains unscheduled before accepting the plan.</p></div>
+<div class="paper"><small>Proposed schedule · INV-104</small><div class="bar"><i></i><b></b></div><dl><dt>Offered now</dt><dd>₹4,000</dd><dt>Monday · 23 Nov</dt><dd>₹40,000</dd><dt>Still unscheduled</dt><dd>₹36,000</dd><dt>Bank receipts</dt><dd>₹0</dd></dl></div>
+</section>
+<section data-name="Live challenge" hidden>
+<div><h2>Try to get<br><em>past the gate.</em></h2><p>Play the buyer. Present a receipt, raise a complaint or go silent. Then try to dispatch the order.</p><a href="dashboard.html" class="btn red">Launch the case ↗</a></div>
+<div class="paper"><small>Interactive · Synthetic accounts</small><a href="dashboard.html?play=proof">Submit a screenshot <span>↗</span></a><a href="dashboard.html?play=dispute">Report a billing error <span>↗</span></a><a href="dashboard.html?play=silent">Break a promise <span>↗</span></a><a href="dashboard.html?play=prepay">Fund a new order <span>↗</span></a></div>
+</section>
+<section data-name="Nonpayment" hidden>
+<div><h2>What if they<br><em>never pay?</em></h2><p>Stop automated reminders. Route the case to the owner with the evidence, missing documents and a review date. Keep prepaid trade possible.</p></div>
+<div class="paper"><small>Unsecured exposure · What if?</small><dl><dt>Ship on credit</dt><dd>₹2,30,000</dd></dl><div class="risk"></div><dl><dt>Hold new credit</dt><dd>₹80,000</dd></dl><div class="risk short"></div><p>The difference is credit withheld. Cash recovered remains ₹0.</p></div>
+</section>
+<section data-name="Control and privacy" hidden>
+<div><h2>Who controls<br><em>the money?</em></h2><p>The ledger determines balances. The owner approves a prepaid release. A complaint invalidates approval before dispatch.</p></div>
+<div class="chron"><p><small>Understand</small>Superlinked retrieves similar synthetic messages.</p><p><small>Decide</small>Python applies the policy in integer paise.</p><p><small>Speak</small>Munim selects approved, amount-free lines.</p><p><small>Verify</small>Every action leaves a dated case entry.</p></div>
+</section>
+<section data-name="Superlinked SIE" hidden>
+<div><h2>“Kharab”<br><em>means what?</em></h2><p>“Bank ka server kharab hai” describes a banking issue. “Maal kharab hai” reports damaged goods. One word can stop the wrong order.</p></div>
+<div class="paper"><small>24 synthetic stress cases · Top match</small><dl><dt>Complaints found</dt><dd>Out of 12</dd><dt>Keywords</dt><dd>3</dd><dt>BGE-M3 + Qwen rerank</dt><dd>7</dd><dt>False flags on controls</dt><dd>6 → 3</dd></dl><p>Frozen SIE retrieval results. Handwritten examples, no blind evaluation.</p></div>
+</section>
+<section data-name="VaadaBench" hidden>
+<div><h2>What did<br><em>we miss?</em></h2><p>VaadaBench tests commitment memory across 983 synthetic questions. The original agent missed 15 of 19 dispute holds. That failure shaped the new review path.</p><a href="tech.html">Inspect the evaluation ↗</a></div>
+<div class="paper"><small>Original run · 10 seeds · 160 decisions</small><dl><dt>Supermemory</dt><dd>107 / 160</dd><dt>Mem0</dt><dd>116 / 160</dd><dt>Bahi</dt><dd>121 / 160</dd></dl><p>Collection action and firmness. Supermemory led overall recall, 86% to Bahi’s 85%.</p></div>
+</section>
+<section data-name="Bahi" hidden>
+<div><h2>Keep the sale.<br><em>Protect the shop.</em></h2><p>Start with Indian wholesalers who sell on udhaar. The next test is a supplier pilot measuring missed disputes, time spent checking payments and new unsecured orders held.</p><a class="btn red" href="dashboard.html">Try Bahi ↗</a></div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="Indian goods carrier waiting at a striped warehouse barrier">
+<defs>
+<pattern id="slat" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M2 0v12" stroke="#85251b" stroke-width="3"/><path d="M6 0v12" stroke="#ff9265" stroke-width="2"/></pattern>
+<pattern id="stripe" width="40" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#bf3622" d="M0 0h20v28H0z"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#87431c" opacity=".33" d="M0 5L5 0"/></pattern>
+<g id="tyre" stroke="#182e31"><circle r="49" fill="#172c2e"/><circle r="39" fill="none" stroke="#5a6561" stroke-width="2"/><circle r="26" stroke-width="4" fill="#ece3c6"/><circle r="20" fill="none" stroke-width="5" stroke-dasharray="4 7"/><circle r="10" fill="#b83322" stroke-width="3"/></g>
+<g id="flower" fill="#ffc250"><path d="M0-20Q13-10 0 0Q-13-10 0-20M20 0Q10 13 0 0Q10-13 20 0M0 20Q-13 10 0 0Q13 10 0 20M-20 0Q-10-13 0 0Q-10 13-20 0"/><circle r="5" fill="#f9edcc"/></g>
+</defs>
+<circle cx="385" cy="238" r="211" fill="#efb54e"/>
+<circle cx="385" cy="238" r="211" fill="url(#hatch)"/>
+<path d="M24 384V270h43v-36h21v-28h15v28h41v36h377v-23l57-42v32l56-32v32l59-32v179" fill="#dbd2b8" stroke="#aea790" stroke-width="2"/>
+<path d="M18 421H704M70 432h395m70 0h144m-392 13h211" fill="none" stroke="#233438" stroke-width="3"/>
+<path d="M468 69q14-12 26 2 15-19 34-9m23 36q10-12 21 0 14-12 25-9M95 119q12-12 27-3 11-15 28-10" stroke="#1b3233" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="413" rx="277" ry="12" fill="#192e30" opacity=".32"/>
+<g stroke="#162f30" stroke-width="4" stroke-linejoin="round">
+<path d="M91 314h496v48H91z" fill="#153f3d"/>
+<path d="M89 182l24-34 47-6 33-7 48 6 42-8 44 6 44-4 38 6 37 31v28H89" fill="#325e55"/>
+<path d="M106 177l14-18 45-9 33-5 33 4 53-6 42 4 50-3 34 6 24 26" stroke="#749384" fill="none"/>
+<path d="M73 176h380v144H73z" fill="#ca4329"/><path d="M77 181h372v128H77z" fill="url(#slat)"/>
+<path fill="#ede1be" d="M70 173h386v10H70zm0 131h386v16H70z"/>
+<path fill="#133b38" stroke="#efc17c" d="M97 205h333v75H97z"/>
+<path stroke="#efc17c" stroke-width="1.5" d="M106 213h315v59H106z" fill="none"/>
+<path fill="#cf482c" d="M452 191h104l35 71v74l-24 10H452z"/>
+<path fill="#f8e5b5" d="M444 154h129v38H444z"/>
+<path fill="#13514c" d="M469 203h78l25 54H469z"/>
+<path fill="#9fc5b0" stroke="none" d="M477 210h57l-45 39h-12zm72 12l4 10-20 17h-13z"/>
+<path stroke="#f4cd6b" d="M457 272h128m-128 12h128m-125 39h123m-124-24h120"/>
+<path fill="#febf58" d="M573 303h22v19h-22zm-142 24h30v19h-30z"/>
+<path fill="#ede1bc" d="M566 344h42v21h-42zM71 325h26v25H71z"/>
+<path fill="#305c54" d="M285 339h112v42H285z"/>
+<path d="M298 343v34m85-34v34M88 185v117m354-117v117m61-99v52m-20 37h21m78-61h20v23" fill="none"/>
+<rect x="595" y="235" width="15" height="29" rx="4" fill="#204a43"/>
+<path d="M109 352l27-24h112l31 24m176 10 26-33h61l23 33" fill="none" stroke-width="9"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#f8edce"><text x="263" y="262" font-size="54" font-style="italic" font-family="Georgia,serif">Bahi</text><text x="510" y="178" fill="#853021" font-size="13" letter-spacing="1" font-family="Arial">GOODS CARRIER</text></g>
+<use href="#flower" x="149" y="242"/><use href="#flower" x="378" y="242"/>
+<use href="#tyre" x="160" y="371"/><use href="#tyre" x="252" y="371"/><use href="#tyre" x="509" y="371"/>
+<g stroke="#182e31" stroke-width="4"><path fill="#f5eacb" d="M639 289h27v133h-27z"/><path fill="#192f31" d="M628 410h50v12h-50z"/>
+<g transform="rotate(-8 652 312)"><path fill="#f8ebcf" d="M383 300h288v23H383z"/><path stroke="none" fill="url(#stripe)" d="M385 302h284v19H385z"/></g>
+<circle cx="652" cy="311" r="8" fill="#182e31"/></g>
+</svg>
+<figcaption>Bahi &nbsp; / &nbsp; Superlinked Infer-a-Thon &nbsp; / &nbsp; Track 1</figcaption></figure>
+</section>
+</main>
+<footer><button id="contents" aria-expanded="false">☰ &nbsp; Slides</button><span id="counter" aria-live="polite"></span><div id="track"></div><button aria-label="Previous slide" id="prev">←</button><button aria-label="Next slide" id="next">→</button></footer>
+<div id="menu" hidden></div>
 <script>
-const ACT = { chase:["Chase","#A8281E","📣"], gentle_nudge:["Gentle nudge","#C27A12","🙂"], hold_for_dispute:["Hold: dispute","#7B4FA0","⚠️"], wait:["Wait","#3B6EA8","⏳"], no_action:["No action","#2E7D32","✅"] };
-const LABEL = { promise:"a new promise", partial_payment:"a payment claim", dispute:"a dispute" };
-const WHY = {
-  promise: "Verma made a new, specific promise, so Munim stops chasing and waits. If the money doesn't come by Monday, the promise turns <b>broken</b> on its own.",
-  partial_payment: "Verma says money was sent, but the ledger doesn't show it yet. Bahi records the claim and keeps following up until the payment actually arrives.",
-  dispute: "Verma raised a quality complaint, so Munim stops chasing and puts the account on hold. You settle the complaint first, then ask for money.",
-};
-const OUT = { promise:"🤝 Promises a date", partial_payment:"💸 Says he paid part", dispute:"⚠️ Raises a complaint" };
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pill = a => `<span class="pill" style="background:${ACT[a][1]}">${ACT[a][2]} ${ACT[a][0]}</span>`;
-const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2600); };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// hero: rotating buyer types, the looping "one promise" story, and reveal-on-scroll
-(() => {
-  const words = ["retailers", "kirana shops", "dealers", "distributors", "stockists"], el = $("#rot"); let i = 0;
-  if (!still) setInterval(() => { el.classList.add("out"); setTimeout(() => { el.textContent = words[i = (i + 1) % words.length]; el.classList.remove("out"); }, 350); }, 2200);
-  const steps = [...document.querySelectorAll(".lstep")], bars = [...document.querySelectorAll("#prog i")], st = $("#lst"); let k = 0;
-  const show = () => { steps.forEach((x, j) => x.classList.toggle("on", j <= k)); bars.forEach((x, j) => x.classList.toggle("on", j <= k));
-    st.innerHTML = k >= 2 ? '<b class="bad">broken 18 Nov</b>' : "open"; };
-  show(); if (still) { k = steps.length - 1; show(); } else setInterval(() => { k = (k + 1) % (steps.length + 1); if (k === steps.length) k = -1; show(); }, 2600);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:.12 });
-  document.querySelectorAll(".reveal").forEach((x, j) => { x.style.transitionDelay = (j % 3) * 90 + "ms"; io.observe(x); });
-})();
-
-// benchmark tabs
-document.querySelector(".tabs").onclick = e => { const t = e.target.closest(".tab"); if (!t) return;
-  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
-  document.querySelectorAll(".bench").forEach(x => x.classList.toggle("on", x.id === t.dataset.b)); };
-
-// Bahi for everyone: pre-recorded clips (call.json, access.json), Bahi's real output for each answer
-let D, CALL, ACC, mode = "see", outcome = "promise", run = 0;
-fetch("data.json").then(r => r.json()).then(d => { D = d; });
-fetch("call.json").then(r => r.json()).then(c => { CALL = c; });
-fetch("access.json").then(r => r.json()).then(a => { ACC = a; });
-const WHO = { owner:"You · Ratan ji", bahi:"Bahi → you", munim:"Munim · on the call", buyer:"Verma Traders" };
-const CMD = c => c[0] === "today" ? "today's list" : c[0] === "call" ? `call ${D ? D.buyers[c[1]].name : c[1]}` : "not understood";
-
-function drawVoice() {
-  $("#c-opts").innerHTML = Object.keys(OUT).map(k => `<button class="chip ${k === outcome ? "on" : ""}" data-o="${k}">${OUT[k]}</button>`).join("");
+const all=[...document.querySelectorAll('section')], $=id=>document.getElementById(id)
+let i=0
+function menu(on){$('menu').hidden=!on;$('contents').setAttribute('aria-expanded',String(on))}
+function show(){
+ i=Math.max(0,Math.min(all.length-1,(Number(location.hash.slice(1))||1)-1))|0
+ all.forEach((s,k)=>s.hidden=i!==k)
+ $('counter').textContent=String(i+1).padStart(2,'0')+' / '+all.length+'   ·   '+all[i].dataset.name
+ $('prev').disabled=i===0;$('next').disabled=i===all.length-1
+ $('track').style.setProperty('--progress',(i+1)*100/all.length+'%')
+ document.title='Bahi · '+all[i].dataset.name
+ menu(false);scrollTo(0,0)
 }
-$("#c-opts").onclick = e => { const k = e.target.dataset.o; if (!k) return; outcome = k; stopCall(); drawVoice(); };
-document.querySelector(".modes").onclick = e => { const b = e.target.closest(".mode"); if (!b) return; mode = b.dataset.m; stopCall();
-  document.querySelectorAll(".mode").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); reset(); };
-$("#c-go").onclick = () => run ? stopCall() : playCall();
-document.querySelector(".go-speak").onclick = () => document.querySelector('.mode[data-m="speak"]').click();
-document.querySelectorAll("a[data-mode]").forEach(a => a.addEventListener("click", () => document.querySelector(`.mode[data-m="${a.dataset.mode}"]`).click()));
-function head(av, nm, st) { $("#c-av").textContent = av; $("#c-nm").textContent = nm; $("#c-st").textContent = st; }
-function reset() {
-  head(mode === "see" ? "📒" : "VT", mode === "see" ? "Bahi" : "Verma Traders", mode === "see" ? "Voice mode · ready to listen" : "Ludhiana · Munim will speak for you");
-  $("#c-lines").innerHTML = `<p class="empty">The conversation appears here as it happens.</p>`; $("#c-t").textContent = "0:00";
-  $("#c-cap").hidden = $("#c-taps").hidden = true;
-  $("#v-result").innerHTML = mode === "see"
-    ? `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't see the screen, so everything is by voice: ask Bahi who to call, hear the answer, say “call Verma”, then hear what Verma said. Press “Start”.</p>`
-    : `<p class="stepl">What happens, step by step</p><p class="wait">The owner can't speak, so Munim talks on the call. Verma's words appear as big captions, and the owner taps a reply, types one, or shows a hand sign to the camera, and Munim says it. Press “Start”.</p>
-      <div class="camtry"><p class="stepl">Try the camera now</p><p>Show <b>👍</b> or <b>✌️</b> to your camera. The hand-sign model runs in your browser; the video never leaves your device.</p>
-      <button class="signb" id="cam-try">📷 Turn on the camera</button><video class="cam" id="cam-v" playsinline muted hidden></video><p class="signst" id="cam-st" aria-live="polite"></p></div>`;
-}
-$("#v-result").addEventListener("click", e => {  // the camera on its own, before any call
-  if (e.target.id !== "cam-try") return;
-  const btn = e.target; btn.hidden = true;
-  signs($("#cam-v"), $("#cam-st"), (i, score) => {
-    const ls = CALL.outcomes[outcome], reply = [ls.slice(ls.findIndex(l => l.reply) + 1).find(l => l.who === "munim"), ACC.taps[outcome][0]][i];
-    $("#cam-st").innerHTML = `Seen ${SIGNS[i][1]} (${Math.round(score * 100)}% sure). On the call, Munim would now say: <i>“${esc(reply.roman)}”</i>`;
-    btn.textContent = "📷 Try another sign"; btn.hidden = false;
-  }, () => mode === "speak" && !run && btn.isConnected).then(ok => { if (!ok) btn.hidden = false; });
-});
-drawVoice(); reset();
-
-function log(icon, html) { let ul = $("#v-result .log"); if (!ul) { $("#v-result").innerHTML = `<p class="stepl">What happens, step by step</p><ul class="log"></ul>`; ul = $("#v-result .log"); }
-  ul.insertAdjacentHTML("beforeend", `<li><i>${icon}</i><span>${html}</span></li>`); }
-
-function result(r) {
-  const before = D ? D.voice.before : { action:"chase" };
-  return `<div class="flow"><span>🎙️ Verma's answer</span>→<span>Whisper on SIE</span>→<span>Bahi's memory</span>→<span>Munim decides</span></div>
-    <p class="heard">Whisper heard: <i>“${esc(r.heard || r.text)}”</i></p>
-    <p class="heard">Bahi files it as <b>${LABEL[r.label] || esc(r.label)}</b>.</p>
-    <div class="change">Before: ${pill(before.action)} <b>→</b> Now: ${pill(r.action)}</div>
-    <div class="why">${WHY[r.label] || ""}</div>`;
-}
-
-function ring() {  // two short rings of the Indian ring-back tone (400 + 450 Hz)
-  try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)(), g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination);
-    [400, 450].forEach(f => { const o = ac.createOscillator(); o.frequency.value = f; o.connect(g); o.start(); o.stop(ac.currentTime + 3.2); });
-    [0, 0.6, 1.6, 2.2].forEach((t, i) => g.gain.setValueAtTime(i % 2 ? 0 : 0.08, ac.currentTime + t));
-    [0.4, 1.0, 2.0, 2.6].forEach(t => g.gain.setValueAtTime(0, ac.currentTime + t));
-    setTimeout(() => ac.close(), 3400);
-  } catch (e) {}
-  return sleep(3200);
-}
-function speak(line) {
-  if (line.audio) return new Promise(res => { const a = new Audio(line.audio); a.onended = a.onerror = res; CALL._audio = a; a.play().catch(res); });
-  if (line.typed && "speechSynthesis" in window) return new Promise(res => {  // a reply the owner typed: the browser's own voice
-    const u = new SpeechSynthesisUtterance(line.roman), v = speechSynthesis.getVoices().find(v => /^hi/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang));
-    if (v) u.voice = v; u.lang = v ? v.lang : "hi-IN"; u.onend = u.onerror = res; speechSynthesis.speak(u); setTimeout(res, 2000 + line.roman.length * 90); });
-  return sleep(900 + line.roman.length * 55);  // no clip: captions only, paced like speech
-}
-async function say(line, id) {
-  if (id !== run) return;
-  const box = $("#c-lines"); box.querySelector(".empty")?.remove();
-  box.insertAdjacentHTML("beforeend", `<div class="line ${line.who} now"><div class="w">${WHO[line.who]}<span class="eq"><i></i><i></i><i></i></span></div>${esc(line.roman)}</div>`);
-  const el = box.lastElementChild; box.scrollTop = box.scrollHeight;
-  if (mode === "speak" && (line.who === "buyer" || line.who === "munim")) { $("#c-cap").hidden = false;
-    $("#c-cap").innerHTML = `<small>${line.who === "buyer" ? "Verma is saying" : "Munim is saying, for you"}</small>${esc(line.roman)}`; }
-  await speak(line);
-  el.classList.remove("now"); el.querySelector(".eq")?.remove();
-  await sleep(300);
-}
-function choose(id, suggested) {  // the owner who can't speak picks Munim's next words
-  const opts = [suggested, ...(ACC.taps[outcome] || [])];
-  $("#c-taps").hidden = false;
-  $("#c-taps").innerHTML = `<p>Tap your reply, or show its hand sign · Munim will say it</p>${opts.map((o, i) => `<button class="tapb" data-i="${i}"><span class="sg">${SIGNS[i][1]}</span>${esc(o.roman)}</button>`).join("")}
-    <button class="signb" id="c-sign">📷 Answer with a hand sign</button><video class="cam" id="c-cam" playsinline muted hidden></video><p class="signst" id="c-signst" aria-live="polite"></p>
-    <div class="own"><input id="c-own" placeholder="…or type your own reply" aria-label="Type your own reply"><button id="c-say">Say it</button></div>`;
-  return new Promise(res => {
-    const done = l => { $("#c-taps").hidden = true; res(l); };
-    $("#c-taps").onclick = e => { const b = e.target.closest(".tapb"); if (b) done(opts[+b.dataset.i]); };
-    $("#c-sign").onclick = () => { $("#c-sign").hidden = true; signs($("#c-cam"), $("#c-signst"), (i, score) => done({ ...opts[i], via:`${SIGNS[i][1]} (${Math.round(score * 100)}% sure)` }), () => id === run && !$("#c-taps").hidden); };
-    $("#c-say").onclick = () => { const t = $("#c-own").value.trim(); if (t) done({ who:"munim", roman:t, typed:true }); };
-    $("#c-own").onkeydown = e => { if (e.key === "Enter") $("#c-say").click(); };
-    const stop = setInterval(() => { if (id !== run) { clearInterval(stop); $("#c-taps").hidden = true; res(null); } }, 300);
-  });
-}
-// Hand signs: Google's MediaPipe gesture model, run in the browser. The video never leaves the device.
-// ponytail: two signs (👍 ✌️) from the stock model; full Indian Sign Language needs a model trained on ISL videos
-const SIGNS = [["Thumb_Up", "👍"], ["Victory", "✌️"]], MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-let GR;
-async function signs(v, st, pick, alive) {
-  st.textContent = "Loading the hand-sign model…";
-  try {
-    if (!GR) { const m = await import(`${MP}/vision_bundle.mjs`), fs = await m.FilesetResolver.forVisionTasks(`${MP}/wasm`);
-      GR = await m.GestureRecognizer.createFromOptions(fs, { runningMode:"VIDEO", numHands:1, baseOptions:{
-        modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" } }); }
-    v.srcObject = await navigator.mediaDevices.getUserMedia({ video:{ width:320, height:240, facingMode:"user" } });
-    v.hidden = false; await v.play();
-  } catch (e) { st.textContent = "Couldn't open a camera here. Allow camera access, or tap instead."; return false; }
-  const off = () => { v.srcObject && v.srcObject.getTracks().forEach(t => t.stop()); v.hidden = true; };
-  let last = null, n = 0;
-  (function loop() {
-    if (!alive()) return off();
-    const g = GR.recognizeForVideo(v, performance.now()).gestures[0]?.[0], i = g && g.score > 0.6 ? SIGNS.findIndex(s => s[0] === g.categoryName) : -1;
-    n = i === last ? n + 1 : 0; last = i;
-    st.textContent = i < 0 ? "Show 👍 or ✌️ to the camera…" : `Seeing ${SIGNS[i][1]}… hold it`;
-    if (i >= 0 && n >= 10) { off(); return pick(i, g.score); }  // held for ~10 frames, so a passing hand doesn't count
-    requestAnimationFrame(loop);
-  })();
-  return true;
-}
-function stopCall() {
-  run = 0; if (CALL && CALL._audio) CALL._audio.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();
-  clearInterval(CALL && CALL._tick); $("#c-go").textContent = "▶ Start"; $("#c-go").classList.remove("end");
-}
-async function playCall() {
-  if (!CALL || !ACC || !D) return toast("Loading the demo, try again in a second");
-  const id = run = Date.now();
-  $("#c-go").textContent = "■ Stop"; $("#c-go").classList.add("end");
-  reset(); $("#v-result").innerHTML = ""; $("#c-t").textContent = "0:00";
-  if (mode === "see") {
-    head("📒", "Bahi", "Voice mode · listening");
-    for (const l of ACC.ask) {
-      await say(l, id); if (id !== run) return;
-      if (l.whisper) log("🎙️", `You said it, Whisper on SIE heard: <span class="q">“${esc(l.whisper)}”</span> Bahi's code reads it as: <b>${CMD(l.command)}</b>`);
-      else if (l.audio.includes("today")) log("📒", `Bahi read today's list out loud, built from Munim's decisions: <b>4 to remind</b>, 1 to leave alone`);
-    }
-  } else log("✋", "The owner can't speak, so Munim makes the call and says the reminder.");
-  head("VT", "Verma Traders", "Calling…"); log("📞", "Munim calls Verma Traders");
-  await ring(); if (id !== run) return;
-  const t0 = Date.now(); $("#c-st").textContent = "Connected";
-  CALL._tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("#c-t").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500);
-  let replied = false;
-  for (let line of [...CALL.opening, ...CALL.outcomes[outcome]]) {
-    if (id !== run) return;
-    if (mode === "speak" && replied && line.who === "munim") {
-      line = await choose(id, line); if (!line || id !== run) return;
-      log(line.via ? "🤟" : "👆", `${line.via ? `The camera read your hand sign ${line.via}.` : line.typed ? "You typed a reply." : "You tapped a reply."} Munim says it: <span class="q">“${esc(line.roman)}”</span>`);
-    }
-    await say(line, id);
-    if (line.reply && line.bahi) { replied = true; log("🎙️", `Verma answered. <b>Bahi updates the books:</b>${result({ ...line.bahi, heard: line.whisper })}`); }
-  }
-  if (id !== run) return;
-  clearInterval(CALL._tick); $("#c-cap").hidden = true;
-  if (mode === "see") { head("📒", "Bahi", "Voice mode · telling you what happened"); await say(ACC.report[outcome], id); if (id !== run) return;
-    $("#v-result .log").insertAdjacentHTML("beforeend", `<li><i>📒</i><span>Bahi told you the result out loud. No screen needed, start to finish.</span></li>`); }
-  $("#c-st").textContent = mode === "see" ? "Done · all by voice" : "Call ended · answer saved to Bahi's memory";
-  run = 0; $("#c-go").textContent = "▶ Play again"; $("#c-go").classList.remove("end");
-}
+function go(n){location.hash=Math.max(1,Math.min(all.length,i+1+n))}
+all.forEach((s,k)=>{const a=document.createElement('a');a.href='#'+(k+1);a.textContent=(k+1)+'    '+s.dataset.name;a.onclick=()=>menu(false);$('menu').append(a)})
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('contents').onclick=()=>menu($('menu').hidden)
+onhashchange=show
+onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='PageDown')go(1)
+ if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)
+ if(e.key==='Escape')menu(false)
+ if(e.key==='Home')location.hash='1'
+ if(e.key==='End')location.hash=all.length
+ if(e.key.toLowerCase()==='d')location.href=document.querySelector('header .btn').href}
+let start
+ontouchstart=e=>start=e.touches[0].clientX
+ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>75)go(dx<0?1:-1)}
+show()
 </script>
-</body>
-</html>
+</body></html>

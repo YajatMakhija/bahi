@@ -2,7 +2,20 @@
 name = "bahi"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["sie-sdk", "openai", "numpy", "streamlit", "plotly", "matplotlib", "mcp"]
+dependencies = [
+    "sie-sdk",
+    "openai",
+    "numpy",
+    "streamlit",
+    "plotly",
+    "matplotlib",
+    "mcp",
+    "fastapi>=0.167.0",
+    "uvicorn>=0.55.0",
+    "python-multipart>=0.0.34",
+    "segno>=1.6.6",
+    "sarvamai>=0.1.50",
+]
 
 [project.optional-dependencies]
 baselines = [

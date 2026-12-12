@@ -25,7 +25,10 @@ SEEDS = {
     "excuse": ["abhi haath tight hai bhai", "customer ne paisa roka hua hai", "bank mein problem chal rahi hai", "sales kam chal rahi hai is mahine"],
     "payment_claim": ["kal hi NEFT kar diya tha", "paise bhej diye check karo", "payment done, screenshot bhejta hoon", "maine transfer kar diya hai"],
     "partial_payment": ["abhi 20 hazar bheje hain, baaki baad mein", "aadha payment kar diya aaj", "part payment 50k bhej diya", "abhi itna hi ho paya, 30k daale"],
-    "dispute": ["maal kharab nikla, wapas le jao", "quality ghatiya thi, replace karo tab payment", "aadhe piece toote hue aaye", "rate galat lagaya hai bill mein"],
+    "dispute": ["maal kharab nikla, wapas le jao", "quality ghatiya thi, replace karo tab payment", "aadhe piece toote hue aaye",
+                "rate galat lagaya hai bill mein", "maal phata hua aaya hai, pehle credit note ya settlement karo",
+                "order mein damaged piece nikle hain, pehle ye issue solve karo",
+                "defect nikla hai consignment mein, replacement ke baad payment hogi"],
     "credit_request": ["is baar 90 din ka udhaar chahiye", "naya maal bhejo, payment 2 mahine baad", "credit limit badha do, bada order hai", "2 lakh ka order hai, 60 din credit milega?"],
     "order": ["100 backpack bhej dena", "naye laptop bag ka sample bhejo", "rate list bhejo please", "school bag ka stock hai?"],
     "acknowledgement": ["ok bhai", "ji theek hai", "mil gaya, thanks", "haan ji"],
@@ -60,7 +63,44 @@ def parse_amount(t):
         m = re.search(pat, t)
         if m:
             return int(float(m.group(1).replace(",", "")) * mult)
+    m = re.search(r"\b([1-9]\d{3,7})\b", t)
+    if m:
+        val = int(m.group(1))
+        if not (2020 <= val <= 2035):
+            return val
     return None
+
+
+_AMT_TOKEN = re.compile(
+    r"(?:₹\s*([\d,]+(?:\.\d+)?))|(\d+(?:\.\d+)?)\s*(crore|lakh|lac|k|hazar|hazaar|hajar|thousand)\b|\b(\d{1,3}(?:,\d{2,3})+|\d{4,7})\b",
+    re.I,
+)
+_SPLIT_CUE = re.compile(r"\b(abhi|right now|now|today|aaj|baaki|baki|later|rest|remaining|baad|agle|next|somvar|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tarikh)\b", re.I)
+_NEW_ORDER = re.compile(r"\b(naya maal|new order|credit|udhaar)\b", re.I)
+
+
+def parse_split_payment(t, stated):
+    """Detect a split/partial payment offer: e.g. 'Abhi 4,000 bhejta hoon, 40,000 Monday tak' -> now vs later tranches."""
+    if not t or _NEW_ORDER.search(t):
+        return None
+    from web.api.case import normalize
+    low = normalize(t).replace("rs.", "₹").replace("rs ", "₹")
+    if not _SPLIT_CUE.search(low):
+        return None
+    vals = []
+    mults = {"crore": 10**7, "lakh": 100000, "lac": 100000, "k": 1000, "hazar": 1000, "hazaar": 1000, "hajar": 1000, "thousand": 1000}
+    for m in _AMT_TOKEN.finditer(low):
+        if m.group(1):
+            v = int(float(m.group(1).replace(",", "")))
+        elif m.group(2):
+            v = int(float(m.group(2)) * mults[m.group(3).lower()])
+        else:
+            v = int(m.group(4).replace(",", ""))
+        if 500 <= v <= 50_000_000:
+            vals.append(v)
+    if len(vals) < 2:
+        return None
+    return {"now_amount": vals[0], "later_amount": vals[1], "later_due": resolve_date(low, stated)}
 
 
 def resolve_date(t, stated):
@@ -71,18 +111,33 @@ def resolve_date(t, stated):
         return rules.festival_due({"deepawali": "diwali"}.get(m.group(1), m.group(1)), stated)
     m = re.search(r"\b(\d{1,2})\s*(" + "|".join(MONTHS) + r")[a-z]*\b", t)
     if m:
-        d = date(stated.year, MONTHS[m.group(2)], int(m.group(1)))
-        return d if d >= stated else date(stated.year + 1, d.month, d.day)
+        try:
+            d = date(stated.year, MONTHS[m.group(2)], int(m.group(1)))
+            return d if d >= stated else date(stated.year + 1, d.month, d.day)
+        except ValueError:
+            return None
     m = re.search(r"\b(\d{1,2})\s*(?:tarikh|tareekh|tarik|ko)\b", t)
     if m:
         day, d = int(m.group(1)), stated + timedelta(1)
+        if not 1 <= day <= 31:
+            return None
         while d.day != day:
             d += timedelta(1)
         return d
     for name, wd in WEEKDAYS.items():
         if re.search(rf"\b{name}\b", t):
             return stated + timedelta((wd - stated.weekday() - 1) % 7 + 1)
-    if re.search(r"\bkal\b", t):
+    if re.search(r"\b(parso|day after tomorrow)\b", t):
+        return stated + timedelta(2)
+    if re.search(r"\b(agle hafte|agla hafta|next week)\b", t):
+        return stated + timedelta(7)
+    if not _NEW_ORDER.search(t):
+        m = re.search(r"\b(?:in\s+)?(\d{1,2})\s*(?:din|days?)\s*(?:mein|me|baad|later|tak)?\b", t)
+        if m and 1 <= int(m.group(1)) <= 30 and re.search(r"\b(mein|me|baad|later|tak|in\s+\d)\b", t):
+            return stated + timedelta(int(m.group(1)))
+    if re.search(r"\b(kal|tomorrow)\b", t) and not re.search(
+        r"\b(kar diya|bhej diya|daal diya|gaya tha|hua tha|kiya tha|diya tha|sent|paid|transferred|done)\b", t
+    ):
         return stated + timedelta(1)
     return None
 
@@ -179,8 +234,9 @@ class Memory:
         for m in sorted(buyer_msgs, key=lambda m: m["ts"]):
             f, d = self.facts[m["buyer"]], m["date"]
             if m["label"] == "promise":
-                lv = rules.ledger_view(self.invoices[m["buyer"]], self.payments[m["buyer"]], d)
-                amount = m["amount"] or (lv["unpaid"][0]["open"] if lv["unpaid"] else lv["balance"])  # no amount said -> oldest unpaid invoice
+                amount = m["amount"]
+                if not amount:
+                    continue
                 f["promises"].append(dict(id=m["id"], stated=d, amount=amount, due=resolve_date(m["text"], d), src=m["id"]))
             elif m["label"] == "payment_claim":
                 f["claims"].append(dict(date=d, src=m["id"]))

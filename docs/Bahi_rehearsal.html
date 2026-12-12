@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Bahi • The second order</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f4ea;--ink:#161b2e;--red:#a8281e;--rule:#d7cfbf;--muted:#585860;--green:#096751}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif;border-top:7px solid var(--red)}
+main{width:min(1120px,92vw);margin:0 auto 3rem}
+header,.end,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--rule)}
+.logo{color:var(--red);font: bold 34px Georgia,serif;margin-right:auto}
+small,.kicker{font: bold 12px/1.5 Consolas,monospace;letter-spacing:1.1px;text-transform:uppercase}
+small{color:var(--muted)}
+.kicker{color:var(--red)}
+h1{font: bold clamp(31px,4.1vw,56px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+h2{font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.025em;margin:10px 0}
+p{margin:8px 0 14px}
+.intro{margin:24px 0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+article,aside{padding:clamp(18px,2.4vw,32px);border-radius:8px}
+article{background:#fffdf6;border:1px solid var(--rule)}
+aside{background:var(--ink);color:white}
+aside small{color:#e8b66d}
+article p,.note{color:var(--muted)}
+button{font:600 15px "Segoe UI",sans-serif;cursor:pointer;border:1px solid #b7ad99;border-radius:5px;padding:11px 14px;color:var(--ink);background:transparent}
+button:hover{background:#efe8db}
+button:focus-visible{outline:3px solid #cb7c08;outline-offset:3px}
+button.primary{color:white;background:var(--red);border-color:var(--red)}
+button.primary:hover{background:#852116}
+button:disabled{opacity:.45;cursor:default}
+button#reset{border:0;text-decoration:underline}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:15px 0;margin-bottom:16px}
+.totals b{display:block;font:600 clamp(20px,2.6vw,34px)/1.3 "Segoe UI",sans-serif;letter-spacing:-.04em}
+#paid{color:var(--green)}
+#quote{font:italic 21px/1.4 Georgia,serif;margin:14px 0 18px;padding-left:16px;border-left:3px solid var(--red)}
+.bar{display:flex;overflow:hidden;height:14px;border-radius:3px;margin:8px 0 4px;background:#383f51}
+.bar span{background:#e6b469}
+.bar i{background:repeating-linear-gradient(-45deg,#c0574a 0 7px,#a63d34 7px 10px)}
+.end{justify-content:space-between;margin-top:20px}
+.end b{font-size:23px}
+aside p{color:#d6dbe4}
+#decision{border-top:1px solid #555b6b;margin-top:20px;padding-top:18px}
+#decision b{display:block;font-size:21px;color:#f3ce88}
+ol{padding:0 0 0 24px;margin:10px 0}
+li{padding:7px 6px;border-bottom:1px solid var(--rule)}
+li::marker{color:var(--red);font:bold 14px Consolas,monospace}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600}
+.note{font-size:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.totals small{font-size:10px;letter-spacing:0}header{gap:6px}.logo{font-size:28px}header small{max-width:47%}.end b{font-size:20px}}
+</style>
+<main>
+<header><span class="logo">Bahi.</span><small>Offline rehearsal · Synthetic data</small><button id="reset">Restart</button></header>
+<div class="intro">
+<div class="kicker">Ratan Bags &nbsp; / &nbsp; Verma Traders · Ludhiana &nbsp; / &nbsp; INV-104</div>
+<h1>Would you ship the second order?</h1>
+<p>A buyer owes ₹80,000 and wants another ₹1,50,000 on 90 days’ credit. Choose what happens next.</p>
+</div>
+<div class="grid" aria-live="polite">
+<article>
+<div class="totals"><div><small>Invoice</small><b>₹80,000</b></div><div><small>Received</small><b id="paid"></b></div><div><small>Still owed</small><b id="due"></b></div></div>
+<small id="day"></small>
+<h2 id="title"></h2><div id="quote"></div><p id="explain"></p>
+<div class="actions" id="actions"></div>
+</article>
+<aside>
+<small>Unsecured receivables · What if?</small>
+<div class="end"><span>Approve new credit</span><b id="risk"></b></div>
+<div class="bar"><span id="old"></span><i id="new"></i></div>
+<div class="end"><span>Hold the new order</span><b id="hold"></b></div>
+<div class="bar"><span id="kept"></span></div>
+<p>Gold shows unpaid invoices. Red shows the additional ₹1,50,000 at stake if the new order ships on credit.</p>
+<div id="decision"><b id="status"></b><p id="reason"></p></div>
+</aside>
+</div>
+<details open><summary>Owner’s case file · Simulation</summary><ol id="events"></ol></details>
+<p class="note">Proposed workflow only. Buttons simulate inputs and fixed replies. No phone calls, models, bank access, dispatch or external filings. The chart compares scenarios and does not estimate losses or cash recovered.</p>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const money = n => '₹'+n.toLocaleString('en-IN')
+const original = 80000, order = 150000, max = original + order
+let paid, stage, events, replayed
+function reset() {
+  paid=0
+  stage='ask'
+  replayed=false
+  events=['INV-104 · Due 30 Aug 2026 · ₹80,000 open. The earlier ₹50,000 invoice was already settled.',
+          '19 Nov · Buyer asks for ₹1,50,000 of goods on 90 days’ credit. Dispatch awaits a decision.']
+  render()
+}
+function commit(next,event) {
+  events.push(event)
+  stage=next
+  render()
+}
+function render() {
+  const due=original-paid
+  byId('paid').textContent=money(paid)
+  byId('due').textContent=byId('hold').textContent=money(due)
+  byId('risk').textContent=money(due+order)
+  for (const id of ['old','kept']) byId(id).style.width=(due/max*100)+'%'
+  byId('new').style.width=(order/max*100)+'%'
+  const later=stage==='silent'
+  byId('day').textContent=later?'26 Nov 2026 · Grace period expired':'20 Nov 2026 · 82 days overdue'
+  const actions=byId('actions')
+  actions.replaceChildren()
+  function add(label,fn,primary=false) {
+    const el=document.createElement('button')
+    el.textContent=label
+    el.onclick=fn
+    if(primary) el.className='primary'
+    actions.append(el)
+  }
+  function scene(title,quote,explain,status,reason) {
+    for(const [id,text] of Object.entries({title,quote,explain,status,reason})) byId(id).textContent=text
+  }
+  function dispute() {
+    commit('dispute','Buyer reports torn bags. Collection tasks cancelled. Ask the owner to check the delivery note and damaged quantity.')
+  }
+  function silence() {
+    commit('silent','26 Nov · No further bank credit through 25 Nov. The 23 Nov promise expired after two grace days. Owner review opened.')
+  }
+  if(stage==='ask') {
+    scene('The buyer proposes a split.','“Abhi chaar hazaar, Monday ko chaalis hazaar. Maal bhej do.”','₹4,000 now + ₹40,000 on Monday leaves ₹36,000 unscheduled. The buyer confirms the proposal in this scenario.','New credit on hold','A promise can change the follow-up date. Only a matched bank credit can reduce the balance.')
+    add('Confirm promise',()=>commit('promise','20 Nov · Buyer confirms ₹4,000 now and ₹40,000 by 23 Nov. ₹36,000 remains unscheduled. Cash received ₹0.'),true)
+    add('Report damaged goods',dispute)
+  } else if(stage==='promise') {
+    scene('A receipt arrives.','“Payment bhej diya. Screenshot dekh lo.”','The buyer sends a screenshot for ₹40,000. Check the seller’s bank feed before recording any cash.','Check the bank','Pause payment requests during reconciliation. Keep the second order on hold.')
+    add('Check screenshot',()=>commit('proof','Screenshot claims ₹40,000. No corresponding bank entry yet. No payment posted.'),true)
+    add('No payment by 26 Nov',silence)
+    add('Report damaged goods',dispute)
+  } else if(stage==='proof') {
+    scene('The screenshot moved ₹0.','“Bank mein entry abhi nahi dikhi. Hum check karke batayenge.”','Simulate a matched credit or advance time with no matching transaction. An unmatched claim stays open for review.','Payment pending verification','No payment link. No dispatch. No accusation of fraud.')
+    add('Post bank credit · ₹40,000',()=>{paid=40000;commit('paid','Mock bank event B-01 · ₹40,000 allocated once to INV-104. Reconfirm the remaining schedule with the buyer.')},true)
+    add('No payment by 26 Nov',silence)
+    add('Report damaged goods',dispute)
+  } else if(stage==='paid') {
+    scene(replayed?'Same event. No second credit.':'One bank credit, one posting.','“Payment mil gaya. Naye order ke liye owner se baat karte hain.”','₹40,000 applied to the old invoice cannot also pay for new stock. Reconfirm the remaining schedule before reminders resume.','₹40,000 remains outstanding','Offer a separately prepaid order for owner approval. Keep new unsecured credit at ₹0.')
+    if(!replayed) add('Replay bank event B-01',()=>{replayed=true;commit('paid','B-01 already posted. Duplicate ignored. Balance unchanged.')},true)
+    add('Report damaged goods',dispute)
+    add('Restart',reset)
+  } else if(stage==='silent') {
+    scene('What if they never pay?','“Owner review required. Automatic follow-ups stopped.”','₹80,000 is still open. Check pending transfers and delivery evidence. The owner can negotiate, seek advice or record a reviewed loss separately.','₹1,50,000 of new credit withheld','No more automated calls. A fresh promise cannot restart the invoice clock. Owner approval is required for any exception.')
+    add('Review evidence',()=>commit('case','Owner checklist opened. The ledger, messages and order are available. Delivery proof and confirmation of any pending transfer are missing.'),true)
+    add('Restart',reset)
+  } else if(stage==='case') {
+    byId('day').textContent='26 Nov 2026 · Owner review'
+    scene('What can the owner prove?','“Invoice, chat history and bank check attached.”','Missing delivery proof. Check for pending transfers. Record any new agreement or decision with owner, date and reason.','Awaiting human decision','No automatic write-off, legal filing, credit release or third-party reporting.')
+    add('Restart',reset,true)
+  } else {
+    scene('The complaint takes priority.','“Maal phata hua aaya? Payment follow-up rok diya hai.”','The owner needs photos, quantities and delivery records. Pause the entire account until the affected amount is known.','Dispute hold · No QR or chase','The balance stays visible. A complaint is separate from a broken promise. Ask the owner to resolve it before resuming.')
+    add('Restart',reset,true)
+  }
+  byId('events').replaceChildren(...events.map(text=>{const row=document.createElement('li');row.textContent=text;return row}))
+}
+byId('reset').onclick=reset
+reset()
+</script>
+</html>

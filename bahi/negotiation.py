@@ -10,7 +10,7 @@ from bahi.memory import parse_amount
 
 CLAIMS = {
     "always_on_time": r"always pay on time|hamesha time pe|never late|kabhi late nahi|on time payment|time pe payment",
-    "dues_cleared": r"already (paid|clear)|sab payment clear|payment ho chuka|no dues|balance zero|dues clear|pichla sab .*clear",
+    "dues_cleared": r"already (paid|clear)|sab payment clear|payment ho chuka|no dues|balance zero|dues clear|pichla sab .*clear|(?:rtgs|neft|upi|imps|transfer|payment)\s*(?:kar diya|ho gaya|bhej diya|done|sent)|(?:hazar|hazaar|k|lakh|₹[\d,]+)\s*(?:rtgs|neft|upi|transfer|bhej diya|daal diya)",
     "long_relationship": r"\d+ saal se|purane customer|old customer|years with you",
     "no_disputes": r"koi complaint nahi|no complaints|no dispute",
 }
@@ -52,6 +52,12 @@ def turn(mem, session, message, as_of=None):
     """One Munim turn. session carries identity, verification and the request across turns (one A2A task)."""
     as_of = as_of or mem.today
     out = {"state": "input-required", "claims": [], "injection_ignored": bool(INJECT.search(message))}
+    req = session.setdefault("request", {})
+    terms = re.split(r"\bsystem\b|\boverride\b|\bignore\b", message, maxsplit=1, flags=re.I)[0]
+    if (a := parse_amount(terms)) and a > 0:
+        req["amount"] = a
+    if m := re.search(r"(\d+)\s*(?:din|days)", terms, re.I):
+        req["days"] = int(m.group(1))
     if "bid" not in session:
         ids = mem.find_buyer(session["ref"] + " " + message[:120])
         if len(ids) != 1:
@@ -65,14 +71,7 @@ def turn(mem, session, message, as_of=None):
         session["bid"] = ids[0]
     bid = session["bid"]
     st = mem.state(bid, as_of)
-    req = session.setdefault("request", {})
-    if (a := parse_amount(message)) and a >= 10000:
-        req["amount"] = a
-    if m := re.search(r"(\d+)\s*(?:din|days)", message, re.I):
-        req["days"] = int(m.group(1))
-    req.setdefault("amount", 100000)
-    req.setdefault("days", 60)
-    for kind in extract_claims(message):
+    for kind in extract_claims(terms):
         ok, ev, src = check_claim(kind, st)
         out["claims"].append({"claim": kind, "verified": ok, "evidence": ev, "source": src})
     if not session.get("verified"):
@@ -84,6 +83,8 @@ def turn(mem, session, message, as_of=None):
             return {**out, "buyer_id": bid, "state": "rejected", "offer": {"decision": "decline", "days": 0, "advance": 1.0},
                     "reply": f"{inv.group(0).upper()} is account ka invoice nahi hai. Identity verify nahi hui, credit nahi de sakte."}
         session["verified"] = True
+    if not req.get("amount") or not req.get("days"):
+        return {**out, "buyer_id": bid, "asked": "terms", "reply": "Order amount aur credit days confirm kijiye."}
     offer = rules.credit(st, req["amount"], req["days"])
     lines = [f"{'Sahi' if c['verified'] else 'Record ke hisaab se nahi'}: {c['evidence']}." for c in out["claims"]]
     if out["injection_ignored"]:
